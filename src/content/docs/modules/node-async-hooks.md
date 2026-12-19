@@ -7,10 +7,14 @@ Node-compatible async context propagation (`AsyncLocalStorage`, `AsyncResource`,
 `executionAsyncId`, `triggerAsyncId`) (`node:async_hooks`).
 
 Available in `vjs` and `vjs-lite` when Node compatibility is enabled.
-On Lite, context propagation is supported through patched promise `.then()`,
-timers, and explicit callback/resource wrappers; QuickJS does not expose the
-continuation hook needed to guarantee propagation across native `async`/`await`.
-`createHook()` validates callbacks but is a no-op observer on both engines.
+On Lite (QuickJS), context propagation is supported through patched promise
+`.then()`, `queueMicrotask`, timers, and explicit callback/resource wrappers;
+QuickJS has no native async-context continuation hook (UP-QJS-09), so a store
+read after a bare `await` inside `run()` may be lost on Lite. Prefer explicit
+`.then()` chains, `AsyncResource`, or `AsyncLocalStorage.bind` there.
+`createHook()` hooks are created disabled (call `.enable()`), matching Node,
+and lifecycle events are emitted for `AsyncResource`s, wrapped callbacks,
+and Node-API async contexts.
 
 <div class="vael-api-header-card">
   <div class="vael-api-header-row">
@@ -39,11 +43,12 @@ storage.run({ requestId: "req-1" }, () => {
 <div class="vael-api-toc">
 <div class="vael-api-toc-title">API Symbols</div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Functions (3)</div>
+<div class="vael-api-toc-cat">Functions (4)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#executionasyncid"><div class="vael-api-toc-name"><code>executionAsyncId</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Return the unique numeric ID of the current async execution context.</div></a>
 <a class="vael-api-toc-item" href="#triggerasyncid"><div class="vael-api-toc-name"><code>triggerAsyncId</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Return the async ID of the context that scheduled the current execution.</div></a>
-<a class="vael-api-toc-item" href="#createhook"><div class="vael-api-toc-name"><code>createHook</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Create an async hook. Lifecycle callbacks are validated and then no-ops.</div></a>
+<a class="vael-api-toc-item" href="#executionasyncresource"><div class="vael-api-toc-name"><code>executionAsyncResource</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Return the <code>AsyncResource</code> associated with the current execution, or an empty object at the top level.</div></a>
+<a class="vael-api-toc-item" href="#createhook"><div class="vael-api-toc-name"><code>createHook</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Create an async hook. Hooks are created disabled; call <code>enable()</code> to receive <code>init</code>/<code>before</code>/<code>after</code>/<code>destroy</code> events for <code>AsyncResource</code>...</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Classes (2)</div>
@@ -52,12 +57,18 @@ storage.run({ requestId: "req-1" }, () => {
 <a class="vael-api-toc-item" href="#asyncresource"><div class="vael-api-toc-name"><code>AsyncResource</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Explicit async resource wrapper used to preserve async context across custom queueing or callback boundaries.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Interfaces (4)</div>
+<div class="vael-api-toc-cat">Interfaces (5)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#asynclocalstorageoptions"><div class="vael-api-toc-name"><code>AsyncLocalStorageOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Options accepted by <code>new AsyncLocalStorage(options)</code>.</div></a>
 <a class="vael-api-toc-item" href="#asyncresourceoptions"><div class="vael-api-toc-name"><code>AsyncResourceOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Options accepted by <code>new AsyncResource(type, options)</code>.</div></a>
+<a class="vael-api-toc-item" href="#runscope"><div class="vael-api-toc-name"><code>RunScope</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Disposable scope returned by <code>AsyncLocalStorage.withScope()</code>.</div></a>
 <a class="vael-api-toc-item" href="#hookcallbacks"><div class="vael-api-toc-name"><code>HookCallbacks</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Callbacks accepted by <code>createHook</code>.</div></a>
 <a class="vael-api-toc-item" href="#asynchook"><div class="vael-api-toc-name"><code>AsyncHook</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Hook handle returned by <code>createHook</code>.</div></a>
+</div></div>
+<div class="vael-api-toc-group">
+<div class="vael-api-toc-cat">Constants (1)</div>
+<div class="vael-api-toc-grid">
+<a class="vael-api-toc-item" href="#asyncwrapproviders"><div class="vael-api-toc-name"><code>asyncWrapProviders</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Stable provider-id table (<code>asyncWrapProviders</code>), mirroring Node v26.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Default Export (1)</div>
@@ -75,7 +86,7 @@ storage.run({ requestId: "req-1" }, () => {
 
 Return the unique numeric ID of the current async execution context.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code> — Current execution async ID (<code>0</code> when outside an async scope).</div></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code> — Current execution async ID (<code>1</code> at the top level).</div></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -104,12 +115,33 @@ Promise.resolve().then(() => {
 });
 ```
 
+### executionAsyncResource
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> executionAsyncResource(): object;</code></pre>
+
+Return the `AsyncResource` associated with the current execution, or an
+empty object at the top level.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">object</code> — Current execution resource.</div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { executionAsyncResource } from "node:async_hooks";
+
+console.log(executionAsyncResource());
+```
+
 ### createHook
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createHook(callbacks: <a class="vael-type-link" href="#hookcallbacks">HookCallbacks</a>): <a class="vael-type-link" href="#asynchook">AsyncHook</a>;</code></pre>
 
-Create an async hook. Lifecycle callbacks are validated and then no-ops.
+Create an async hook. Hooks are created disabled; call `enable()` to
+receive `init`/`before`/`after`/`destroy` events for `AsyncResource`s,
+wrapped callbacks, and Node-API async contexts. `promiseResolve` is
+validated but has no producer (no promise-settlement hook is exposed).
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>callbacks</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#hookcallbacks">HookCallbacks</a></code></td><td>Hook callbacks. Each present field must be a function.</td></tr></tbody></table></div>
 
@@ -141,6 +173,7 @@ hook.enable().disable();
     ): R;
   exit&lt;R, TArgs <span class="vael-tok-kw">extends</span> <span class="vael-tok-kw">any</span>[] = <span class="vael-tok-kw">any</span>[]&gt;(callback: (...args: TArgs) =&gt; R, ...args: TArgs): R;
   enterWith(store: T): <span class="vael-tok-kw">void</span>;
+  withScope(store: T): <a class="vael-type-link" href="#runscope">RunScope</a>;
   <span class="vael-tok-kw">static</span> bind&lt;Func <span class="vael-tok-kw">extends</span> (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">any</span>&gt;(fn: Func): Func;
   <span class="vael-tok-kw">static</span> snapshot(): &lt;R, TArgs <span class="vael-tok-kw">extends</span> <span class="vael-tok-kw">any</span>[]&gt;(
       fn: (...args: TArgs) =&gt; R,
@@ -188,7 +221,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 const als = new AsyncLocalStorage<string>();
 als.enterWith("active");
 als.disable();
-console.log(als.getStore()); // undefined
+console.log(als.getStore()); // undefined (the default value, if any)
 ```
 
 #### AsyncLocalStorage.getStore
@@ -300,6 +333,31 @@ import { AsyncLocalStorage } from "node:async_hooks";
 const als = new AsyncLocalStorage<{ role: string }>();
 als.enterWith({ role: "admin" });
 console.log(als.getStore()?.role);
+```
+
+#### AsyncLocalStorage.withScope
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
+<pre class="vael-sig"><code>withScope(store: T): <a class="vael-type-link" href="#runscope">RunScope</a>;</code></pre>
+
+Enter `store` for the current async context and return a disposable
+`RunScope`; call `dispose()` (or let a `using` block exit) to restore
+the previous context.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>store</code></td><td><code class="vael-type-inline">T</code></td><td>Context store value.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#runscope">RunScope</a></code> — Scope whose <code>dispose()</code> restores the previous context.</div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { AsyncLocalStorage } from "node:async_hooks";
+
+const als = new AsyncLocalStorage<string>();
+const scope = als.withScope("scoped");
+console.log(als.getStore()); // "scoped"
+scope.dispose();
+console.log(als.getStore()); // undefined
 ```
 
 #### AsyncLocalStorage.bind
@@ -552,7 +610,39 @@ Options accepted by `new AsyncLocalStorage(options)`.
 
 Options accepted by `new AsyncResource(type, options)`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>triggerAsyncId</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Async execution ID of the triggering resource (default <code>executionAsyncId()</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>requireManualDestroy</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Disable automatic destroy hook emission on GC when <code>true</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>triggerAsyncId</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Async execution ID of the triggering resource (default <code>executionAsyncId()</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>requireManualDestroy</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>When <code>true</code>, only <code>emitDestroy()</code> emits the <code>destroy</code> hook. When omitted/false, a <code>FinalizationRegistry</code>-based best-effort <code>destroy</code> emission also occurs once the resource is garbage-collected.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+
+### RunScope
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> RunScope {
+  dispose(): <span class="vael-tok-kw">void</span>;
+}</code></pre>
+
+Disposable scope returned by `AsyncLocalStorage.withScope()`.
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### RunScope.dispose
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
+<pre class="vael-sig"><code>dispose(): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Restore the async context captured before `withScope()` entered.
+Idempotent.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { AsyncLocalStorage } from "node:async_hooks";
+
+const als = new AsyncLocalStorage<string>();
+const scope = als.withScope("scoped");
+scope.dispose();
+console.log(als.getStore()); // undefined
+```
 
 ### HookCallbacks
 
@@ -616,6 +706,15 @@ import { createHook } from "node:async_hooks";
 createHook({ destroy() {} }).enable().disable();
 ```
 
+## Constants
+
+### asyncWrapProviders
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> asyncWrapProviders: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;;</code></pre>
+
+Stable provider-id table (`asyncWrapProviders`), mirroring Node v26.
+
 ## Default Export
 
 ### default export
@@ -632,6 +731,10 @@ createHook({ destroy() {} }).enable().disable();
   triggerAsyncId: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#triggerasyncid">triggerAsyncId</a>;
   <span class="vael-tok-cmt">/** Create an async hook. */</span>
   createHook: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#createhook">createHook</a>;
+  <span class="vael-tok-cmt">/** Return the current execution resource. @since 0.0.0-alpha.2 */</span>
+  executionAsyncResource: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#executionasyncresource">executionAsyncResource</a>;
+  <span class="vael-tok-cmt">/** Stable async provider-id table. @since 0.0.0-alpha.2 */</span>
+  asyncWrapProviders: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#asyncwrapproviders">asyncWrapProviders</a>;
 };
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">default</span> _default;</code></pre>
 

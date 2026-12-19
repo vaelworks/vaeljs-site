@@ -21,18 +21,29 @@ messages or 16 MiB (structured clone limits: 64 MiB, 65,536 nodes, 128 depth).
 `MessageChannel`, `MessagePort`, and `BroadcastChannel` also work inside one
 isolate without a worker host. Call `close()` on both `MessageChannel`
 endpoints (`port1` and `port2`) and on `BroadcastChannel` instances when
-finished to release queue/channel slots. `BroadcastChannel` is isolate-local
-and never crosses a worker thread (`ref()`/`unref()` are no-ops; isolate-wide
-caps: 256 subscribers per name, 1,024 distinct active names, 4,096 total open
-channels, 16 MiB aggregate stored channel name bytes, 1,024 pending tasks,
-and 16 MiB pending delivery bytes). Cross-thread `MessagePort` transfer works
+finished to release queue/channel slots. `BroadcastChannel` delivers across
+worker threads within one tree when the worker host is enabled (as well as
+isolate-locally otherwise; isolate-wide caps: 256 subscribers per name,
+1,024 distinct active names, 4,096 total open channels, 16 MiB aggregate
+stored channel name bytes, 1,024 pending tasks, and 16 MiB pending delivery
+bytes). Cross-thread `MessagePort` transfer works
 on `vjs-lite` and is rejected on `vjs`, while in-isolate `MessagePort`
 transfer works on both engines. `SharedArrayBuffer` cannot be sent or
-transferred. `env` is explicitly
+transferred. Structured clone preserves class-instance and null-prototype
+objects as plain property bags, and preserves typed-array/DataView
+`byteOffset` plus shared backing-buffer identity. `env` is explicitly
 isolated via cloned snapshots (including per-worker `vael:os/env` stores);
+environment data is bounded to 1,024 entries and 1 MiB per isolate.
+`options.argv` becomes the worker's `process.argv` tail and
+`options.execArgv` its `process.execArgv` (introspection only; the flags
+are never applied). Spawning from confined CommonJS or confined
+ESM-import callers is denied with `ERR_ACCESS_DENIED`, but loading such a module
+does not block later spawns from ordinary ESM code.
 `SHARE_ENV`, `locks.request()`, `moveMessagePortToContext()`, and
 `postMessageToThread()` fail closed with `ERR_NOT_IMPLEMENTED`; worker stdio
-piping is not implemented.
+piping is not implemented (there are no `worker.stdout`/`stderr`/`stdin`
+stream properties; worker console output follows the embedder's captured
+stdout/stderr sinks, including the forced-TTY policy).
 
 `resourceLimits.maxOldGenerationSizeMb` enforces minimum heap floors (8 MiB
 on `vjs`, 64 KiB on `vjs-lite`) and can never exceed an ancestor cap. Workers
@@ -80,7 +91,7 @@ worker.on("exit", (code) => console.log(code));
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#messageport"><div class="vael-api-toc-name"><code>MessagePort</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></span></div><div class="vael-api-toc-desc">One endpoint of a message channel.</div></a>
 <a class="vael-api-toc-item" href="#messagechannel"><div class="vael-api-toc-name"><code>MessageChannel</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></span></div><div class="vael-api-toc-desc">A connected pair of message ports.</div></a>
-<a class="vael-api-toc-item" href="#broadcastchannel"><div class="vael-api-toc-name"><code>BroadcastChannel</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></span></div><div class="vael-api-toc-desc">Named broadcast channel scoped to one isolate.</div></a>
+<a class="vael-api-toc-item" href="#broadcastchannel"><div class="vael-api-toc-name"><code>BroadcastChannel</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></span></div><div class="vael-api-toc-desc">Named broadcast channel scoped to one worker tree.</div></a>
 <a class="vael-api-toc-item" href="#worker"><div class="vael-api-toc-name"><code>Worker</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></span></div><div class="vael-api-toc-desc">Live worker thread handle, backed by an OS thread when the runtime's worker host is enabled.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
@@ -214,7 +225,7 @@ worker.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>DataCloneError</code> — When the value cannot be cloned.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>DataCloneError</code> — When the value cannot be cloned.</li><li><code>RangeError</code> — <code>ERR_OUT_OF_RANGE</code> when the store would exceed 1,024 entries or 1 MiB of accounted bytes for this isolate.</li></ul></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -830,10 +841,11 @@ channel.port2.close();
   unref(): <span class="vael-tok-kw">this</span>;
 }</code></pre>
 
-Named broadcast channel scoped to one isolate.
+Named broadcast channel scoped to one worker tree.
 
-Subscribers in the same isolate receive each broadcast value. The channel
-does not fan out across worker threads.
+Subscribers in the same isolate — and, when the worker host is enabled,
+subscribers in other isolates of the same tree — receive each broadcast
+value.
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -1055,6 +1067,7 @@ channel.close();
   <span class="vael-tok-kw">readonly</span> threadId: <span class="vael-tok-kw">number</span>;
   <span class="vael-tok-kw">readonly</span> threadName: <span class="vael-tok-kw">string</span>;
   <span class="vael-tok-kw">readonly</span> resourceLimits: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;;
+  getHeapSnapshot(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;<span class="vael-tok-kw">never</span>&gt;;
   postMessage(value: <span class="vael-tok-kw">unknown</span>, transferList?: <span class="vael-tok-kw">unknown</span>[]): <span class="vael-tok-kw">void</span>;
   terminate(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;<span class="vael-tok-kw">number</span>&gt;;
   ref(): <span class="vael-tok-kw">this</span>;
@@ -1130,6 +1143,26 @@ worker.on("online", () => console.log("online"));
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>threadId</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Worker thread identifier; non-zero for a spawned worker.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>threadName</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Worker name from <code>options.name</code>, or an empty string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>resourceLimits</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;</code></td><td>Effective resource limits actually applied to the worker.<br><br>Only limits the runtime enforced are reported; an inherited or clamped parent memory cap appears as the resulting <code>maxOldGenerationSizeMb</code> (enforcing a minimum heap floor of 8 MiB on <code>vjs</code> and 64 KiB on <code>vjs-lite</code>). Unsupported fields are rejected at construction rather than reported as applied.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
 
 <div class="vael-api-sublabel">Methods</div>
+
+#### Worker.getHeapSnapshot
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span></div>
+<pre class="vael-sig"><code>getHeapSnapshot(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;<span class="vael-tok-kw">never</span>&gt;;</code></pre>
+
+Heap snapshots are not implemented: always rejects with
+`ERR_NOT_IMPLEMENTED`. The `worker.stdout` / `worker.stderr` /
+`worker.stdin` stream properties are likewise absent (worker stdio
+piping is not implemented; output follows the embedder's sinks).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;<span class="vael-tok-kw">never</span>&gt;</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { Worker } from "node:worker_threads";
+const worker = new Worker("void 0;", { eval: true });
+try { await worker.getHeapSnapshot(); } catch (error) { console.log(String(error)); }
+```
 
 #### Worker.postMessage
 
@@ -1415,7 +1448,7 @@ Options accepted by `new Worker()`.
 remaining fields are accepted for Node compatibility but currently have no
 effect.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>workerData</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></td><td>Structured-cloned value exposed as <code>workerData</code> inside the worker.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>env</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">symbol</span> | <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;</code></td><td>Environment selection. Passing <code>SHARE_ENV</code> throws <code>ERR_NOT_IMPLEMENTED</code> because workers always receive an isolated snapshot.<br><br>When a plain record is supplied, the worker's <code>process.env</code> is exactly that record plus any later worker-local writes — it never falls back to the parent OS environment. When omitted, the worker receives a snapshot of the parent's effective <code>process.env</code>, so a key the parent deleted is not resurrected from the OS. Writes and deletions in either isolate do not cross.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>eval</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Evaluate <code>filename</code> as module source instead of loading it as a path.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>transferList</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span>[]</code></td><td>Ports and buffers moved into <code>workerData</code> instead of copied. A value the runtime cannot transfer raises <code>DataCloneError</code>. Cross-thread <code>MessagePort</code> transfer is available on the Lite (QuickJS) engine; the V8 worker transport rejects a cross-thread port.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>resourceLimits</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;</code></td><td>Memory limit requested for the worker.<br><br><code>maxOldGenerationSizeMb</code> is converted to bytes, clamped to the parent's effective cap, and applied. Passing a non-object throws <code>ERR_INVALID_ARG_TYPE</code>; unknown keys or non-positive, non-finite, or unrepresentable numeric values throw <code>ERR_INVALID_ARG_VALUE</code>; known unsupported fields (<code>maxYoungGenerationSizeMb</code>, <code>codeRangeSizeMb</code>, <code>stackSizeMb</code>) with valid numeric values throw <code>ERR_NOT_IMPLEMENTED</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>name</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Worker name reported as <code>threadName</code> inside the worker.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>argv</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span>[]</code></td><td>Accepted for compatibility; has no effect.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>execArgv</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span>[]</code></td><td>Accepted for compatibility; has no effect.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>stdin</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Accepted for compatibility; worker stdio is not piped.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>stdout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Accepted for compatibility; worker stdio is not piped.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>stderr</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Accepted for compatibility; worker stdio is not piped.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>workerData</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></td><td>Structured-cloned value exposed as <code>workerData</code> inside the worker.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>env</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">symbol</span> | <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;</code></td><td>Environment selection. Passing <code>SHARE_ENV</code> throws <code>ERR_NOT_IMPLEMENTED</code> because workers always receive an isolated snapshot.<br><br>When a plain record is supplied, the worker's <code>process.env</code> is exactly that record plus any later worker-local writes — it never falls back to the parent OS environment. When omitted, the worker receives a snapshot of the parent's effective <code>process.env</code>, so a key the parent deleted is not resurrected from the OS. Writes and deletions in either isolate do not cross.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>eval</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Evaluate <code>filename</code> as module source instead of loading it as a path.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>transferList</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span>[]</code></td><td>Ports and buffers moved into <code>workerData</code> instead of copied. A value the runtime cannot transfer raises <code>DataCloneError</code>. Cross-thread <code>MessagePort</code> transfer is available on the Lite (QuickJS) engine; the V8 worker transport rejects a cross-thread port.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>resourceLimits</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;</code></td><td>Memory limit requested for the worker.<br><br><code>maxOldGenerationSizeMb</code> is converted to bytes, clamped to the parent's effective cap, and applied. Passing a non-object throws <code>ERR_INVALID_ARG_TYPE</code>; unknown keys or non-positive, non-finite, or unrepresentable numeric values throw <code>ERR_INVALID_ARG_VALUE</code>; known unsupported fields (<code>maxYoungGenerationSizeMb</code>, <code>codeRangeSizeMb</code>, <code>stackSizeMb</code>) with valid numeric values throw <code>ERR_NOT_IMPLEMENTED</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>name</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Worker name reported as <code>threadName</code> inside the worker (max 4 KiB).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>argv</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span>[]</code></td><td>Extra <code>process.argv</code> entries inside the worker, after <code>[execPath, entry]</code>. Bounded with <code>execArgv</code> to 1,024 entries and 1 MiB of text in total (<code>ERR_OUT_OF_RANGE</code> beyond that).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>execArgv</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span>[]</code></td><td>Extra <code>process.execArgv</code> entries inside the worker, after the parent runtime's exec argv. Recorded for introspection only; the flags are never applied to the worker runtime.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>stdin</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Accepted for compatibility; worker stdio is not piped.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>stdout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Accepted for compatibility; worker stdio is not piped.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>stderr</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Accepted for compatibility; worker stdio is not piped.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
 
 ## Constants
 

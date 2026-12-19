@@ -5,8 +5,14 @@ description: "Node-compatible TCP/IPC servers, sockets, and IP address utilities
 
 Node-compatible TCP/IPC servers, sockets, and IP address utilities (`node:net`).
 
-Available in `vjs` only (not available in `vjs-lite`). Enabled by default
+Available in both `vjs` and `vjs-lite`. Enabled by default
 unless `--no-node-compat` is passed.
+
+Capability note: Unix-domain socket paths are a filesystem capability.
+Blocking `node:fs` with `blocked_builtins` does not confine IPC socket
+paths (only kernel permissions apply), matching Node. IPC (Unix sockets /
+Windows named pipes) is supported on Unix platforms in both engines;
+Windows named pipes report `ENOTSUP`.
 
 <div class="vael-api-header-card">
   <div class="vael-api-header-row">
@@ -612,6 +618,7 @@ console.log(BlockList.isBlockList(list)); // true
   listenerCount(eventName: <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">symbol</span>, listener?: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">number</span>;
   eventNames(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array</a>&lt;<span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">symbol</span>&gt;;
   [Symbol.asyncIterator](): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncIterator" target="_blank" rel="noopener">AsyncIterableIterator</a>&lt;<span class="vael-tok-kw">any</span>&gt;;
+  [Symbol.asyncDispose](): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;<span class="vael-tok-kw">void</span>&gt;;
 }</code></pre>
 
 Bidirectional TCP or IPC stream socket.
@@ -1237,13 +1244,29 @@ for await (const chunk of socket) {
 }
 ```
 
+#### Socket.[Symbol.asyncDispose]
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
+<pre class="vael-sig"><code>[Symbol.asyncDispose](): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;<span class="vael-tok-kw">void</span>&gt;;</code></pre>
+
+Destroy the socket when disposed via `await using`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;<span class="vael-tok-kw">void</span>&gt;</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { connect } from "node:net";
+const socket = connect(8080, "127.0.0.1");
+await socket[Symbol.asyncDispose]();
+```
+
 ### Server
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> Server {
   <span class="vael-tok-kw">readonly</span> listening: <span class="vael-tok-kw">boolean</span>;
   maxConnections: <span class="vael-tok-kw">number</span>;
-  <span class="vael-tok-kw">readonly</span> connections: <span class="vael-tok-kw">number</span>;
   <span class="vael-tok-kw">constructor</span>(connectionListener?: (socket: <a class="vael-type-link" href="#socket">Socket</a>) =&gt; <span class="vael-tok-kw">void</span>);
   <span class="vael-tok-kw">constructor</span>(options?: <a class="vael-type-link" href="#serveropts">ServerOpts</a>, connectionListener?: (socket: <a class="vael-type-link" href="#socket">Socket</a>) =&gt; <span class="vael-tok-kw">void</span>);
   listen(
@@ -1261,6 +1284,7 @@ for await (const chunk of socket) {
   close(callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
   address(): <a class="vael-type-link" href="#addressinfo">AddressInfo</a> | <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">null</span>;
   getConnections(cb: (error: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, count: <span class="vael-tok-kw">number</span>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  closeAllConnections(): <span class="vael-tok-kw">void</span>;
   ref(): <span class="vael-tok-kw">this</span>;
   unref(): <span class="vael-tok-kw">this</span>;
   on(eventName: <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">symbol</span>, listener: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
@@ -1308,7 +1332,7 @@ const server = new Server({ allowHalfOpen: true, noDelay: true }, (socket) => {
 server.listen(0, "127.0.0.1");
 ```
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>listening</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><code>true</code> while the server is actively listening for connections.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>maxConnections</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Maximum concurrent connections accepted by this server.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>connections</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Number of currently open connections.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>listening</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><code>true</code> while the server is actively listening for connections.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>maxConnections</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Maximum concurrent connections accepted by this server.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 <div class="vael-api-sublabel">Methods</div>
 
@@ -1429,6 +1453,23 @@ const server = createServer().listen(0, "127.0.0.1");
 server.getConnections((err, count) => {
   if (!err) console.log("active:", count);
 });
+```
+
+#### Server.closeAllConnections
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
+<pre class="vael-sig"><code>closeAllConnections(): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Immediately destroy all open connections handled by this server.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createServer } from "node:net";
+const server = createServer();
+server.closeAllConnections();
 ```
 
 #### Server.ref
@@ -1783,7 +1824,6 @@ Options accepted by `new SocketAddress(options)`.
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> SocketConstructorOpts {
-  fd?: <span class="vael-tok-kw">number</span>;
   allowHalfOpen?: <span class="vael-tok-kw">boolean</span>;
   readable?: <span class="vael-tok-kw">boolean</span>;
   writable?: <span class="vael-tok-kw">boolean</span>;
@@ -1792,7 +1832,7 @@ Options accepted by `new SocketAddress(options)`.
 
 Options accepted by `new Socket(options)`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>fd</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Existing file descriptor to wrap.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>allowHalfOpen</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Keep writable side open after remote FIN (default <code>false</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Allow reads on wrapped <code>fd</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Allow writes on wrapped <code>fd</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>signal</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#abortsignallike">AbortSignalLike</a></code></td><td>Optional abort signal destroying the socket on abort.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>allowHalfOpen</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Keep writable side open after remote FIN (default <code>false</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Allow reads on wrapped <code>fd</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Allow writes on wrapped <code>fd</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>signal</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#abortsignallike">AbortSignalLike</a></code></td><td>Optional abort signal destroying the socket on abort.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ### TcpSocketConnectOpts
 

@@ -5,7 +5,8 @@ description: "Node-compatible DNS name resolution and `Resolver` APIs (`node:dns
 
 Node-compatible DNS name resolution and `Resolver` APIs (`node:dns`).
 
-Available in `vjs` only (not available in `vjs-lite`). Enabled by default
+Available in both `vjs` and `vjs-lite` runtimes on native targets
+(excluded from `vjs-lite` wasm32 builds). Enabled by default
 unless `--no-node-compat` is passed.
 
 <div class="vael-api-header-card">
@@ -32,18 +33,19 @@ console.log(res.address, res.family);
 <div class="vael-api-toc">
 <div class="vael-api-toc-title">API Symbols</div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Functions (19)</div>
+<div class="vael-api-toc-cat">Functions (21)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#getdefaultresultorder"><div class="vael-api-toc-name"><code>getDefaultResultOrder</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Return the default result ordering used by <code>dns.lookup()</code> (<code>&quot;verbatim&quot;</code>, <code>&quot;ipv4first&quot;</code>, or <code>&quot;ipv6first&quot;</code>).</div></a>
 <a class="vael-api-toc-item" href="#setdefaultresultorder"><div class="vael-api-toc-name"><code>setDefaultResultOrder</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Set the default result ordering used by <code>dns.lookup()</code>.</div></a>
 <a class="vael-api-toc-item" href="#getservers"><div class="vael-api-toc-name"><code>getServers</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Return the array of IP address strings currently configured for DNS resolution.</div></a>
 <a class="vael-api-toc-item" href="#setservers"><div class="vael-api-toc-name"><code>setServers</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Replace the array of DNS server IP addresses used by default queries.</div></a>
 <a class="vael-api-toc-item" href="#lookup"><div class="vael-api-toc-name"><code>lookup</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>hostname</code> into the first found A (IPv4) or AAAA (IPv6) record via <code>getaddrinfo</code>.</div></a>
-<a class="vael-api-toc-item" href="#lookupservice"><div class="vael-api-toc-name"><code>lookupService</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>(address, port)</code> into a hostname and service name via <code>getnameinfo</code>.</div></a>
+<a class="vael-api-toc-item" href="#lookupservice"><div class="vael-api-toc-name"><code>lookupService</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>(address, port)</code> into a hostname and service name via the OS services database. Loopback addresses report <code>localhost</code>; other add...</div></a>
 <a class="vael-api-toc-item" href="#resolve"><div class="vael-api-toc-name"><code>resolve</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve DNS records of <code>rrtype</code> (default <code>&quot;A&quot;</code>) for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolve4"><div class="vael-api-toc-name"><code>resolve4</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve IPv4 (<code>A</code>) records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolve6"><div class="vael-api-toc-name"><code>resolve6</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve IPv6 (<code>AAAA</code>) records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolveany"><div class="vael-api-toc-name"><code>resolveAny</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve all available (<code>ANY</code>) records for <code>hostname</code>.</div></a>
+<a class="vael-api-toc-item" href="#resolvecaa"><div class="vael-api-toc-name"><code>resolveCaa</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>CAA</code> records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolvecname"><div class="vael-api-toc-name"><code>resolveCname</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>CNAME</code> records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolvemx"><div class="vael-api-toc-name"><code>resolveMx</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>MX</code> records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolvenaptr"><div class="vael-api-toc-name"><code>resolveNaptr</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>NAPTR</code> records for <code>hostname</code>.</div></a>
@@ -51,6 +53,7 @@ console.log(res.address, res.family);
 <a class="vael-api-toc-item" href="#resolveptr"><div class="vael-api-toc-name"><code>resolvePtr</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>PTR</code> records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolvesoa"><div class="vael-api-toc-name"><code>resolveSoa</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve the <code>SOA</code> record for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolvesrv"><div class="vael-api-toc-name"><code>resolveSrv</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>SRV</code> records for <code>hostname</code>.</div></a>
+<a class="vael-api-toc-item" href="#resolvetlsa"><div class="vael-api-toc-name"><code>resolveTlsa</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>TLSA</code> records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolvetxt"><div class="vael-api-toc-name"><code>resolveTxt</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolve <code>TXT</code> records for <code>hostname</code>.</div></a>
 <a class="vael-api-toc-item" href="#reverse"><div class="vael-api-toc-name"><code>reverse</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Reverse-resolve IP address <code>ip</code> to hostnames.</div></a>
 </div></div>
@@ -60,13 +63,15 @@ console.log(res.address, res.family);
 <a class="vael-api-toc-item" href="#resolver"><div class="vael-api-toc-name"><code>Resolver</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Independent callback-based DNS resolver instance.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Interfaces (10)</div>
+<div class="vael-api-toc-cat">Interfaces (12)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#lookupaddress"><div class="vael-api-toc-name"><code>LookupAddress</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Resolved IP address entry returned by <code>lookup(..., { all: true })</code>.</div></a>
 <a class="vael-api-toc-item" href="#lookupoptions"><div class="vael-api-toc-name"><code>LookupOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Options accepted by <code>dns.lookup()</code>.</div></a>
 <a class="vael-api-toc-item" href="#resolveoptions"><div class="vael-api-toc-name"><code>ResolveOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Options accepted by <code>resolve4()</code> and <code>resolve6()</code>.</div></a>
 <a class="vael-api-toc-item" href="#recordwithttl"><div class="vael-api-toc-name"><code>RecordWithTtl</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Address record with TTL returned when <code>{ ttl: true }</code> is passed to <code>resolve4()</code> / <code>resolve6()</code>.</div></a>
 <a class="vael-api-toc-item" href="#mxrecord"><div class="vael-api-toc-name"><code>MxRecord</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">MX mail-exchange record returned by <code>resolveMx()</code>.</div></a>
+<a class="vael-api-toc-item" href="#caarecord"><div class="vael-api-toc-name"><code>CaaRecord</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">CAA certification-authorization record returned by <code>resolveCaa()</code>. The property tag (<code>issue</code>, <code>issuewild</code>, <code>iodef</code>, ...) is the dynamic k...</div></a>
+<a class="vael-api-toc-item" href="#tlsarecord"><div class="vael-api-toc-name"><code>TlsaRecord</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">TLSA certificate-association record returned by <code>resolveTlsa()</code>.</div></a>
 <a class="vael-api-toc-item" href="#naptrrecord"><div class="vael-api-toc-name"><code>NaptrRecord</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">NAPTR record returned by <code>resolveNaptr()</code>.</div></a>
 <a class="vael-api-toc-item" href="#soarecord"><div class="vael-api-toc-name"><code>SoaRecord</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">SOA start-of-authority record returned by <code>resolveSoa()</code>.</div></a>
 <a class="vael-api-toc-item" href="#srvrecord"><div class="vael-api-toc-name"><code>SrvRecord</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">SRV service-location record returned by <code>resolveSrv()</code>.</div></a>
@@ -261,7 +266,9 @@ lookup("localhost", { all: true }, (err, addresses) => {
   callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, hostname: <span class="vael-tok-kw">string</span>, service: <span class="vael-tok-kw">string</span>) =&gt; <span class="vael-tok-kw">void</span>,
 ): <span class="vael-tok-kw">void</span>;</code></pre>
 
-Resolve `(address, port)` into a hostname and service name via `getnameinfo`.
+Resolve `(address, port)` into a hostname and service name via the OS
+services database. Loopback addresses report `localhost`; other
+addresses are returned in numeric form (no PTR reverse lookup).
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>address</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>IPv4 or IPv6 address string.</td></tr><tr><td><code>port</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Numeric port (<code>0..=65535</code>).</td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, hostname: <span class="vael-tok-kw">string</span>, service: <span class="vael-tok-kw">string</span>) =&gt; <span class="vael-tok-kw">void</span></code></td><td>Callback invoked with <code>(err, hostname, service)</code>.</td></tr></tbody></table></div>
 
@@ -408,6 +415,29 @@ Resolve all available (`ANY`) records for `hostname`.
 import { resolveAny } from "node:dns";
 
 resolveAny("example.com", (err, records) => {
+  if (!err) console.log(records);
+});
+```
+
+### resolveCaa
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> resolveCaa(
+  hostname: <span class="vael-tok-kw">string</span>,
+  callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#caarecord">CaaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Resolve `CAA` records for `hostname`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>hostname</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#caarecord">CaaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { resolveCaa } from "node:dns";
+resolveCaa("example.com", (err, records) => {
   if (!err) console.log(records);
 });
 ```
@@ -580,6 +610,29 @@ resolveSrv("_xmpp._tcp.example.com", (err, records) => {
 });
 ```
 
+### resolveTlsa
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> resolveTlsa(
+  hostname: <span class="vael-tok-kw">string</span>,
+  callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#tlsarecord">TlsaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Resolve `TLSA` records for `hostname`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>hostname</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#tlsarecord">TlsaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { resolveTlsa } from "node:dns";
+resolveTlsa("_443._tcp.example.com", (err, records) => {
+  if (!err) console.log(records);
+});
+```
+
 ### resolveTxt
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -658,6 +711,7 @@ reverse("127.0.0.1", (err, hostnames) => {
       callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <span class="vael-tok-kw">string</span>[] | <a class="vael-type-link" href="#recordwithttl">RecordWithTtl</a>[]) =&gt; <span class="vael-tok-kw">void</span>,
     ): <span class="vael-tok-kw">void</span>;
   resolveAny(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#anyrecord">AnyRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
+  resolveCaa(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#caarecord">CaaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   resolveCname(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <span class="vael-tok-kw">string</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   resolveMx(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#mxrecord">MxRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   resolveNaptr(
@@ -668,6 +722,7 @@ reverse("127.0.0.1", (err, hostnames) => {
   resolvePtr(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <span class="vael-tok-kw">string</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   resolveSoa(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, address: <a class="vael-type-link" href="#soarecord">SoaRecord</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   resolveSrv(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#srvrecord">SrvRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
+  resolveTlsa(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#tlsarecord">TlsaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   resolveTxt(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <span class="vael-tok-kw">string</span>[][]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   reverse(ip: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, hostnames: <span class="vael-tok-kw">string</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
 }</code></pre>
@@ -899,6 +954,27 @@ resolver.resolveAny("example.com", (err, records) => {
 });
 ```
 
+#### Resolver.resolveCaa
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
+<pre class="vael-sig"><code>resolveCaa(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#caarecord">CaaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Resolve `CAA` records for `hostname`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>hostname</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#caarecord">CaaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { Resolver } from "node:dns";
+const resolver = new Resolver();
+resolver.resolveCaa("example.com", (err, records) => {
+  if (!err) console.log(records);
+});
+```
+
 #### Resolver.resolveCname
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
@@ -1056,6 +1132,27 @@ resolver.resolveSrv("_xmpp._tcp.example.com", (err, records) => {
 });
 ```
 
+#### Resolver.resolveTlsa
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
+<pre class="vael-sig"><code>resolveTlsa(hostname: <span class="vael-tok-kw">string</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#tlsarecord">TlsaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Resolve `TLSA` records for `hostname`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>hostname</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, addresses: <a class="vael-type-link" href="#tlsarecord">TlsaRecord</a>[]) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { Resolver } from "node:dns";
+const resolver = new Resolver();
+resolver.resolveTlsa("_443._tcp.example.com", (err, records) => {
+  if (!err) console.log(records);
+});
+```
+
 #### Resolver.resolveTxt
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
@@ -1156,13 +1253,46 @@ Address record with TTL returned when `{ ttl: true }` is passed to `resolve4()` 
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> MxRecord {
+  <span class="vael-tok-kw">type</span>: <span class="vael-tok-str">&quot;MX&quot;</span>;
   priority: <span class="vael-tok-kw">number</span>;
   exchange: <span class="vael-tok-kw">string</span>;
 }</code></pre>
 
 MX mail-exchange record returned by `resolveMx()`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>priority</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Mail exchange preference priority.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>exchange</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Mail server hostname.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>type</code> </td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;MX&quot;</span></code></td><td>Record type, always <code>&quot;MX&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>priority</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Mail exchange preference priority.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>exchange</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Mail server hostname.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+
+### CaaRecord
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> CaaRecord {
+  critical: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">type</span>: <span class="vael-tok-str">&quot;CAA&quot;</span>;
+  issue?: <span class="vael-tok-kw">string</span>;
+  issuewild?: <span class="vael-tok-kw">string</span>;
+  iodef?: <span class="vael-tok-kw">string</span>;
+  [tag: <span class="vael-tok-kw">string</span>]: <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">number</span>;
+}</code></pre>
+
+CAA certification-authorization record returned by `resolveCaa()`.
+The property tag (`issue`, `issuewild`, `iodef`, ...) is the
+dynamic key holding the value.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>critical</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Issuer-critical flag byte (128 = critical).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>type</code> </td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;CAA&quot;</span></code></td><td>Record type, always <code>&quot;CAA&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>issue</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><code>issue</code> CAA property value, when present.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>issuewild</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><code>issuewild</code> CAA property value, when present.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>iodef</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><code>iodef</code> CAA property value, when present.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+
+### TlsaRecord
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> TlsaRecord {
+  certUsage: <span class="vael-tok-kw">number</span>;
+  selector: <span class="vael-tok-kw">number</span>;
+  match: <span class="vael-tok-kw">number</span>;
+  data: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>;
+}</code></pre>
+
+TLSA certificate-association record returned by `resolveTlsa()`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>certUsage</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Certificate usage selector.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>selector</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Selector.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>match</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Matching type.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>data</code> </td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a></code></td><td>Certificate association data.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ### NaptrRecord
 
@@ -1201,6 +1331,7 @@ SOA start-of-authority record returned by `resolveSoa()`.
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> SrvRecord {
+  <span class="vael-tok-kw">type</span>: <span class="vael-tok-str">&quot;SRV&quot;</span>;
   priority: <span class="vael-tok-kw">number</span>;
   weight: <span class="vael-tok-kw">number</span>;
   port: <span class="vael-tok-kw">number</span>;
@@ -1209,7 +1340,7 @@ SOA start-of-authority record returned by `resolveSoa()`.
 
 SRV service-location record returned by `resolveSrv()`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>priority</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Priority of the target host.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>weight</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Relative weight for records with equal priority.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>port</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Target TCP or UDP port.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>name</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Target hostname.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>type</code> </td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;SRV&quot;</span></code></td><td>Record type, always <code>&quot;SRV&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>priority</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Priority of the target host.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>weight</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Relative weight for records with equal priority.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>port</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Target TCP or UDP port.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>name</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Target hostname.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ### ResolverOptions
 
@@ -1222,7 +1353,7 @@ SRV service-location record returned by `resolveSrv()`.
 
 Options accepted by `new Resolver(options)`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>timeout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Query timeout in milliseconds (<code>-1</code> for default).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>tries</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Maximum retry attempts per DNS query.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>maxTimeout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Maximum UDP payload size in bytes.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>timeout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Per-attempt query timeout in milliseconds (<code>-1</code> or <code>0</code> selects the 5 s default).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>tries</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Rounds over the server list per query (default <code>1</code>); values <code>1..=2147483647</code> are accepted and capped internally at <code>32</code> rounds per query; the overall budget is <code>timeout x tries</code>, capped by <code>maxTimeout</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>maxTimeout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Overall query budget cap in milliseconds (<code>0</code> or <code>-1</code> means no cap beyond <code>timeout x tries</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ### DnsPromises
 
@@ -1235,6 +1366,7 @@ Options accepted by `new Resolver(options)`.
   resolve4: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve4;
   resolve6: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve6;
   resolveAny: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveAny;
+  resolveCaa: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveCaa;
   resolveCname: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveCname;
   resolveMx: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveMx;
   resolveNaptr: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveNaptr;
@@ -1242,6 +1374,7 @@ Options accepted by `new Resolver(options)`.
   resolvePtr: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolvePtr;
   resolveSoa: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveSoa;
   resolveSrv: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveSrv;
+  resolveTlsa: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveTlsa;
   resolveTxt: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveTxt;
   reverse: <span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).reverse;
   getServers: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getservers">getServers</a>;
@@ -1252,7 +1385,7 @@ Options accepted by `new Resolver(options)`.
 
 Promise-based DNS API surface (`node:dns/promises`).
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>Resolver</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).Resolver</code></td><td>Promise-based <code>Resolver</code> constructor.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>lookup</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).lookup</code></td><td>Resolve <code>hostname</code> using OS <code>getaddrinfo</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>lookupService</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).lookupService</code></td><td>Reverse-resolve <code>(address, port)</code> to <code>{ hostname, service }</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolve</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve</code></td><td>Resolve DNS records of <code>rrtype</code> for <code>hostname</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolve4</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve4</code></td><td>Resolve IPv4 (<code>A</code>) records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolve6</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve6</code></td><td>Resolve IPv6 (<code>AAAA</code>) records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveAny</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveAny</code></td><td>Resolve <code>ANY</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveCname</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveCname</code></td><td>Resolve <code>CNAME</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveMx</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveMx</code></td><td>Resolve <code>MX</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveNaptr</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveNaptr</code></td><td>Resolve <code>NAPTR</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveNs</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveNs</code></td><td>Resolve <code>NS</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolvePtr</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolvePtr</code></td><td>Resolve <code>PTR</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveSoa</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveSoa</code></td><td>Resolve <code>SOA</code> record.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveSrv</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveSrv</code></td><td>Resolve <code>SRV</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveTxt</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveTxt</code></td><td>Resolve <code>TXT</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>reverse</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).reverse</code></td><td>Reverse-resolve an IP address to hostnames.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>getServers</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getservers">getServers</a></code></td><td>Return configured DNS servers.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>setServers</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setservers">setServers</a></code></td><td>Configure DNS servers.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>getDefaultResultOrder</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getdefaultresultorder">getDefaultResultOrder</a></code></td><td>Return default <code>lookup()</code> result order.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>setDefaultResultOrder</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setdefaultresultorder">setDefaultResultOrder</a></code></td><td>Set default <code>lookup()</code> result order.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>Resolver</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).Resolver</code></td><td>Promise-based <code>Resolver</code> constructor.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>lookup</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).lookup</code></td><td>Resolve <code>hostname</code> using OS <code>getaddrinfo</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>lookupService</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).lookupService</code></td><td>Reverse-resolve <code>(address, port)</code> to <code>{ hostname, service }</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolve</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve</code></td><td>Resolve DNS records of <code>rrtype</code> for <code>hostname</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolve4</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve4</code></td><td>Resolve IPv4 (<code>A</code>) records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolve6</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolve6</code></td><td>Resolve IPv6 (<code>AAAA</code>) records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveAny</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveAny</code></td><td>Resolve <code>ANY</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveCaa</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveCaa</code></td><td>Resolve <code>CAA</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveCname</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveCname</code></td><td>Resolve <code>CNAME</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveMx</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveMx</code></td><td>Resolve <code>MX</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveNaptr</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveNaptr</code></td><td>Resolve <code>NAPTR</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveNs</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveNs</code></td><td>Resolve <code>NS</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolvePtr</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolvePtr</code></td><td>Resolve <code>PTR</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveSoa</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveSoa</code></td><td>Resolve <code>SOA</code> record.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveSrv</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveSrv</code></td><td>Resolve <code>SRV</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveTlsa</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveTlsa</code></td><td>Resolve <code>TLSA</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>resolveTxt</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).resolveTxt</code></td><td>Resolve <code>TXT</code> records.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>reverse</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> import(<span class="vael-tok-str">&quot;node:dns/promises&quot;</span>).reverse</code></td><td>Reverse-resolve an IP address to hostnames.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>getServers</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getservers">getServers</a></code></td><td>Return configured DNS servers.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>setServers</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setservers">setServers</a></code></td><td>Configure DNS servers.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>getDefaultResultOrder</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getdefaultresultorder">getDefaultResultOrder</a></code></td><td>Return default <code>lookup()</code> result order.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>setDefaultResultOrder</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setdefaultresultorder">setDefaultResultOrder</a></code></td><td>Set default <code>lookup()</code> result order.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ## Type Aliases
 
@@ -1273,6 +1406,8 @@ DNS address ordering preference accepted by `setDefaultResultOrder()` and `looku
   | ({ <span class="vael-tok-kw">type</span>: <span class="vael-tok-str">&quot;SOA&quot;</span> } &amp; <a class="vael-type-link" href="#soarecord">SoaRecord</a>)
   | ({ <span class="vael-tok-kw">type</span>: <span class="vael-tok-str">&quot;SRV&quot;</span> } &amp; <a class="vael-type-link" href="#srvrecord">SrvRecord</a>)
   | { <span class="vael-tok-kw">type</span>: <span class="vael-tok-str">&quot;TXT&quot;</span>; entries: <span class="vael-tok-kw">string</span>[] }
+  | <a class="vael-type-link" href="#caarecord">CaaRecord</a>
+  | <a class="vael-type-link" href="#tlsarecord">TlsaRecord</a>
   | { <span class="vael-tok-kw">type</span>: <span class="vael-tok-str">&quot;NS&quot;</span> | <span class="vael-tok-str">&quot;PTR&quot;</span> | <span class="vael-tok-str">&quot;CNAME&quot;</span>; value: <span class="vael-tok-kw">string</span> };</code></pre>
 
 Union of typed DNS records returned by `resolveAny()`.
@@ -1543,7 +1678,7 @@ Promise-based DNS API (`node:dns/promises`).
   getServers: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getservers">getServers</a>;
   <span class="vael-tok-cmt">/** Resolve hostname via OS `getaddrinfo`. @since 0.0.0-alpha.2 */</span>
   lookup: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#lookup">lookup</a>;
-  <span class="vael-tok-cmt">/** Reverse-resolve address and port via OS `getnameinfo`. @since 0.0.0-alpha.2 */</span>
+  <span class="vael-tok-cmt">/** Reverse-resolve address and port via the OS services database. @since 0.0.0-alpha.2 */</span>
   lookupService: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#lookupservice">lookupService</a>;
   <span class="vael-tok-cmt">/** Promise-based DNS API (`node:dns/promises`). @since 0.0.0-alpha.2 */</span>
   <span class="vael-tok-kw">readonly</span> promises: <a class="vael-type-link" href="#dnspromises">DnsPromises</a>;
@@ -1555,6 +1690,8 @@ Promise-based DNS API (`node:dns/promises`).
   resolve6: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolve6">resolve6</a>;
   <span class="vael-tok-cmt">/** Resolve `ANY` records. @since 0.0.0-alpha.2 */</span>
   resolveAny: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolveany">resolveAny</a>;
+  <span class="vael-tok-cmt">/** Resolve `CAA` records. @since 0.0.0-alpha.2 */</span>
+  resolveCaa: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolvecaa">resolveCaa</a>;
   <span class="vael-tok-cmt">/** Resolve `CNAME` records. @since 0.0.0-alpha.2 */</span>
   resolveCname: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolvecname">resolveCname</a>;
   <span class="vael-tok-cmt">/** Resolve `MX` records. @since 0.0.0-alpha.2 */</span>
@@ -1569,6 +1706,8 @@ Promise-based DNS API (`node:dns/promises`).
   resolveSoa: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolvesoa">resolveSoa</a>;
   <span class="vael-tok-cmt">/** Resolve `SRV` records. @since 0.0.0-alpha.2 */</span>
   resolveSrv: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolvesrv">resolveSrv</a>;
+  <span class="vael-tok-cmt">/** Resolve `TLSA` records. @since 0.0.0-alpha.2 */</span>
+  resolveTlsa: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolvetlsa">resolveTlsa</a>;
   <span class="vael-tok-cmt">/** Resolve `TXT` records. @since 0.0.0-alpha.2 */</span>
   resolveTxt: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#resolvetxt">resolveTxt</a>;
   <span class="vael-tok-cmt">/** Reverse-resolve IP address to hostnames. @since 0.0.0-alpha.2 */</span>

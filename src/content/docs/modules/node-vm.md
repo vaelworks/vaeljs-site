@@ -1,10 +1,13 @@
 ---
 title: "node:vm"
-description: "Synchronous JavaScript compilation and execution. QuickJS also supports fresh same-heap realms; V8 rejects cross-realm operations with..."
+description: "Synchronous JavaScript compilation and execution. QuickJS also supports fresh same-heap realms; V8 has no guest realms (the embedder cann..."
 ---
 
 Synchronous JavaScript compilation and execution. QuickJS also supports fresh
-same-heap realms; V8 rejects cross-realm operations with `ERR_NOT_IMPLEMENTED`.
+same-heap realms; V8 has no guest realms (the embedder cannot safely
+enter bare contexts) and rejects `createContext`, `runInContext`,
+`runInNewContext`, `Script.runInContext`/`runInNewContext`, and
+`compileFunction({ parsingContext })` with `ERR_NOT_IMPLEMENTED`.
 This is not a security sandbox. Objects and callbacks carry their own authority.
 
 <div class="vael-api-header-card">
@@ -19,15 +22,16 @@ This is not a security sandbox. Objects and callbacks carry their own authority.
 <div class="vael-api-toc">
 <div class="vael-api-toc-title">API Symbols</div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Functions (7)</div>
+<div class="vael-api-toc-cat">Functions (8)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#createscript"><div class="vael-api-toc-name"><code>createScript</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc"></div></a>
-<a class="vael-api-toc-item" href="#createcontext"><div class="vael-api-toc-name"><code>createContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">Returns the same sandbox. QuickJS only; 32 lifetime realms per runtime.</div></a>
-<a class="vael-api-toc-item" href="#iscontext"><div class="vael-api-toc-name"><code>isContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#createcontext"><div class="vael-api-toc-name"><code>createContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">Returns the same sandbox. QuickJS only; 128 lifetime realms per runtime.</div></a>
+<a class="vael-api-toc-item" href="#iscontext"><div class="vael-api-toc-name"><code>isContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">Whether <code>value</code> is a contextified sandbox. Throws <code>ERR_INVALID_ARG_TYPE</code> for non-objects and functions (Node parity).</div></a>
 <a class="vael-api-toc-item" href="#runinthiscontext"><div class="vael-api-toc-name"><code>runInThisContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc"></div></a>
 <a class="vael-api-toc-item" href="#runincontext"><div class="vael-api-toc-name"><code>runInContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc"></div></a>
-<a class="vael-api-toc-item" href="#runinnewcontext"><div class="vael-api-toc-name"><code>runInNewContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">Each new QuickJS context uses one of 32 lifetime realm slots per runtime, even if the script throws. Once exhausted, new contexts throw...</div></a>
+<a class="vael-api-toc-item" href="#runinnewcontext"><div class="vael-api-toc-name"><code>runInNewContext</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">Each new QuickJS context uses one of 128 lifetime realm slots per runtime, even if the script throws. Once exhausted, new contexts throw...</div></a>
 <a class="vael-api-toc-item" href="#compilefunction"><div class="vael-api-toc-name"><code>compileFunction</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#measurememory"><div class="vael-api-toc-name"><code>measureMemory</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">Measure memory of contexts. Neither engine can attribute heap usage to individual contexts yet, so the returned promise rejects with...</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Classes (1)</div>
@@ -79,7 +83,7 @@ const script = createScript("40 + 2");
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createContext&lt;T <span class="vael-tok-kw">extends</span> object&gt;(sandbox: T, options?: <a class="vael-type-link" href="#contextoptions">ContextOptions</a>): T;
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createContext(sandbox?: <span class="vael-tok-kw">typeof</span> constants.DONT_CONTEXTIFY, options?: <a class="vael-type-link" href="#contextoptions">ContextOptions</a>): object;</code></pre>
 
-Returns the same sandbox. QuickJS only; 32 lifetime realms per runtime.
+Returns the same sandbox. QuickJS only; 128 lifetime realms per runtime.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>sandbox</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">T | <span class="vael-tok-kw">typeof</span> constants.DONT_CONTEXTIFY</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#contextoptions">ContextOptions</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
@@ -100,9 +104,12 @@ const global = createContext(constants.DONT_CONTEXTIFY); // QuickJS
 ### isContext
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
-<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> isContext(value: object): <span class="vael-tok-kw">boolean</span>;</code></pre>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> isContext(value: <span class="vael-tok-kw">unknown</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td><code class="vael-type-inline">object</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+Whether `value` is a contextified sandbox. Throws
+`ERR_INVALID_ARG_TYPE` for non-objects and functions (Node parity).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
 
@@ -158,9 +165,12 @@ runInContext("n + 1", createContext({ n: 41 })); // QuickJS
   options?: (<a class="vael-type-link" href="#scriptoptions">ScriptOptions</a> &amp; <a class="vael-type-link" href="#runningscriptinnewcontextoptions">RunningScriptInNewContextOptions</a>) | <span class="vael-tok-kw">string</span>,
 ): <span class="vael-tok-kw">any</span>;</code></pre>
 
-Each new QuickJS context uses one of 32 lifetime realm slots per runtime,
+Each new QuickJS context uses one of 128 lifetime realm slots per runtime,
 even if the script throws. Once exhausted, new contexts throw
 `ERR_VM_CONTEXT_LIMIT`. Use `createContext` and `runInContext` to reuse a context.
+Compile-once note: the one-shot `runIn*Context` helpers compile the
+source exactly once; `Script` instances compile eagerly in the
+constructor and recompile on each run (no code cache is retained).
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>code</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>sandbox</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">object | <span class="vael-tok-kw">typeof</span> constants.DONT_CONTEXTIFY</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(<a class="vael-type-link" href="#scriptoptions">ScriptOptions</a> &amp; <a class="vael-type-link" href="#runningscriptinnewcontextoptions">RunningScriptInNewContextOptions</a>) | <span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
@@ -191,6 +201,34 @@ runInNewContext("n + 1", { n: 41 }); // QuickJS
 ```ts
 import { compileFunction } from "node:vm";
 compileFunction("return n + 1", ["n"])(41);
+```
+
+### measureMemory
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> measureMemory(options?: {
+  mode?: <span class="vael-tok-kw">string</span>;
+  context?: object;
+  contexts?: object[];
+}): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;{ total: <span class="vael-tok-kw">number</span>; contexts: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array</a>&lt;{ total: <span class="vael-tok-kw">number</span> }&gt; }&gt;;</code></pre>
+
+Measure memory of contexts. Neither engine can attribute heap
+usage to individual contexts yet, so the returned promise rejects
+with `ERR_NOT_IMPLEMENTED` instead of inventing numbers.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{
+    mode?: <span class="vael-tok-kw">string</span>;
+    context?: object;
+    contexts?: object[];
+  }</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener">Promise</a>&lt;{ total: <span class="vael-tok-kw">number</span>; contexts: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array</a>&lt;{ total: <span class="vael-tok-kw">number</span> }&gt; }&gt;</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { measureMemory } from "node:vm";
+await measureMemory().catch((error) => error.code); // "ERR_NOT_IMPLEMENTED"
 ```
 
 ## Classes
@@ -268,7 +306,7 @@ new Script("n + 1").runInContext(createContext({ n: 41 })); // QuickJS
   options?: <a class="vael-type-link" href="#runningscriptinnewcontextoptions">RunningScriptInNewContextOptions</a>,
 ): <span class="vael-tok-kw">any</span>;</code></pre>
 
-Each new QuickJS context uses one of 32 lifetime realm slots per runtime,
+Each new QuickJS context uses one of 128 lifetime realm slots per runtime,
 even if the script throws. Once exhausted, new contexts throw
 `ERR_VM_CONTEXT_LIMIT`. Use `createContext` and `runInContext` to reuse a context.
 
@@ -311,7 +349,7 @@ new Script("1").createCachedData().length; // 0
   microtaskMode?: <span class="vael-tok-str">&quot;afterEvaluate&quot;</span>;
 }</code></pre>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>name</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>origin</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>codeGeneration</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ strings?: <span class="vael-tok-kw">boolean</span>; wasm?: <span class="vael-tok-kw">boolean</span> }</code></td><td>Restrictions that cannot be enforced are rejected.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>microtaskMode</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;afterEvaluate&quot;</span></code></td><td>Recognized but not implemented.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>name</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Human-readable context label retained on the realm and used in script-origin diagnostics (QuickJS).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>origin</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Human-readable context origin, retained with <code>name</code> (QuickJS).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>codeGeneration</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ strings?: <span class="vael-tok-kw">boolean</span>; wasm?: <span class="vael-tok-kw">boolean</span> }</code></td><td>Restrictions that cannot be enforced are rejected.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>microtaskMode</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;afterEvaluate&quot;</span></code></td><td>Recognized but not implemented.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr></tbody></table></div>
 
 ### ScriptOptions
 
@@ -336,7 +374,7 @@ new Script("1").createCachedData().length; // 0
   breakOnSigint?: <span class="vael-tok-kw">boolean</span>;
 }</code></pre>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>timeout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Synchronous deadline in milliseconds (integer, 1 through 4294967295).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>displayErrors</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>breakOnSigint</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><code>true</code> throws <code>ERR_NOT_IMPLEMENTED</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>timeout</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Synchronous deadline in milliseconds (integer, 1 through 4294967295).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>displayErrors</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>breakOnSigint</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>When <code>true</code>, an OS SIGINT during synchronous execution interrupts the script with <code>ERR_SCRIPT_EXECUTION_INTERRUPTED</code> instead of terminating the process. Nested armed runs share one reference-counted OS subscription. On Lite wasm32 builds (where no OS SIGINT subscription exists), or when the OS subscription fails, requesting <code>breakOnSigint: true</code> fails closed with <code>ERR_NOT_IMPLEMENTED</code> instead of running uninterruptible.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr></tbody></table></div>
 
 ### RunningScriptInNewContextOptions
 
@@ -386,6 +424,7 @@ new Script("1").createCachedData().length; // 0
   runInNewContext: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#runinnewcontext">runInNewContext</a>;
   runInThisContext: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#runinthiscontext">runInThisContext</a>;
   compileFunction: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#compilefunction">compileFunction</a>;
+  measureMemory: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#measurememory">measureMemory</a>;
   constants: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#constants-1">constants</a>;
 };
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">default</span> vm;</code></pre>

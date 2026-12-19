@@ -54,6 +54,13 @@ Web Streams controller constructor for `ReadableStreamDefaultController`.
 
 Web Streams reader constructor for `ReadableStreamDefaultReader`.
 
+### ReadableStreamBYOBRequest
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> ReadableStreamBYOBRequest: <a class="vael-type-link" href="#readablestreambyobrequestconstructor">ReadableStreamBYOBRequestConstructor</a>;</code></pre>
+
+Pending BYOB read request constructor.
+
 ### WritableStream
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -88,6 +95,34 @@ Web Streams constructor for `TransformStream`.
 <pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> TransformStreamDefaultController: <a class="vael-type-link" href="#transformstreamdefaultcontrollerconstructor">TransformStreamDefaultControllerConstructor</a>;</code></pre>
 
 Web Streams controller constructor for `TransformStreamDefaultController`.
+
+### TextEncoderStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> TextEncoderStream: <a class="vael-type-link" href="#textencoderstreamconstructor">TextEncoderStreamConstructor</a>;</code></pre>
+
+Web Streams constructor for `TextEncoderStream`.
+
+### TextDecoderStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> TextDecoderStream: <a class="vael-type-link" href="#textdecoderstreamconstructor">TextDecoderStreamConstructor</a>;</code></pre>
+
+Web Streams constructor for `TextDecoderStream`.
+
+### CompressionStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> CompressionStream: <a class="vael-type-link" href="#compressionstreamconstructor">CompressionStreamConstructor</a>;</code></pre>
+
+Web Streams constructor for `CompressionStream`.
+
+### DecompressionStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> DecompressionStream: <a class="vael-type-link" href="#decompressionstreamconstructor">DecompressionStreamConstructor</a>;</code></pre>
+
+Web Streams constructor for `DecompressionStream`.
 
 ### ByteLengthQueuingStrategy
 
@@ -159,6 +194,13 @@ WHATWG `URL` constructor.
 
 WHATWG `URLSearchParams` constructor.
 
+### URLPattern
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> URLPattern: <a class="vael-type-link" href="#urlpatternconstructor">URLPatternConstructor</a>;</code></pre>
+
+WHATWG `URLPattern` constructor.
+
 ### Blob
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -193,6 +235,27 @@ Standard `Event` constructor.
 <pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> CustomEvent: <a class="vael-type-link" href="#customeventconstructor">CustomEventConstructor</a>;</code></pre>
 
 Standard `CustomEvent` constructor.
+
+### MessageEvent
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> MessageEvent: <a class="vael-type-link" href="#messageeventconstructor">MessageEventConstructor</a>;</code></pre>
+
+Standard `MessageEvent` constructor.
+
+### ErrorEvent
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> ErrorEvent: <a class="vael-type-link" href="#erroreventconstructor">ErrorEventConstructor</a>;</code></pre>
+
+Standard `ErrorEvent` constructor.
+
+### CloseEvent
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> CloseEvent: <a class="vael-type-link" href="#closeeventconstructor">CloseEventConstructor</a>;</code></pre>
+
+Standard `CloseEvent` constructor.
 
 ### EventTarget
 
@@ -243,6 +306,13 @@ Standard `MessagePort` constructor.
 
 Standard `BroadcastChannel` constructor.
 
+### WebSocket
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> WebSocket: <a class="vael-type-link" href="#websocketconstructor">WebSocketConstructor</a>;</code></pre>
+
+WHATWG / WinterTC `WebSocket` constructor.
+
 ### performance
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -277,6 +347,41 @@ High-resolution `performance` clock and timeline API on `globalThis.performance`
 <pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> PerformanceObserver: <a class="vael-type-link" href="#performanceobserverconstructor">PerformanceObserverConstructor</a>;</code></pre>
 
 `PerformanceObserver` constructor.
+
+### Performance
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> Performance: <a class="vael-type-link" href="#performanceconstructor">PerformanceConstructor</a>;</code></pre>
+
+`Performance` constructor (non-constructible; `globalThis.performance` is its sole instance).
+
+### PerformanceObserverEntryList
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> PerformanceObserverEntryList: <a class="vael-type-link" href="#performanceobserverentrylistconstructor">PerformanceObserverEntryListConstructor</a>;</code></pre>
+
+`PerformanceObserverEntryList` constructor (non-constructible; delivered to observer callbacks).
+
+### PerformanceResourceTiming
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> PerformanceResourceTiming: <a class="vael-type-link" href="#performanceresourcetimingconstructor">PerformanceResourceTimingConstructor</a>;</code></pre>
+
+`PerformanceResourceTiming` constructor (non-constructible; created by the performance timeline).
+
+### Navigator
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> Navigator: <a class="vael-type-link" href="#navigatorconstructor">NavigatorConstructor</a>;</code></pre>
+
+`Navigator` constructor (non-constructible; `globalThis.navigator` is its sole instance).
+
+### navigator
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">const</span> navigator: <a class="vael-type-link" href="#navigator-2">Navigator</a>;</code></pre>
+
+Runtime identity and parallelism information on `globalThis.navigator`.
 
 ### Headers
 
@@ -314,6 +419,13 @@ Binary view or buffer source accepted by encoding and cryptography APIs.
 <pre class="vael-sig"><code><span class="vael-tok-kw">type</span> VaelBlobPart = <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a> | <a class="vael-type-link" href="#blob-1">Blob</a>;</code></pre>
 
 Primitive or binary chunk source accepted by `Blob` and `File` constructors.
+
+### CompressionFormat
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">type</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">type</span> CompressionFormat = <span class="vael-tok-str">&quot;gzip&quot;</span> | <span class="vael-tok-str">&quot;deflate&quot;</span> | <span class="vael-tok-str">&quot;deflate-raw&quot;</span>;</code></pre>
+
+Compression format accepted by `CompressionStream` and `DecompressionStream`.
 
 ### AlgorithmIdentifier
 
@@ -370,6 +482,13 @@ WebCrypto key classification.
 
 Input accepted by `new URLSearchParams(init)`.
 
+### URLPatternInput
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">type</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">type</span> URLPatternInput = <span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#urlpatterninit">URLPatternInit</a>;</code></pre>
+
+Input accepted by the `URLPattern` constructor, `test()`, and `exec()`.
+
 ### FormDataEntryValue
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">type</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -387,7 +506,7 @@ Event listener function or object implementing `handleEvent()`.
 ### PerformanceObserverCallback
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">type</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
-<pre class="vael-sig"><code><span class="vael-tok-kw">type</span> PerformanceObserverCallback = (list: <a class="vael-type-link" href="#performanceobserverentrylist">PerformanceObserverEntryList</a>, observer: <a class="vael-type-link" href="#performanceobserver-1">PerformanceObserver</a>) =&gt; <span class="vael-tok-kw">void</span>;</code></pre>
+<pre class="vael-sig"><code><span class="vael-tok-kw">type</span> PerformanceObserverCallback = (list: <a class="vael-type-link" href="#performanceobserverentrylist-1">PerformanceObserverEntryList</a>, observer: <a class="vael-type-link" href="#performanceobserver-1">PerformanceObserver</a>) =&gt; <span class="vael-tok-kw">void</span>;</code></pre>
 
 Callback invoked by `PerformanceObserver` when new entries arrive.
 
@@ -568,6 +687,28 @@ Cancel an interval scheduled via `setInterval()`.
 ```ts
 const id = setInterval(() => {}, 10);
 clearInterval(id);
+```
+
+### reportError
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">declare</span> <span class="vael-tok-kw">function</span> reportError(error: <span class="vael-tok-kw">any</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Report an error through the host error-reporting channel: dispatches
+an `error` `ErrorEvent` on `globalThis` when possible, otherwise
+routes to `uncaughtException` handling. Never throws for a reported
+value.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>error</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">any</span></code></td><td>The value to report (required; may be <code>undefined</code>).</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when called with no arguments.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+reportError(new Error("boom"));
 ```
 
 ### fetch
@@ -1106,6 +1247,70 @@ const item = new ReadableStreamDefaultReader();
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#readablestreamdefaultreader-1">ReadableStreamDefaultReader</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
 
+### ReadableStreamBYOBRequest
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> ReadableStreamBYOBRequest {
+  <span class="vael-tok-kw">readonly</span> view: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <span class="vael-tok-kw">null</span>;
+  respond(bytesWritten: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;
+  respondWithNewView(view: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>): <span class="vael-tok-kw">void</span>;
+}</code></pre>
+
+Pending BYOB read request returned by `ReadableByteStreamController.byobRequest`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>view</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <span class="vael-tok-kw">null</span></code></td><td>Destination view of the pending request, or <code>null</code> once responded to.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### ReadableStreamBYOBRequest.respond
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>respond(bytesWritten: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Report that `bytesWritten` bytes were fulfilled into `view`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>bytesWritten</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when the request was already responded to or invalidated.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+request.respond(4);
+```
+
+#### ReadableStreamBYOBRequest.respondWithNewView
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>respondWithNewView(view: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Respond with a new view over the filled bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>view</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when the request was already responded to or invalidated.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+request.respondWithNewView(new Uint8Array([65]));
+```
+
+### ReadableStreamBYOBRequestConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> ReadableStreamBYOBRequestConstructor {
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#readablestreambyobrequest-1">ReadableStreamBYOBRequest</a>;
+}</code></pre>
+
+Constructor interface for `ReadableStreamBYOBRequest` (not directly constructible).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#readablestreambyobrequest-1">ReadableStreamBYOBRequest</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
 ### ReadableStream
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -1628,6 +1833,162 @@ const item = new TransformStream();
 ```
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#transformstream-1">TransformStream</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
+
+### TextDecoderStreamOptions
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> TextDecoderStreamOptions {
+  fatal?: <span class="vael-tok-kw">boolean</span>;
+  ignoreBOM?: <span class="vael-tok-kw">boolean</span>;
+}</code></pre>
+
+Options accepted by `new TextDecoderStream(label, options)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>fatal</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Throw on invalid sequences instead of inserting U+FFFD.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>ignoreBOM</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether a leading byte-order mark is preserved in the output.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### TextEncoderStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> TextEncoderStream <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#transformstream-1">TransformStream</a>&lt;<span class="vael-tok-kw">string</span>, <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt; {
+  <span class="vael-tok-kw">readonly</span> encoding: <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Transform stream encoding strings as UTF-8 bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Fixed encoding label (<code>&quot;utf-8&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### TextEncoderStreamConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> TextEncoderStreamConstructor {
+  <span class="vael-tok-kw">new</span> (): <a class="vael-type-link" href="#textencoderstream-1">TextEncoderStream</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#textencoderstream-1">TextEncoderStream</a>;
+}</code></pre>
+
+Constructor interface for `TextEncoderStream`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (): <a class="vael-type-link" href="#textencoderstream-1">TextEncoderStream</a>;</code></pre>
+
+Construct a new `TextEncoderStream` instance.
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const item = new TextEncoderStream();
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#textencoderstream-1">TextEncoderStream</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### TextDecoderStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> TextDecoderStream <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#transformstream-1">TransformStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>, <span class="vael-tok-kw">string</span>&gt; {
+  <span class="vael-tok-kw">readonly</span> encoding: <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Transform stream decoding bytes into strings.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Encoding label used by the decoder.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### TextDecoderStreamConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> TextDecoderStreamConstructor {
+  <span class="vael-tok-kw">new</span> (label?: <span class="vael-tok-kw">string</span>, options?: <a class="vael-type-link" href="#textdecoderstreamoptions">TextDecoderStreamOptions</a>): <a class="vael-type-link" href="#textdecoderstream-1">TextDecoderStream</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#textdecoderstream-1">TextDecoderStream</a>;
+}</code></pre>
+
+Constructor interface for `TextDecoderStream`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (label?: <span class="vael-tok-kw">string</span>, options?: <a class="vael-type-link" href="#textdecoderstreamoptions">TextDecoderStreamOptions</a>): <a class="vael-type-link" href="#textdecoderstream-1">TextDecoderStream</a>;</code></pre>
+
+Construct a new `TextDecoderStream` instance.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#textdecoderstreamoptions">TextDecoderStreamOptions</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const item = new TextDecoderStream();
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#textdecoderstream-1">TextDecoderStream</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### CompressionStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> CompressionStream {
+  <span class="vael-tok-kw">readonly</span> readable: <a class="vael-type-link" href="#readablestream-1">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;;
+  <span class="vael-tok-kw">readonly</span> writable: <a class="vael-type-link" href="#writablestream-1">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;;
+}</code></pre>
+
+WHATWG compression transform pair: write uncompressed bytes, read compressed bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#readablestream-1">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;</code></td><td>Compressed byte output stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#writablestream-1">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;</code></td><td>Uncompressed <code>BufferSource</code> input stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### CompressionStreamConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> CompressionStreamConstructor {
+  <span class="vael-tok-kw">new</span> (format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>): <a class="vael-type-link" href="#compressionstream-1">CompressionStream</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#compressionstream-1">CompressionStream</a>;
+}</code></pre>
+
+Constructor interface for `CompressionStream`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>): <a class="vael-type-link" href="#compressionstream-1">CompressionStream</a>;</code></pre>
+
+Construct a new `CompressionStream` instance for `format`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>format</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#compressionformat">CompressionFormat</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const item = new CompressionStream("gzip");
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#compressionstream-1">CompressionStream</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### DecompressionStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> DecompressionStream {
+  <span class="vael-tok-kw">readonly</span> readable: <a class="vael-type-link" href="#readablestream-1">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;;
+  <span class="vael-tok-kw">readonly</span> writable: <a class="vael-type-link" href="#writablestream-1">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;;
+}</code></pre>
+
+WHATWG decompression transform pair: write compressed bytes, read uncompressed bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#readablestream-1">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;</code></td><td>Decompressed byte output stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#writablestream-1">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;</code></td><td>Compressed <code>BufferSource</code> input stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### DecompressionStreamConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> DecompressionStreamConstructor {
+  <span class="vael-tok-kw">new</span> (format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>): <a class="vael-type-link" href="#decompressionstream-1">DecompressionStream</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#decompressionstream-1">DecompressionStream</a>;
+}</code></pre>
+
+Constructor interface for `DecompressionStream`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>): <a class="vael-type-link" href="#decompressionstream-1">DecompressionStream</a>;</code></pre>
+
+Construct a new `DecompressionStream` instance for `format`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>format</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#compressionformat">CompressionFormat</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const item = new DecompressionStream("gzip");
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#decompressionstream-1">DecompressionStream</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
 
 ### ByteLengthQueuingStrategy
 
@@ -2681,6 +3042,167 @@ Revoke a URL returned by `URL.createObjectURL`.
 URL.revokeObjectURL(URL.createObjectURL(new Blob(["hello"])));
 ```
 
+### URLPatternOptions
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> URLPatternOptions {
+  ignoreCase?: <span class="vael-tok-kw">boolean</span>;
+}</code></pre>
+
+Options accepted by `new URLPattern(...)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>ignoreCase</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Match pathname, search, and hash components case-insensitively.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+### URLPatternInit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> URLPatternInit {
+  protocol?: <span class="vael-tok-kw">string</span>;
+  username?: <span class="vael-tok-kw">string</span>;
+  password?: <span class="vael-tok-kw">string</span>;
+  hostname?: <span class="vael-tok-kw">string</span>;
+  port?: <span class="vael-tok-kw">string</span>;
+  pathname?: <span class="vael-tok-kw">string</span>;
+  search?: <span class="vael-tok-kw">string</span>;
+  hash?: <span class="vael-tok-kw">string</span>;
+  baseURL?: <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Component patterns or base for `new URLPattern(...)`, `test(...)`, and `exec(...)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>protocol</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Protocol/scheme pattern, such as <code>&quot;https&quot;</code> or <code>&quot;http{s}?&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>username</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Username pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>password</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Password pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hostname</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Hostname pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>port</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Port pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>pathname</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Pathname pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>search</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Search pattern, with or without a leading <code>&quot;?&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hash</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Hash pattern, with or without a leading <code>&quot;#&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>baseURL</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Base URL supplying static component values for omitted parts.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+### URLPatternComponentResult
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> URLPatternComponentResult {
+  <span class="vael-tok-kw">readonly</span> input: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> groups: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;;
+}</code></pre>
+
+Per-component match result returned by `URLPattern.exec()`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>input</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Canonical input component that matched.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>groups</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;</code></td><td>Captured groups by name or numeric index; unmatched optional groups are <code>undefined</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+### URLPatternResult
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> URLPatternResult {
+  <span class="vael-tok-kw">readonly</span> inputs: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>[];
+  <span class="vael-tok-kw">readonly</span> protocol: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  <span class="vael-tok-kw">readonly</span> username: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  <span class="vael-tok-kw">readonly</span> password: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  <span class="vael-tok-kw">readonly</span> hostname: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  <span class="vael-tok-kw">readonly</span> port: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  <span class="vael-tok-kw">readonly</span> pathname: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  <span class="vael-tok-kw">readonly</span> search: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  <span class="vael-tok-kw">readonly</span> hash: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+}</code></pre>
+
+Result returned by `URLPattern.exec()` on a successful match.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>inputs</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>[]</code></td><td>Inputs passed to <code>exec()</code>: <code>[input]</code> or <code>[input, baseURL]</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>protocol</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Protocol component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>username</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Username component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>password</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Password component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hostname</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Hostname component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>port</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Port component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>pathname</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Pathname component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>search</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Search component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hash</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Hash component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+### URLPattern
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> URLPattern {
+  <span class="vael-tok-kw">readonly</span> protocol: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> username: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> password: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> hostname: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> port: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> pathname: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> search: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> hash: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> hasRegExpGroups: <span class="vael-tok-kw">boolean</span>;
+  test(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">boolean</span>;
+  exec(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#urlpatternresult">URLPatternResult</a> | <span class="vael-tok-kw">null</span>;
+}</code></pre>
+
+WHATWG `URLPattern` instance matching URL components against pattern strings.
+
+Custom group patterns use a deliberate ReDoS-safe subset: lookarounds
+(`(?=...)`, `(?!...)`, `(?<=...)`, `(?<!...)`), backreferences
+(`\1`, `\k<...>`), and Unicode property escapes (`\p{...}`) are
+intentionally rejected with `TypeError` to guarantee linear-time
+Thompson NFA execution across V8, Lite, and Wasm.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>protocol</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized protocol pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>username</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized username pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>password</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized password pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hostname</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized hostname pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>port</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized port pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>pathname</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized pathname pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>search</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized search pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hash</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized hash pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hasRegExpGroups</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether any component contains a custom regular-expression group.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### URLPattern.test
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>test(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+Test whether `input` matches this pattern.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a></code></td><td>URL string or component values; defaults to <code>{}</code>.</td></tr><tr><td><code>baseURL</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Optional base URL for a relative string input.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const pattern = new URLPattern({ pathname: "/books/:id" });
+console.log(pattern.test({ pathname: "/books/42" })); // true
+```
+
+#### URLPattern.exec
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>exec(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#urlpatternresult">URLPatternResult</a> | <span class="vael-tok-kw">null</span>;</code></pre>
+
+Match `input` against this pattern, returning capture groups on success.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a></code></td><td>URL string or component values; defaults to <code>{}</code>.</td></tr><tr><td><code>baseURL</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Optional base URL for a relative string input.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatternresult">URLPatternResult</a> | <span class="vael-tok-kw">null</span></code> — Match result, or <code>null</code> when the input does not match or cannot be parsed.</div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const pattern = new URLPattern({ pathname: "/books/:id" });
+console.log(pattern.exec({ pathname: "/books/42" })?.pathname.groups.id); // "42"
+```
+
+### URLPatternConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> URLPatternConstructor {
+  <span class="vael-tok-kw">new</span> (input: <span class="vael-tok-kw">string</span>, baseURL: <span class="vael-tok-kw">string</span>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>): <a class="vael-type-link" href="#urlpattern-1">URLPattern</a>;
+  <span class="vael-tok-kw">new</span> (input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>): <a class="vael-type-link" href="#urlpattern-1">URLPattern</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#urlpattern-1">URLPattern</a>;
+}</code></pre>
+
+Constructor interface for `URLPattern`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (input: <span class="vael-tok-kw">string</span>, baseURL: <span class="vael-tok-kw">string</span>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>): <a class="vael-type-link" href="#urlpattern-1">URLPattern</a>;
+<span class="vael-tok-kw">new</span> (input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>): <a class="vael-type-link" href="#urlpattern-1">URLPattern</a>;</code></pre>
+
+Construct a `URLPattern` from a pattern string and optional base URL.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 1 — <code>new URLPatternConstructor(input, baseURL, options?)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>baseURL</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 2 — <code>new URLPatternConstructor(input?, options?)</code></div><p>Construct a <code>URLPattern</code> from an init object or pattern string plus options.</p><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Examples</div>
+
+```ts
+const pattern = new URLPattern("https://example.com/books/:id");
+console.log(pattern.pathname); // "/books/:id"
+```
+
+```ts
+const pattern = new URLPattern({ pathname: "/books/:id" }, { ignoreCase: true });
+console.log(pattern.test({ pathname: "/BOOKS/42" })); // true
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpattern-1">URLPattern</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
 ### BlobPropertyBag
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -3298,6 +3820,260 @@ const item = new CustomEvent();
 ```
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#customevent-1">CustomEvent</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
+
+### MessageEventInit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> MessageEventInit <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#eventinit">EventInit</a> {
+  data?: <span class="vael-tok-kw">any</span>;
+  origin?: <span class="vael-tok-kw">string</span>;
+  lastEventId?: <span class="vael-tok-kw">string</span>;
+  source?: <a class="vael-type-link" href="#messageport-1">MessagePort</a> | <span class="vael-tok-kw">null</span>;
+  ports?: <a class="vael-type-link" href="#messageport-1">MessagePort</a>[];
+}</code></pre>
+
+Initialization options accepted by `new MessageEvent(type, init)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>data</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">any</span></code></td><td>Event payload data (defaults to <code>null</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>origin</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Origin of the message sender (defaults to <code>&quot;&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>lastEventId</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Identifier of the last event that produced this one (defaults to <code>&quot;&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>source</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#messageport-1">MessagePort</a> | <span class="vael-tok-kw">null</span></code></td><td>Source port of the message (defaults to <code>null</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>ports</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#messageport-1">MessagePort</a>[]</code></td><td>Ports transferred with the message (defaults to <code>[]</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### MessageEvent
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> MessageEvent <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#event-1">Event</a> {
+  <span class="vael-tok-kw">readonly</span> data: <span class="vael-tok-kw">any</span>;
+  <span class="vael-tok-kw">readonly</span> origin: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> lastEventId: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> source: <a class="vael-type-link" href="#messageport-1">MessagePort</a> | <span class="vael-tok-kw">null</span>;
+  <span class="vael-tok-kw">readonly</span> ports: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">ReadonlyArray</a>&lt;<a class="vael-type-link" href="#messageport-1">MessagePort</a>&gt;;
+}</code></pre>
+
+Event carrying a message payload from a port or channel.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>data</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">any</span></code></td><td>Event payload data (defaults to <code>null</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>origin</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Origin of the message sender.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>lastEventId</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Identifier of the last event that produced this one.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>source</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#messageport-1">MessagePort</a> | <span class="vael-tok-kw">null</span></code></td><td>Source port of the message, if any.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>ports</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">ReadonlyArray</a>&lt;<a class="vael-type-link" href="#messageport-1">MessagePort</a>&gt;</code></td><td>Ports transferred with the message.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### MessageEventConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> MessageEventConstructor {
+  <span class="vael-tok-kw">new</span> (<span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>, eventInitDict?: <a class="vael-type-link" href="#messageeventinit">MessageEventInit</a>): <a class="vael-type-link" href="#messageevent-1">MessageEvent</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#messageevent-1">MessageEvent</a>;
+}</code></pre>
+
+Constructor interface for `MessageEvent`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (<span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>, eventInitDict?: <a class="vael-type-link" href="#messageeventinit">MessageEventInit</a>): <a class="vael-type-link" href="#messageevent-1">MessageEvent</a>;</code></pre>
+
+Construct a new `MessageEvent` instance.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>eventInitDict</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#messageeventinit">MessageEventInit</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const item = new MessageEvent("message");
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#messageevent-1">MessageEvent</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### ErrorEventInit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> ErrorEventInit <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#eventinit">EventInit</a> {
+  message?: <span class="vael-tok-kw">string</span>;
+  filename?: <span class="vael-tok-kw">string</span>;
+  lineno?: <span class="vael-tok-kw">number</span>;
+  colno?: <span class="vael-tok-kw">number</span>;
+  error?: <span class="vael-tok-kw">any</span>;
+}</code></pre>
+
+Initialization options accepted by `new ErrorEvent(type, init)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>message</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Human-readable error message (defaults to <code>&quot;&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>filename</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Source file that raised the error (defaults to <code>&quot;&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>lineno</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Line number that raised the error (unsigned long, defaults to <code>0</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>colno</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Column number that raised the error (unsigned long, defaults to <code>0</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>error</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">any</span></code></td><td>Thrown value associated with the event (defaults to <code>null</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### ErrorEvent
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> ErrorEvent <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#event-1">Event</a> {
+  <span class="vael-tok-kw">readonly</span> message: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> filename: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> lineno: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> colno: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> error: <span class="vael-tok-kw">any</span>;
+}</code></pre>
+
+Error event carrying message, location, and thrown-value fields.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>message</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Human-readable error message.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>filename</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Source file that raised the error.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>lineno</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Line number that raised the error.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>colno</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Column number that raised the error.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>error</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">any</span></code></td><td>Thrown value associated with the event.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### ErrorEventConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> ErrorEventConstructor {
+  <span class="vael-tok-kw">new</span> (<span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>, eventInitDict?: <a class="vael-type-link" href="#erroreventinit">ErrorEventInit</a>): <a class="vael-type-link" href="#errorevent-1">ErrorEvent</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#errorevent-1">ErrorEvent</a>;
+}</code></pre>
+
+Constructor interface for `ErrorEvent`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (<span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>, eventInitDict?: <a class="vael-type-link" href="#erroreventinit">ErrorEventInit</a>): <a class="vael-type-link" href="#errorevent-1">ErrorEvent</a>;</code></pre>
+
+Construct a new `ErrorEvent` instance.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>eventInitDict</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#erroreventinit">ErrorEventInit</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const item = new ErrorEvent("error", { message: "boom" });
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#errorevent-1">ErrorEvent</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### CloseEventInit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> CloseEventInit <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#eventinit">EventInit</a> {
+  wasClean?: <span class="vael-tok-kw">boolean</span>;
+  code?: <span class="vael-tok-kw">number</span>;
+  reason?: <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Initialization options accepted by `new CloseEvent(type, init)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>wasClean</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the connection closed cleanly (defaults to <code>false</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>code</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Close code (unsigned short, defaults to <code>0</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>reason</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Human-readable close reason (defaults to <code>&quot;&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### CloseEvent
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> CloseEvent <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#event-1">Event</a> {
+  <span class="vael-tok-kw">readonly</span> wasClean: <span class="vael-tok-kw">boolean</span>;
+  <span class="vael-tok-kw">readonly</span> code: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> reason: <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Event dispatched when a connection closes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>wasClean</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the connection closed cleanly.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>code</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Close code.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>reason</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Human-readable close reason.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### CloseEventConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> CloseEventConstructor {
+  <span class="vael-tok-kw">new</span> (<span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>, eventInitDict?: <a class="vael-type-link" href="#closeeventinit">CloseEventInit</a>): <a class="vael-type-link" href="#closeevent-1">CloseEvent</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#closeevent-1">CloseEvent</a>;
+}</code></pre>
+
+Constructor interface for `CloseEvent`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (<span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>, eventInitDict?: <a class="vael-type-link" href="#closeeventinit">CloseEventInit</a>): <a class="vael-type-link" href="#closeevent-1">CloseEvent</a>;</code></pre>
+
+Construct a new `CloseEvent` instance.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>eventInitDict</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#closeeventinit">CloseEventInit</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const item = new CloseEvent("close", { code: 1000, reason: "done" });
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#closeevent-1">CloseEvent</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### WebSocket
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> WebSocket <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#eventtarget-1">EventTarget</a> {
+  <span class="vael-tok-kw">readonly</span> url: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> readyState: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> bufferedAmount: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> extensions: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> protocol: <span class="vael-tok-kw">string</span>;
+  binaryType: <span class="vael-tok-str">&quot;blob&quot;</span> | <span class="vael-tok-str">&quot;arraybuffer&quot;</span>;
+  onopen: ((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#event-1">Event</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span>;
+  onmessage: ((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#messageevent-1">MessageEvent</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span>;
+  onerror: ((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#errorevent-1">ErrorEvent</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span>;
+  onclose: ((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#closeevent-1">CloseEvent</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span>;
+  send(data: <span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#blob-1">Blob</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>): <span class="vael-tok-kw">void</span>;
+  close(code?: <span class="vael-tok-kw">number</span>, reason?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;
+  <span class="vael-tok-kw">readonly</span> CONNECTING: <span class="vael-tok-num">0</span>;
+  <span class="vael-tok-kw">readonly</span> OPEN: <span class="vael-tok-num">1</span>;
+  <span class="vael-tok-kw">readonly</span> CLOSING: <span class="vael-tok-num">2</span>;
+  <span class="vael-tok-kw">readonly</span> CLOSED: <span class="vael-tok-num">3</span>;
+}</code></pre>
+
+WHATWG / WinterTC `WebSocket` client connection.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>url</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Serialized WebSocket URL (<code>ws:</code> or <code>wss:</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>readyState</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Connection state (<code>CONNECTING</code>, <code>OPEN</code>, <code>CLOSING</code>, or <code>CLOSED</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>bufferedAmount</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Bytes queued via <code>send()</code> but not yet flushed to the socket.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>extensions</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Negotiated extensions (always <code>&quot;&quot;</code>; no permessage-deflate is offered).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>protocol</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Server-negotiated subprotocol (<code>&quot;&quot;</code> until the handshake selects one).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>binaryType</code> </td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;blob&quot;</span> | <span class="vael-tok-str">&quot;arraybuffer&quot;</span></code></td><td>Binary message representation: <code>&quot;blob&quot;</code> (default) or <code>&quot;arraybuffer&quot;</code>. Assigning any other value is silently ignored.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>onopen</code> </td><td><code class="vael-type-inline">((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#event-1">Event</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span></code></td><td><code>open</code> event handler.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>onmessage</code> </td><td><code class="vael-type-inline">((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#messageevent-1">MessageEvent</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span></code></td><td><code>message</code> event handler.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>onerror</code> </td><td><code class="vael-type-inline">((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#errorevent-1">ErrorEvent</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span></code></td><td><code>error</code> event handler.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>onclose</code> </td><td><code class="vael-type-inline">((<span class="vael-tok-kw">this</span>: <a class="vael-type-link" href="#websocket-1">WebSocket</a>, ev: <a class="vael-type-link" href="#closeevent-1">CloseEvent</a>) =&gt; <span class="vael-tok-kw">any</span>) | <span class="vael-tok-kw">null</span></code></td><td><code>close</code> event handler.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>CONNECTING</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">0</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>OPEN</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">1</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>CLOSING</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">2</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>CLOSED</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">3</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### WebSocket.send
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>send(data: <span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#blob-1">Blob</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Send a text or binary message. Throws `InvalidStateError` while
+`CONNECTING`; client frames are always masked per RFC 6455.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>data</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#blob-1">Blob</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+socket.send("hello");
+```
+
+#### WebSocket.close
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>close(code?: <span class="vael-tok-kw">number</span>, reason?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Begin the closing handshake. `code` must be `1000` or `3000..=4999`
+and `reason` must encode to at most 123 UTF-8 bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>code</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>reason</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+socket.close(1000, "done");
+```
+
+### WebSocketConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> WebSocketConstructor {
+  <span class="vael-tok-kw">new</span> (url: <span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#url-1">URL</a>, protocols?: <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">string</span>[]): <a class="vael-type-link" href="#websocket-1">WebSocket</a>;
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#websocket-1">WebSocket</a>;
+  <span class="vael-tok-kw">readonly</span> CONNECTING: <span class="vael-tok-num">0</span>;
+  <span class="vael-tok-kw">readonly</span> OPEN: <span class="vael-tok-num">1</span>;
+  <span class="vael-tok-kw">readonly</span> CLOSING: <span class="vael-tok-num">2</span>;
+  <span class="vael-tok-kw">readonly</span> CLOSED: <span class="vael-tok-num">3</span>;
+}</code></pre>
+
+Constructor interface for `WebSocket`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (url: <span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#url-1">URL</a>, protocols?: <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">string</span>[]): <a class="vael-type-link" href="#websocket-1">WebSocket</a>;</code></pre>
+
+Construct a new `WebSocket` and start its RFC 6455 handshake.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>url</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#url-1">URL</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>protocols</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">string</span>[]</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const socket = new WebSocket("ws://127.0.0.1:8080/chat", ["chat"]);
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#websocket-1">WebSocket</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>CONNECTING</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">0</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>OPEN</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">1</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>CLOSING</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">2</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>CLOSED</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-num">3</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
 
 ### EventListenerOptions
 
@@ -4297,6 +5073,32 @@ Reset the timer delay.
 vaelTimerHandle.refresh()
 ```
 
+### Navigator
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> Navigator {
+  <span class="vael-tok-kw">readonly</span> userAgent: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> hardwareConcurrency: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> language: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> languages: <span class="vael-tok-kw">readonly</span> <span class="vael-tok-kw">string</span>[];
+  <span class="vael-tok-kw">readonly</span> [Symbol.toStringTag]: <span class="vael-tok-str">&quot;Navigator&quot;</span>;
+}</code></pre>
+
+Runtime identity and parallelism information exposed on `globalThis.navigator`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>userAgent</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Runtime agent string (<code>&quot;VaelJS/&lt;version&gt;&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>hardwareConcurrency</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Logical CPU count available to this runtime (positive integer).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>language</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Preferred language (<code>&quot;en-US&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>languages</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">readonly</span> <span class="vael-tok-kw">string</span>[]</code></td><td>Preferred languages (<code>[&quot;en-US&quot;]</code>, frozen).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>[Symbol.toStringTag]</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;Navigator&quot;</span></code></td><td><code>Object.prototype.toString</code> tag (<code>&quot;Navigator&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### NavigatorConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> NavigatorConstructor {
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#navigator-2">Navigator</a>;
+}</code></pre>
+
+Constructor interface for `Navigator`. Non-constructible directly; accessed via `globalThis.navigator`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#navigator-2">Navigator</a></code></td><td>Prototype object for <code>globalThis.navigator</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
 ### PerformanceEntry
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -4609,6 +5411,57 @@ const item = new PerformanceObserver();
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#performanceobserver-1">PerformanceObserver</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>supportedEntryTypes</code> <span class="vael-pill vael-pill-opt">readonly</span> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">readonly</span> <span class="vael-tok-kw">string</span>[]</code></td><td>Entry type strings supported by this runtime.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
 
+### PerformanceObserverEntryListConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> PerformanceObserverEntryListConstructor {
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#performanceobserverentrylist-1">PerformanceObserverEntryList</a>;
+}</code></pre>
+
+Constructor interface for `PerformanceObserverEntryList`. Non-constructible directly; delivered to `PerformanceObserver` callbacks.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#performanceobserverentrylist-1">PerformanceObserverEntryList</a></code></td><td>Prototype object for entry batches delivered to <code>PerformanceObserver</code> callbacks.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### PerformanceResourceTiming
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> PerformanceResourceTiming <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#performanceentry-1">PerformanceEntry</a> {
+  <span class="vael-tok-kw">readonly</span> initiatorType: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> deliveryType: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> nextHopProtocol: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> transferSize: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> encodedBodySize: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> decodedBodySize: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> serverTiming: <span class="vael-tok-kw">readonly</span> <span class="vael-tok-kw">unknown</span>[];
+  <span class="vael-tok-kw">readonly</span> workerStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> fetchStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> domainLookupStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> domainLookupEnd: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> connectStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> connectEnd: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> secureConnectionStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> redirectStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> redirectEnd: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> requestStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> responseStart: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> responseEnd: <span class="vael-tok-kw">number</span>;
+}</code></pre>
+
+Resource timing entry recorded for fetched resources.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>initiatorType</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Type of initiator that started the fetch (for example <code>&quot;fetch&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>deliveryType</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Delivery type of the fetched resource.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>nextHopProtocol</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Protocol used to fetch the resource.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>transferSize</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Total transfer size in bytes.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>encodedBodySize</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Encoded body size in bytes.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>decodedBodySize</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Decoded body size in bytes.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>serverTiming</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">readonly</span> <span class="vael-tok-kw">unknown</span>[]</code></td><td>Server timing entries for the fetch.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>workerStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Worker start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>fetchStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Fetch start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>domainLookupStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>DNS lookup start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>domainLookupEnd</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>DNS lookup end timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>connectStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Connection start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>connectEnd</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Connection end timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>secureConnectionStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Secure connection start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>redirectStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Redirect start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>redirectEnd</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Redirect end timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>requestStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Request start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>responseStart</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Response start timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>responseEnd</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Response end timestamp in milliseconds.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### PerformanceResourceTimingConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> PerformanceResourceTimingConstructor {
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#performanceresourcetiming-1">PerformanceResourceTiming</a>;
+}</code></pre>
+
+Constructor interface for `PerformanceResourceTiming`. Non-constructible directly; created by the performance timeline.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#performanceresourcetiming-1">PerformanceResourceTiming</a></code></td><td>Prototype object for resource timing entries.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
 ### VaelPerformance
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.14</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -4777,6 +5630,24 @@ Serialize `timeOrigin` to JSON.
 ```ts
 vaelPerformance.toJSON()
 ```
+
+### Performance
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> Performance <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#vaelperformance">VaelPerformance</a> { }</code></pre>
+
+High-resolution clock and User Timing timeline object type. The `performance` global is its sole instance.
+
+### PerformanceConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">interface</span> PerformanceConstructor {
+  <span class="vael-tok-kw">readonly</span> prototype: <a class="vael-type-link" href="#performance-2">Performance</a>;
+}</code></pre>
+
+Constructor interface for `Performance`. Non-constructible directly; accessed via `globalThis.performance`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>prototype</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#performance-2">Performance</a></code></td><td>Prototype object for <code>globalThis.performance</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
 
 ### Headers
 

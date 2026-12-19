@@ -39,7 +39,7 @@ socket.bind(0, "127.0.0.1", () => {
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Classes (1)</div>
 <div class="vael-api-toc-grid">
-<a class="vael-api-toc-item" href="#socket"><div class="vael-api-toc-name"><code>Socket</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">A UDP socket. Close it to release the handle and cancel pending work.</div></a>
+<a class="vael-api-toc-item" href="#socket"><div class="vael-api-toc-name"><code>Socket</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></span></div><div class="vael-api-toc-desc">A UDP socket. Close it to release the handle and cancel pending work. At most 512 sockets may exist per runtime; creating more throws...</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Interfaces (4)</div>
@@ -91,11 +91,13 @@ createSocket("udp4").close();
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> Socket <span class="vael-tok-kw">extends</span> EventEmitter {
+  <span class="vael-tok-kw">readonly</span> <span class="vael-tok-kw">type</span>: <a class="vael-type-link" href="#sockettype">SocketType</a>;
   <span class="vael-tok-kw">constructor</span>(<span class="vael-tok-kw">type</span>: <a class="vael-type-link" href="#sockettype">SocketType</a> | <a class="vael-type-link" href="#socketoptions">SocketOptions</a>, callback?: <a class="vael-type-link" href="#messagelistener">MessageListener</a>);
   bind(callback?: () =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
   bind(port?: <span class="vael-tok-kw">number</span>, callback?: () =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
   bind(port?: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>, callback?: () =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
   bind(options: <a class="vael-type-link" href="#bindoptions">BindOptions</a>, callback?: () =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  bindSync(options?: <a class="vael-type-link" href="#bindoptions">BindOptions</a>): <span class="vael-tok-kw">void</span>;
   address(): <a class="vael-type-link" href="#addressinfo">AddressInfo</a>;
   send(msg: <a class="vael-type-link" href="#datagram">Datagram</a>, port: <span class="vael-tok-kw">number</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
   send(msg: <a class="vael-type-link" href="#datagram">Datagram</a>, port: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
@@ -103,8 +105,11 @@ createSocket("udp4").close();
   send(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, offset: <span class="vael-tok-kw">number</span>, length: <span class="vael-tok-kw">number</span>, port: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
   send(msg: <a class="vael-type-link" href="#datagram">Datagram</a>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
   send(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, offset: <span class="vael-tok-kw">number</span>, length: <span class="vael-tok-kw">number</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
+  sendto(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, offset: <span class="vael-tok-kw">number</span>, length: <span class="vael-tok-kw">number</span>, port: <span class="vael-tok-kw">number</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
+  sendto(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, offset: <span class="vael-tok-kw">number</span>, length: <span class="vael-tok-kw">number</span>, port: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
   connect(port: <span class="vael-tok-kw">number</span>, callback?: (error?: <a class="vael-type-link" href="#socketerror">SocketError</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
   connect(port: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>, callback?: (error?: <a class="vael-type-link" href="#socketerror">SocketError</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
+  connectSync(port: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;
   disconnect(): <span class="vael-tok-kw">void</span>;
   remoteAddress(): <a class="vael-type-link" href="#addressinfo">AddressInfo</a>;
   close(callback?: () =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
@@ -114,9 +119,14 @@ createSocket("udp4").close();
   setBroadcast(flag: <span class="vael-tok-kw">boolean</span>): <span class="vael-tok-kw">void</span>;
   setTTL(ttl: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">number</span>;
   setMulticastTTL(ttl: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">number</span>;
-  setMulticastLoopback(flag: <span class="vael-tok-kw">boolean</span>): <span class="vael-tok-kw">boolean</span>;
+  setMulticastLoopback&lt;T&gt;(flag: T): T;
+  setMulticastInterface(multiCastInterface: <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;
+  getSendQueueSize(): <span class="vael-tok-kw">number</span>;
+  getSendQueueCount(): <span class="vael-tok-kw">number</span>;
   addMembership(multicastAddress: <span class="vael-tok-kw">string</span>, multicastInterface?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;
   dropMembership(multicastAddress: <span class="vael-tok-kw">string</span>, multicastInterface?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;
+  addSourceSpecificMembership(multicastAddress: <span class="vael-tok-kw">string</span>, multiCastInterface: <span class="vael-tok-kw">string</span>, sourceAddress: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;
+  dropSourceSpecificMembership(multicastAddress: <span class="vael-tok-kw">string</span>, multiCastInterface: <span class="vael-tok-kw">string</span>, sourceAddress: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;
   getRecvBufferSize(): <span class="vael-tok-kw">number</span>;
   getSendBufferSize(): <span class="vael-tok-kw">number</span>;
   setRecvBufferSize(size: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;
@@ -132,6 +142,10 @@ createSocket("udp4").close();
 }</code></pre>
 
 A UDP socket. Close it to release the handle and cancel pending work.
+At most 512 sockets may exist per runtime; creating more throws
+`ERR_SOCKET_DGRAM_LIMIT`. Hostname resolution is capped at 64
+concurrent lookups per runtime (`EAGAIN` beyond that) with a 10 s
+deadline (`ETIMEDOUT`).
 
 <div class="vael-api-sublabel">Constructor</div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(<span class="vael-tok-kw">type</span>: <a class="vael-type-link" href="#sockettype">SocketType</a> | <a class="vael-type-link" href="#socketoptions">SocketOptions</a>, callback?: <a class="vael-type-link" href="#messagelistener">MessageListener</a>);</code></pre>
@@ -144,6 +158,8 @@ A UDP socket. Close it to release the handle and cancel pending work.
 import { Socket } from "node:dgram";
 new Socket("udp4").close();
 ```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>type</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#sockettype">SocketType</a></code></td><td>Socket type (<code>&quot;udp4&quot;</code> or <code>&quot;udp6&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr></tbody></table></div>
 
 <div class="vael-api-sublabel">Methods</div>
 
@@ -171,6 +187,29 @@ Bind to the requested address and emit `"listening"`.
 import { createSocket } from "node:dgram";
 const socket = createSocket("udp4");
 socket.bind(0, "127.0.0.1", () => socket.close());
+```
+
+#### Socket.bindSync
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>bindSync(options?: <a class="vael-type-link" href="#bindoptions">BindOptions</a>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Synchronous bind. Only numeric addresses are supported (hostnames
+cannot be resolved synchronously); emits `"listening"` on the
+next tick like `bind`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#bindoptions">BindOptions</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+socket.bindSync({ port: 0, address: "127.0.0.1" });
+console.log(socket.address());
+socket.close();
 ```
 
 #### Socket.address
@@ -203,7 +242,10 @@ send(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vae
 send(msg: <a class="vael-type-link" href="#datagram">Datagram</a>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
 send(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, offset: <span class="vael-tok-kw">number</span>, length: <span class="vael-tok-kw">number</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;</code></pre>
 
-Sends up to 65,507 bytes. An unbound socket binds to an ephemeral port automatically.
+Sends up to 65,507 bytes (`udp4`) or 65,527 bytes (`udp6`). An unbound
+socket binds to an ephemeral port automatically. Beyond 4096 queued
+sends or 64 MiB of queued payload, excess sends fail asynchronously
+with `ENOBUFS` via the callback instead of throwing.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 1 — <code>send(msg, port, callback?)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>msg</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#datagram">Datagram</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>port</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#sendcallback">SendCallback</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
 
@@ -228,6 +270,32 @@ socket.send("ping", 41234, "127.0.0.1", (error) => {
 });
 ```
 
+#### Socket.sendto
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>sendto(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, offset: <span class="vael-tok-kw">number</span>, length: <span class="vael-tok-kw">number</span>, port: <span class="vael-tok-kw">number</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;
+sendto(msg: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, offset: <span class="vael-tok-kw">number</span>, length: <span class="vael-tok-kw">number</span>, port: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>, callback?: <a class="vael-type-link" href="#sendcallback">SendCallback</a>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Legacy alias of the slice-form `send`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 1 — <code>sendto(msg, offset, length, port, callback?)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>msg</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>offset</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>length</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>port</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#sendcallback">SendCallback</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 2 — <code>sendto(msg, offset, length, port, address?, callback?)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>msg</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>offset</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>length</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>port</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>address</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#sendcallback">SendCallback</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Examples</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+socket.sendto("ping", 0, 4, 41234, "127.0.0.1", () => socket.close());
+```
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+socket.sendto("ping", 0, 4, 41234, "127.0.0.1", () => socket.close());
+```
+
 #### Socket.connect
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
@@ -249,6 +317,28 @@ socket.connect(41234, "127.0.0.1", (error) => {
   if (error) console.error(error);
   socket.close();
 });
+```
+
+#### Socket.connectSync
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>connectSync(port: <span class="vael-tok-kw">number</span>, address?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Synchronous connect. Only numeric addresses are supported; emits
+`"connect"` on the next tick like `connect`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>port</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>address</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+socket.connectSync(41234, "127.0.0.1");
+console.log(socket.remoteAddress());
+socket.close();
 ```
 
 #### Socket.disconnect
@@ -416,11 +506,13 @@ socket.bind(() => { socket.setMulticastTTL(1); socket.close(); });
 #### Socket.setMulticastLoopback
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
-<pre class="vael-sig"><code>setMulticastLoopback(flag: <span class="vael-tok-kw">boolean</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+<pre class="vael-sig"><code>setMulticastLoopback&lt;T&gt;(flag: T): T;</code></pre>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>flag</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+Sets multicast loopback; returns the raw `flag` argument, matching Node.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>flag</code></td><td><code class="vael-type-inline">T</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">T</code></div></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -428,6 +520,63 @@ socket.bind(() => { socket.setMulticastTTL(1); socket.close(); });
 import { createSocket } from "node:dgram";
 const socket = createSocket("udp4");
 socket.bind(() => { socket.setMulticastLoopback(false); socket.close(); });
+```
+
+#### Socket.setMulticastInterface
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>setMulticastInterface(multiCastInterface: <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Sets the outgoing multicast interface: an IPv4 address string for
+`udp4`, or an interface index (number, numeric string, or scoped
+address) for `udp6`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>multiCastInterface</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+socket.bind(() => { socket.setMulticastInterface("127.0.0.1"); socket.close(); });
+```
+
+#### Socket.getSendQueueSize
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>getSendQueueSize(): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Returns queued send payload bytes in the JS facade.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+console.log(socket.getSendQueueSize());
+socket.close();
+```
+
+#### Socket.getSendQueueCount
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>getSendQueueCount(): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Returns queued send count in the JS facade.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+console.log(socket.getSendQueueCount());
+socket.close();
 ```
 
 #### Socket.addMembership
@@ -472,6 +621,52 @@ socket.bind(() => {
     socket.addMembership("239.255.1.23", "127.0.0.1");
     socket.dropMembership("239.255.1.23", "127.0.0.1");
   } finally { socket.close(); }
+});
+```
+
+#### Socket.addSourceSpecificMembership
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>addSourceSpecificMembership(multicastAddress: <span class="vael-tok-kw">string</span>, multiCastInterface: <span class="vael-tok-kw">string</span>, sourceAddress: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Joins a source-specific multicast group. Requires a bound socket
+(`EINVAL` before bind); IPv6 source-specific membership is
+reported as `ENOTSUP` by the native layer.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>multicastAddress</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>multiCastInterface</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>sourceAddress</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+socket.bind(() => {
+  try { socket.addSourceSpecificMembership("232.1.2.3", "127.0.0.1", "127.0.0.1"); }
+  finally { socket.close(); }
+});
+```
+
+#### Socket.dropSourceSpecificMembership
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.15</span></div>
+<pre class="vael-sig"><code>dropSourceSpecificMembership(multicastAddress: <span class="vael-tok-kw">string</span>, multiCastInterface: <span class="vael-tok-kw">string</span>, sourceAddress: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Leaves a source-specific multicast group. See `addSourceSpecificMembership`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>multicastAddress</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>multiCastInterface</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>sourceAddress</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { createSocket } from "node:dgram";
+const socket = createSocket("udp4");
+socket.bind(() => {
+  try { socket.dropSourceSpecificMembership("232.1.2.3", "127.0.0.1", "127.0.0.1"); }
+  finally { socket.close(); }
 });
 ```
 
@@ -597,9 +792,12 @@ socket.bind();
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> SocketOptions {
   <span class="vael-tok-kw">type</span>: <a class="vael-type-link" href="#sockettype">SocketType</a>;
   reuseAddr?: <span class="vael-tok-kw">boolean</span>;
+  reusePort?: <span class="vael-tok-kw">boolean</span>;
   ipv6Only?: <span class="vael-tok-kw">boolean</span>;
   recvBufferSize?: <span class="vael-tok-kw">number</span>;
   sendBufferSize?: <span class="vael-tok-kw">number</span>;
+  receiveBlockList?: { check(address: <span class="vael-tok-kw">string</span>, family: <span class="vael-tok-str">&quot;IPv4&quot;</span> | <span class="vael-tok-str">&quot;IPv6&quot;</span>): <span class="vael-tok-kw">boolean</span> };
+  sendBlockList?: { check(address: <span class="vael-tok-kw">string</span>, family: <span class="vael-tok-str">&quot;IPv4&quot;</span> | <span class="vael-tok-str">&quot;IPv6&quot;</span>): <span class="vael-tok-kw">boolean</span> };
   lookup?: (
       name: <span class="vael-tok-kw">string</span>,
       family: <span class="vael-tok-num">4</span> | <span class="vael-tok-num">6</span>,
@@ -608,7 +806,7 @@ socket.bind();
   signal?: AbortSignal;
 }</code></pre>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>type</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#sockettype">SocketType</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>reuseAddr</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>ipv6Only</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>recvBufferSize</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Desired OS receive buffer size in bytes.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>sendBufferSize</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Desired OS send buffer size in bytes.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>lookup</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>type</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#sockettype">SocketType</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>reuseAddr</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>reusePort</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Allow multiple sockets to bind the same port (Unix <code>SO_REUSEPORT</code>). Not supported on Windows: binding with <code>reusePort: true</code> fails with <code>ENOTSUP</code> there, matching Node.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>ipv6Only</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>recvBufferSize</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Desired OS receive buffer size in bytes (<code>0</code> leaves the OS default).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>sendBufferSize</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Desired OS send buffer size in bytes (<code>0</code> leaves the OS default).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>receiveBlockList</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ check(address: <span class="vael-tok-kw">string</span>, family: <span class="vael-tok-str">&quot;IPv4&quot;</span> | <span class="vael-tok-str">&quot;IPv6&quot;</span>): <span class="vael-tok-kw">boolean</span> }</code></td><td>Incoming datagrams from blocked senders are dropped silently.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>sendBlockList</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ check(address: <span class="vael-tok-kw">string</span>, family: <span class="vael-tok-str">&quot;IPv4&quot;</span> | <span class="vael-tok-str">&quot;IPv6&quot;</span>): <span class="vael-tok-kw">boolean</span> }</code></td><td>Sends to blocked destinations fail with <code>ERR_IP_BLOCKED</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>lookup</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(
       name: <span class="vael-tok-kw">string</span>,
       family: <span class="vael-tok-num">4</span> | <span class="vael-tok-num">6</span>,
       callback: (error: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, address?: <span class="vael-tok-kw">string</span>, family?: <span class="vael-tok-num">4</span> | <span class="vael-tok-num">6</span>) =&gt; <span class="vael-tok-kw">void</span>,

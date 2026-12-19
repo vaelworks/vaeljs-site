@@ -6,8 +6,28 @@ description: "Heap statistics and structured serialization for the current engin
 Heap statistics and structured serialization for the current engine.
 
 V8 uses its native serialization format, including Node's default
-ArrayBuffer view encoding. Lite uses VaelJS wire format version 1;
-its buffers are not interchangeable with Node or V8.
+ArrayBuffer view encoding, and emits wire format version 15 so Node
+v26 deserializers can read VaelJS output for the common tag set
+(values needing newer wire tags may still fail in Node).
+Lite uses VaelJS wire format version 1; its buffers are not
+interchangeable with Node or V8. Lite limits: 32 MiB output, depth
+256, 1,048,576 references, and array length 4,194,304; the V8
+backend enforces the same 32 MiB output cap. The exported module
+object is extensible (not frozen), matching Node. On the V8 backend
+the deep preflight fails closed on every graph it cannot prove
+within the cap (child-count/depth/step breaches, oversized
+`Error.cause`/`RegExp`/boxed payloads, full-backing-buffer views
+under a plain `Serializer`); enumerable getters are the one
+deliberate exception — V8's serializer invokes each exactly once
+during `writeValue` and the pinned rusty_v8 exposes no reallocation
+hook to meter that growth mid-write, so preflight charges a bounded
+amount per accessor without invoking it (invoking it preflight
+would run user code twice).
+
+Invalid clone data raises a plain `Error` ("Unable to deserialize
+cloned data…") with no `code`; genuine size violations raise
+`RangeError` with code `ERR_OUT_OF_RANGE`; a non-view deserialize
+argument raises `TypeError` with code `ERR_INVALID_ARG_TYPE`.
 
 <div class="vael-api-header-card">
   <div class="vael-api-header-row">
@@ -28,12 +48,20 @@ console.log(deserialize(serialize({ count: 42n })));
 <div class="vael-api-toc">
 <div class="vael-api-toc-title">API Symbols</div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Functions (10)</div>
+<div class="vael-api-toc-cat">Functions (18)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#cacheddataversiontag"><div class="vael-api-toc-name"><code>cachedDataVersionTag</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Returns zero; code-cache version tagging is not implemented.</div></a>
-<a class="vael-api-toc-item" href="#getheapstatistics"><div class="vael-api-toc-name"><code>getHeapStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Byte counters; Lite reports zero for unavailable V8-only counters.</div></a>
+<a class="vael-api-toc-item" href="#getheapstatistics"><div class="vael-api-toc-name"><code>getHeapStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Byte counters; Lite reports zero for unavailable V8-only counters and caches its heap walk for 250 ms between calls.</div></a>
 <a class="vael-api-toc-item" href="#getheapspacestatistics"><div class="vael-api-toc-name"><code>getHeapSpaceStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Returns an empty list on Lite.</div></a>
 <a class="vael-api-toc-item" href="#getheapcodestatistics"><div class="vael-api-toc-name"><code>getHeapCodeStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">V8 code and metadata counters, or zero counters on Lite.</div></a>
+<a class="vael-api-toc-item" href="#getcppheapstatistics"><div class="vael-api-toc-name"><code>getCppHeapStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">C++ heap counters derived from <code>getHeapStatistics()</code> (space detail is empty).</div></a>
+<a class="vael-api-toc-item" href="#writeheapsnapshot"><div class="vael-api-toc-name"><code>writeHeapSnapshot</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Throws <code>ERR_NOT_IMPLEMENTED</code> (heap snapshots are never written).</div></a>
+<a class="vael-api-toc-item" href="#queryobjects"><div class="vael-api-toc-name"><code>queryObjects</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Throws <code>ERR_NOT_IMPLEMENTED</code> for a valid constructor argument.</div></a>
+<a class="vael-api-toc-item" href="#setheapsnapshotnearheaplimit"><div class="vael-api-toc-name"><code>setHeapSnapshotNearHeapLimit</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Validates and records no state (no snapshot is taken on limit).</div></a>
+<a class="vael-api-toc-item" href="#setheapprofilenearheaplimit"><div class="vael-api-toc-name"><code>setHeapProfileNearHeapLimit</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Validates arguments and records no state. Argument order is <code>(limit, callback)</code>.</div></a>
+<a class="vael-api-toc-item" href="#startcpuprofile"><div class="vael-api-toc-name"><code>startCpuProfile</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Throws <code>ERR_NOT_IMPLEMENTED</code> for a valid options argument.</div></a>
+<a class="vael-api-toc-item" href="#startheapprofile"><div class="vael-api-toc-name"><code>startHeapProfile</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Throws <code>ERR_NOT_IMPLEMENTED</code>.</div></a>
+<a class="vael-api-toc-item" href="#isstringonebyterepresentation"><div class="vael-api-toc-name"><code>isStringOneByteRepresentation</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Whether every UTF-16 code unit of <code>content</code> fits in one byte (&lt; 256).</div></a>
 <a class="vael-api-toc-item" href="#getheapsnapshot"><div class="vael-api-toc-name"><code>getHeapSnapshot</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Throws <code>ERR_NOT_IMPLEMENTED</code>.</div></a>
 <a class="vael-api-toc-item" href="#setflagsfromstring"><div class="vael-api-toc-name"><code>setFlagsFromString</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">No-op. Runtime flags cannot be changed through this API.</div></a>
 <a class="vael-api-toc-item" href="#takecoverage"><div class="vael-api-toc-name"><code>takeCoverage</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">No-op.</div></a>
@@ -42,25 +70,29 @@ console.log(deserialize(serialize({ count: 42n })));
 <a class="vael-api-toc-item" href="#deserialize"><div class="vael-api-toc-name"><code>deserialize</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Decode bytes written by the engine's corresponding serializer.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Classes (4)</div>
+<div class="vael-api-toc-cat">Classes (5)</div>
 <div class="vael-api-toc-grid">
-<a class="vael-api-toc-item" href="#serializer"><div class="vael-api-toc-name"><code>Serializer</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Writes at most 32 MiB of cumulative output before each <code>releaseBuffer()</code>. An over-budget write throws a RangeError. Discard the serialize...</div></a>
+<a class="vael-api-toc-item" href="#gcprofiler"><div class="vael-api-toc-name"><code>GCProfiler</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Heap GC profiler handle type (constructible; no profiling methods are exposed).</div></a>
+<a class="vael-api-toc-item" href="#serializer"><div class="vael-api-toc-name"><code>Serializer</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Writes at most 32 MiB of cumulative output before each <code>releaseBuffer()</code>. An over-budget write throws a <code>RangeError</code> (<code>ERR_OUT_OF_RANGE</code>)...</div></a>
 <a class="vael-api-toc-item" href="#deserializer"><div class="vael-api-toc-name"><code>Deserializer</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
 <a class="vael-api-toc-item" href="#defaultserializer"><div class="vael-api-toc-name"><code>DefaultSerializer</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">V8 encodes view bytes without unrelated bytes from their backing buffer.</div></a>
 <a class="vael-api-toc-item" href="#defaultdeserializer"><div class="vael-api-toc-name"><code>DefaultDeserializer</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Interfaces (4)</div>
+<div class="vael-api-toc-cat">Interfaces (6)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#heapstatistics"><div class="vael-api-toc-name"><code>HeapStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
 <a class="vael-api-toc-item" href="#heapspacestatistics"><div class="vael-api-toc-name"><code>HeapSpaceStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
 <a class="vael-api-toc-item" href="#heapcodestatistics"><div class="vael-api-toc-name"><code>HeapCodeStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#cppheapstatistics"><div class="vael-api-toc-name"><code>CppHeapStatistics</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#promisehooks"><div class="vael-api-toc-name"><code>PromiseHooks</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
 <a class="vael-api-toc-item" href="#startupsnapshot"><div class="vael-api-toc-name"><code>StartupSnapshot</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Constants (1)</div>
+<div class="vael-api-toc-cat">Constants (2)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#startupsnapshot-1"><div class="vael-api-toc-name"><code>startupSnapshot</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#promisehooks-1"><div class="vael-api-toc-name"><code>promiseHooks</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></span></div><div class="vael-api-toc-desc">Promise-hook registration surface; hooks are no-ops in VaelJS.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Default Export (1)</div>
@@ -92,7 +124,8 @@ console.log(cachedDataVersionTag());
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getHeapStatistics(): <a class="vael-type-link" href="#heapstatistics">HeapStatistics</a>;</code></pre>
 
-Byte counters; Lite reports zero for unavailable V8-only counters.
+Byte counters; Lite reports zero for unavailable V8-only counters
+and caches its heap walk for 250 ms between calls.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#heapstatistics">HeapStatistics</a></code></div></div>
 
@@ -133,6 +166,148 @@ V8 code and metadata counters, or zero counters on Lite.
 ```ts
 import { getHeapCodeStatistics } from "node:v8";
 console.log(getHeapCodeStatistics().bytecode_and_metadata_size);
+```
+
+### getCppHeapStatistics
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getCppHeapStatistics(): <a class="vael-type-link" href="#cppheapstatistics">CppHeapStatistics</a>;</code></pre>
+
+C++ heap counters derived from `getHeapStatistics()` (space detail is empty).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#cppheapstatistics">CppHeapStatistics</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { getCppHeapStatistics } from "node:v8";
+console.log(getCppHeapStatistics().used_size_bytes);
+```
+
+### writeHeapSnapshot
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> writeHeapSnapshot(filename?: <span class="vael-tok-kw">string</span>, options?: <span class="vael-tok-kw">unknown</span>): <span class="vael-tok-kw">string</span>;</code></pre>
+
+Throws `ERR_NOT_IMPLEMENTED` (heap snapshots are never written).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>filename</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { writeHeapSnapshot } from "node:v8";
+try { writeHeapSnapshot(); } catch (error) { console.log(String(error)); }
+```
+
+### queryObjects
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> queryObjects(<span class="vael-tok-kw">constructor</span>: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function" target="_blank" rel="noopener">Function</a>): <span class="vael-tok-kw">unknown</span>[];</code></pre>
+
+Throws `ERR_NOT_IMPLEMENTED` for a valid constructor argument.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>constructor</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function" target="_blank" rel="noopener">Function</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span>[]</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { queryObjects } from "node:v8";
+try { queryObjects(Date); } catch (error) { console.log(String(error)); }
+```
+
+### setHeapSnapshotNearHeapLimit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> setHeapSnapshotNearHeapLimit(limit: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Validates and records no state (no snapshot is taken on limit).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>limit</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { setHeapSnapshotNearHeapLimit } from "node:v8";
+setHeapSnapshotNearHeapLimit(1024);
+```
+
+### setHeapProfileNearHeapLimit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> setHeapProfileNearHeapLimit(limit: <span class="vael-tok-kw">number</span>, callback?: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">unknown</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Validates arguments and records no state. Argument order is `(limit, callback)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>limit</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">unknown</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { setHeapProfileNearHeapLimit } from "node:v8";
+setHeapProfileNearHeapLimit(1024, () => {});
+```
+
+### startCpuProfile
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> startCpuProfile(options?: object): <span class="vael-tok-kw">unknown</span>;</code></pre>
+
+Throws `ERR_NOT_IMPLEMENTED` for a valid options argument.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">object</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { startCpuProfile } from "node:v8";
+try { startCpuProfile(); } catch (error) { console.log(String(error)); }
+```
+
+### startHeapProfile
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> startHeapProfile(options?: <span class="vael-tok-kw">unknown</span>): <span class="vael-tok-kw">unknown</span>;</code></pre>
+
+Throws `ERR_NOT_IMPLEMENTED`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { startHeapProfile } from "node:v8";
+try { startHeapProfile(); } catch (error) { console.log(String(error)); }
+```
+
+### isStringOneByteRepresentation
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> isStringOneByteRepresentation(content: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+Whether every UTF-16 code unit of `content` fits in one byte (< 256).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>content</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { isStringOneByteRepresentation } from "node:v8";
+console.log(isStringOneByteRepresentation("abc"));
 ```
 
 ### getHeapSnapshot
@@ -239,6 +414,34 @@ console.log(deserialize(serialize({ count: 42n })));
 
 ## Classes
 
+### GCProfiler
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> GCProfiler {
+  <span class="vael-tok-kw">constructor</span>();
+}</code></pre>
+
+Heap GC profiler handle type (constructible; no profiling methods are exposed).
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { GCProfiler } from "node:v8";
+const profiler = new GCProfiler();
+console.log(profiler instanceof GCProfiler);
+```
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>();</code></pre>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { GCProfiler } from "node:v8";
+const profiler = new GCProfiler();
+console.log(profiler instanceof GCProfiler);
+```
+
 ### Serializer
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -254,7 +457,15 @@ console.log(deserialize(serialize({ count: 42n })));
 }</code></pre>
 
 Writes at most 32 MiB of cumulative output before each `releaseBuffer()`.
-An over-budget write throws a RangeError. Discard the serializer after a failed `writeValue()`.
+An over-budget write throws a `RangeError` (`ERR_OUT_OF_RANGE`).
+After a failed `writeValue()` the partial value is discarded. On the
+VaelJS V8 engine the serializer is then poisoned: its internal
+reference table may hold ids for the discarded definitions, so every
+later `writeValue()`/`releaseBuffer()` throws a plain `Error`
+("Serializer is unusable after a failed writeValue()") instead of
+silently emitting corrupt cross-references. (Node keeps the writer
+alive and can produce an undecodable stream in that case; the Lite
+engine rolls back its own reference table and stays usable.)
 
 <div class="vael-api-sublabel">Methods</div>
 
@@ -395,7 +606,7 @@ new Serializer().writeRawBytes(new Uint8Array([1, 2]));
   <span class="vael-tok-kw">constructor</span>(buffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>);
   readHeader(): <span class="vael-tok-kw">boolean</span>;
   readValue(): <span class="vael-tok-kw">unknown</span>;
-  transferArrayBuffer(id: <span class="vael-tok-kw">number</span>, arrayBuffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>): <span class="vael-tok-kw">void</span>;
+  transferArrayBuffer(id: <span class="vael-tok-kw">number</span>, arrayBuffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer" target="_blank" rel="noopener">SharedArrayBuffer</a>): <span class="vael-tok-kw">void</span>;
   getWireFormatVersion(): <span class="vael-tok-kw">number</span>;
   readUint32(): <span class="vael-tok-kw">number</span>;
   readUint64(): [<span class="vael-tok-kw">number</span>, <span class="vael-tok-kw">number</span>];
@@ -450,9 +661,9 @@ console.log(reader.readValue());
 #### Deserializer.transferArrayBuffer
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span></div>
-<pre class="vael-sig"><code>transferArrayBuffer(id: <span class="vael-tok-kw">number</span>, arrayBuffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>): <span class="vael-tok-kw">void</span>;</code></pre>
+<pre class="vael-sig"><code>transferArrayBuffer(id: <span class="vael-tok-kw">number</span>, arrayBuffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer" target="_blank" rel="noopener">SharedArrayBuffer</a>): <span class="vael-tok-kw">void</span>;</code></pre>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>arrayBuffer</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>arrayBuffer</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer" target="_blank" rel="noopener">SharedArrayBuffer</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
 
@@ -608,6 +819,106 @@ V8 encodes view bytes without unrelated bytes from their backing buffer.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>code_and_metadata_size</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>bytecode_and_metadata_size</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>external_script_source_size</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>cpu_profiler_metadata_size</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr></tbody></table></div>
 
+### CppHeapStatistics
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> CppHeapStatistics {
+  committed_size_bytes: <span class="vael-tok-kw">number</span>;
+  resident_size_bytes: <span class="vael-tok-kw">number</span>;
+  used_size_bytes: <span class="vael-tok-kw">number</span>;
+  space_statistics: <span class="vael-tok-kw">unknown</span>[];
+  type_names: <span class="vael-tok-kw">string</span>[];
+  detail_level: <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>committed_size_bytes</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>resident_size_bytes</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>used_size_bytes</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>space_statistics</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span>[]</code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>type_names</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span>[]</code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr><tr><td><code>detail_level</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.13</span></td></tr></tbody></table></div>
+
+### PromiseHooks
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> PromiseHooks {
+  createHook(hooks?: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;): { enable(): <span class="vael-tok-kw">unknown</span>; disable(): <span class="vael-tok-kw">unknown</span> };
+  onInit(): <span class="vael-tok-kw">void</span>;
+  onBefore(): <span class="vael-tok-kw">void</span>;
+  onAfter(): <span class="vael-tok-kw">void</span>;
+  onSettled(): <span class="vael-tok-kw">void</span>;
+}</code></pre>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### PromiseHooks.createHook
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span></div>
+<pre class="vael-sig"><code>createHook(hooks?: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;): { enable(): <span class="vael-tok-kw">unknown</span>; disable(): <span class="vael-tok-kw">unknown</span> };</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>hooks</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">{ enable(): <span class="vael-tok-kw">unknown</span>; disable(): <span class="vael-tok-kw">unknown</span> }</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { promiseHooks } from "node:v8";
+const hook = promiseHooks.createHook({});
+hook.enable();
+```
+
+#### PromiseHooks.onInit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span></div>
+<pre class="vael-sig"><code>onInit(): <span class="vael-tok-kw">void</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { promiseHooks } from "node:v8";
+promiseHooks.onInit();
+```
+
+#### PromiseHooks.onBefore
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span></div>
+<pre class="vael-sig"><code>onBefore(): <span class="vael-tok-kw">void</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { promiseHooks } from "node:v8";
+promiseHooks.onBefore();
+```
+
+#### PromiseHooks.onAfter
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span></div>
+<pre class="vael-sig"><code>onAfter(): <span class="vael-tok-kw">void</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { promiseHooks } from "node:v8";
+promiseHooks.onAfter();
+```
+
+#### PromiseHooks.onSettled
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span></div>
+<pre class="vael-sig"><code>onSettled(): <span class="vael-tok-kw">void</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { promiseHooks } from "node:v8";
+promiseHooks.onSettled();
+```
+
 ### StartupSnapshot
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -639,7 +950,8 @@ console.log(startupSnapshot.isBuildingSnapshot());
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span></div>
 <pre class="vael-sig"><code>addSerializeCallback(callback: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">unknown</span>, data?: <span class="vael-tok-kw">unknown</span>): <span class="vael-tok-kw">void</span>;</code></pre>
 
-Validates the callback without registering snapshot work in VaelJS.
+Validates the callback, then throws `ERR_NOT_BUILDING_SNAPSHOT`
+(`isBuildingSnapshot()` is always false in VaelJS), matching Node.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>callback</code></td><td><code class="vael-type-inline">(...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">unknown</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>data</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
@@ -691,6 +1003,21 @@ if (snapshot.isBuildingSnapshot()) snapshot.setDeserializeMainFunction(() => {})
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> startupSnapshot: <a class="vael-type-link" href="#startupsnapshot">StartupSnapshot</a>;</code></pre>
 
+### promiseHooks
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.13</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> promiseHooks: <a class="vael-type-link" href="#promisehooks">PromiseHooks</a>;</code></pre>
+
+Promise-hook registration surface; hooks are no-ops in VaelJS.
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { promiseHooks } from "node:v8";
+const hook = promiseHooks.createHook({});
+console.log(typeof hook.enable);
+```
+
 ## Default Export
 
 ### default export
@@ -707,6 +1034,16 @@ if (snapshot.isBuildingSnapshot()) snapshot.setDeserializeMainFunction(() => {})
   getHeapSpaceStatistics: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getheapspacestatistics">getHeapSpaceStatistics</a>;
   getHeapCodeStatistics: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getheapcodestatistics">getHeapCodeStatistics</a>;
   getHeapSnapshot: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getheapsnapshot">getHeapSnapshot</a>;
+  getCppHeapStatistics: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getcppheapstatistics">getCppHeapStatistics</a>;
+  GCProfiler: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#gcprofiler">GCProfiler</a>;
+  promiseHooks: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#promisehooks-1">promiseHooks</a>;
+  writeHeapSnapshot: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#writeheapsnapshot">writeHeapSnapshot</a>;
+  queryObjects: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#queryobjects">queryObjects</a>;
+  setHeapSnapshotNearHeapLimit: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setheapsnapshotnearheaplimit">setHeapSnapshotNearHeapLimit</a>;
+  setHeapProfileNearHeapLimit: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setheapprofilenearheaplimit">setHeapProfileNearHeapLimit</a>;
+  startCpuProfile: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#startcpuprofile">startCpuProfile</a>;
+  startHeapProfile: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#startheapprofile">startHeapProfile</a>;
+  isStringOneByteRepresentation: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#isstringonebyterepresentation">isStringOneByteRepresentation</a>;
   setFlagsFromString: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setflagsfromstring">setFlagsFromString</a>;
   takeCoverage: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#takecoverage">takeCoverage</a>;
   stopCoverage: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#stopcoverage">stopCoverage</a>;

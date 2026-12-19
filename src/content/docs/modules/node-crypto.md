@@ -9,8 +9,9 @@ Available in both `vjs` and `vjs-lite` runtimes. Enabled by default unless
 `--no-node-compat` is passed.
 
 Supported digest algorithms are `"sha256"`, `"sha384"`, and `"sha512"`
-(case-insensitive). Legacy algorithms such as MD5 and SHA-1 are intentionally
-rejected with `ERR_CRYPTO_HASH_UNKNOWN` / `ERR_CRYPTO_INVALID_DIGEST`.
+(case-insensitive). Legacy algorithms such as MD5 are intentionally
+rejected with `ERR_CRYPTO_HASH_UNKNOWN` / `ERR_CRYPTO_INVALID_DIGEST`;
+SHA-1 is accepted only for HMAC (`getHashes()` lists it as HMAC-only).
 
 <div class="vael-api-header-card">
   <div class="vael-api-header-row">
@@ -36,7 +37,7 @@ console.log(timingSafeEqual(mac, mac));
 <div class="vael-api-toc">
 <div class="vael-api-toc-title">API Symbols</div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Functions (30)</div>
+<div class="vael-api-toc-cat">Functions (54)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#randombytes"><div class="vael-api-toc-name"><code>randomBytes</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Generate <code>size</code> cryptographically strong pseudo-random bytes.</div></a>
 <a class="vael-api-toc-item" href="#randomuuid"><div class="vael-api-toc-name"><code>randomUUID</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Generate a random RFC 4122/9562 version 4 UUID string.</div></a>
@@ -68,14 +69,45 @@ console.log(timingSafeEqual(mac, mac));
 <a class="vael-api-toc-item" href="#generatekeypairsync"><div class="vael-api-toc-name"><code>generateKeyPairSync</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Generate a key pair, returning handles unless an encoding is requested.</div></a>
 <a class="vael-api-toc-item" href="#generatekeypair"><div class="vael-api-toc-name"><code>generateKeyPair</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Generate an Ed25519 or X25519 key pair with default options.</div></a>
 <a class="vael-api-toc-item" href="#diffiehellman"><div class="vael-api-toc-name"><code>diffieHellman</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Derive an EC or X25519 shared secret from compatible keys.</div></a>
+<a class="vael-api-toc-item" href="#createecdh"><div class="vael-api-toc-name"><code>createECDH</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Create an <code>ECDH</code> instance for <code>curveName</code> (<code>&quot;prime256v1&quot;</code>, <code>&quot;secp256r1&quot;</code>, <code>&quot;secp256r1&quot;</code>, <code>&quot;secp384r1&quot;</code>, <code>&quot;secp521r1&quot;</code>, <code>&quot;P-256&quot;</code>...</div></a>
+<a class="vael-api-toc-item" href="#creatediffiehellman"><div class="vael-api-toc-name"><code>createDiffieHellman</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Create a classic Diffie-Hellman instance from <code>prime</code> and <code>generator</code>.</div></a>
+<a class="vael-api-toc-item" href="#creatediffiehellmangroup"><div class="vael-api-toc-name"><code>createDiffieHellmanGroup</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Create a named MODP Diffie-Hellman group (<code>&quot;modp14&quot;</code>..<code>&quot;modp18&quot;</code>).</div></a>
+<a class="vael-api-toc-item" href="#getdiffiehellman"><div class="vael-api-toc-name"><code>getDiffieHellman</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Get a named MODP Diffie-Hellman group (<code>&quot;modp14&quot;</code>..<code>&quot;modp18&quot;</code>).</div></a>
+<a class="vael-api-toc-item" href="#checkprime"><div class="vael-api-toc-name"><code>checkPrime</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Asynchronously test whether <code>value</code> is prime.</div></a>
+<a class="vael-api-toc-item" href="#checkprimesync"><div class="vael-api-toc-name"><code>checkPrimeSync</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Synchronously test whether <code>value</code> is prime.</div></a>
+<a class="vael-api-toc-item" href="#generateprime"><div class="vael-api-toc-name"><code>generatePrime</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Asynchronously generate a prime of <code>size</code> bits.</div></a>
+<a class="vael-api-toc-item" href="#generateprimesync"><div class="vael-api-toc-name"><code>generatePrimeSync</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Synchronously generate a prime of <code>size</code> bits. Sizes above 8192 bits are rejected with <code>ERR_OUT_OF_RANGE</code>.</div></a>
+<a class="vael-api-toc-item" href="#generatekey"><div class="vael-api-toc-name"><code>generateKey</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Asynchronously generate a symmetric key (<code>&quot;aes&quot;</code> or <code>&quot;hmac&quot;</code>).</div></a>
+<a class="vael-api-toc-item" href="#generatekeysync"><div class="vael-api-toc-name"><code>generateKeySync</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Synchronously generate a symmetric key (<code>&quot;aes&quot;</code> or <code>&quot;hmac&quot;</code>).</div></a>
+<a class="vael-api-toc-item" href="#privateencrypt"><div class="vael-api-toc-name"><code>privateEncrypt</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Encrypt raw data with an RSA private key (PKCS#1 v1.5 block type 1).</div></a>
+<a class="vael-api-toc-item" href="#publicdecrypt"><div class="vael-api-toc-name"><code>publicDecrypt</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Decrypt raw data with an RSA public key (inverse of <code>privateEncrypt</code>).</div></a>
+<a class="vael-api-toc-item" href="#getciphers"><div class="vael-api-toc-name"><code>getCiphers</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">List supported cipher names.</div></a>
+<a class="vael-api-toc-item" href="#getcurves"><div class="vael-api-toc-name"><code>getCurves</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">List supported curve names.</div></a>
+<a class="vael-api-toc-item" href="#getcipherinfo"><div class="vael-api-toc-name"><code>getCipherInfo</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Information about a supported cipher, or <code>undefined</code> when unknown.</div></a>
+<a class="vael-api-toc-item" href="#getfips"><div class="vael-api-toc-name"><code>getFips</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Whether FIPS mode is enabled (always <code>0</code> in this build).</div></a>
+<a class="vael-api-toc-item" href="#setfips"><div class="vael-api-toc-name"><code>setFips</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Request FIPS mode (<code>0</code> or <code>1</code>); a no-op returning <code>0</code> in this build.</div></a>
+<a class="vael-api-toc-item" href="#secureheapused"><div class="vael-api-toc-name"><code>secureHeapUsed</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Secure-heap usage information (zeroed in this build).</div></a>
+<a class="vael-api-toc-item" href="#getrandomvalues"><div class="vael-api-toc-name"><code>getRandomValues</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Fill a TypedArray with cryptographically strong random bytes (at most 65536 bytes) and return it.</div></a>
+<a class="vael-api-toc-item" href="#randomuuidv7"><div class="vael-api-toc-name"><code>randomUUIDv7</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Generate a version-7 (Unix epoch millisecond) UUID string.</div></a>
+<a class="vael-api-toc-item" href="#argon2"><div class="vael-api-toc-name"><code>argon2</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Argon2 key derivation. Not supported in this build; throws <code>ERR_CRYPTO_UNSUPPORTED_OPERATION</code>.</div></a>
+<a class="vael-api-toc-item" href="#argon2sync"><div class="vael-api-toc-name"><code>argon2Sync</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Synchronous Argon2 key derivation. Not supported in this build.</div></a>
+<a class="vael-api-toc-item" href="#encapsulate"><div class="vael-api-toc-name"><code>encapsulate</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">ML-KEM encapsulation. Not supported in this build.</div></a>
+<a class="vael-api-toc-item" href="#decapsulate"><div class="vael-api-toc-name"><code>decapsulate</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">ML-KEM decapsulation. Not supported in this build.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Classes (1)</div>
+<div class="vael-api-toc-cat">Classes (8)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#keyobject"><div class="vael-api-toc-name"><code>KeyObject</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Node <code>KeyObject</code> (<code>secret</code>, <code>private</code>, or <code>public</code>).</div></a>
+<a class="vael-api-toc-item" href="#sign-1"><div class="vael-api-toc-name"><code>Sign</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Streaming signer returned by <code>createSign</code>. Digests incrementally, so arbitrarily many chunks are supported.</div></a>
+<a class="vael-api-toc-item" href="#verify-1"><div class="vael-api-toc-name"><code>Verify</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Streaming verifier returned by <code>createVerify</code>.</div></a>
+<a class="vael-api-toc-item" href="#x509certificate"><div class="vael-api-toc-name"><code>X509Certificate</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Parsed X.509 certificate (PEM or DER input).</div></a>
+<a class="vael-api-toc-item" href="#certificate"><div class="vael-api-toc-name"><code>Certificate</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Legacy alias of <code>X509Certificate</code>.</div></a>
+<a class="vael-api-toc-item" href="#ecdh"><div class="vael-api-toc-name"><code>ECDH</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Elliptic-curve Diffie-Hellman key exchange (P-256, P-384, P-521).</div></a>
+<a class="vael-api-toc-item" href="#diffiehellman-1"><div class="vael-api-toc-name"><code>DiffieHellman</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Classic finite-field Diffie-Hellman (MODP) instance.</div></a>
+<a class="vael-api-toc-item" href="#diffiehellmangroup"><div class="vael-api-toc-name"><code>DiffieHellmanGroup</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Named MODP Diffie-Hellman group (<code>&quot;modp14&quot;</code>..<code>&quot;modp18&quot;</code>).</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Interfaces (14)</div>
+<div class="vael-api-toc-cat">Interfaces (18)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#hash-1"><div class="vael-api-toc-name"><code>Hash</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Incremental cryptographic hash object returned by <code>createHash</code>.</div></a>
 <a class="vael-api-toc-item" href="#hmac"><div class="vael-api-toc-name"><code>Hmac</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Incremental cryptographic HMAC object returned by <code>createHmac</code>.</div></a>
@@ -88,9 +120,13 @@ console.log(timingSafeEqual(mac, mac));
 <a class="vael-api-toc-item" href="#websubtlecrypto"><div class="vael-api-toc-name"><code>WebSubtleCrypto</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">WebCrypto <code>SubtleCrypto</code> interface exposed on <code>webcrypto.subtle</code>.</div></a>
 <a class="vael-api-toc-item" href="#webcrypto"><div class="vael-api-toc-name"><code>WebCrypto</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Web Cryptography API object exposed as <code>crypto.webcrypto</code>.</div></a>
 <a class="vael-api-toc-item" href="#keyexportoptions"><div class="vael-api-toc-name"><code>KeyExportOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Unencrypted key export options.</div></a>
-<a class="vael-api-toc-item" href="#sign-1"><div class="vael-api-toc-name"><code>Sign</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Incremental signer; <code>sign()</code> finalizes the instance.</div></a>
-<a class="vael-api-toc-item" href="#verify-1"><div class="vael-api-toc-name"><code>Verify</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Incremental verifier; <code>verify()</code> finalizes the instance.</div></a>
+<a class="vael-api-toc-item" href="#sign-2"><div class="vael-api-toc-name"><code>Sign</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Incremental signer; <code>sign()</code> finalizes the instance.</div></a>
+<a class="vael-api-toc-item" href="#verify-2"><div class="vael-api-toc-name"><code>Verify</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Incremental verifier; <code>verify()</code> finalizes the instance.</div></a>
 <a class="vael-api-toc-item" href="#keypairoptions"><div class="vael-api-toc-name"><code>KeyPairOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">RSA generation accepts 2048–4096 bits; EC generation requires a named curve.</div></a>
+<a class="vael-api-toc-item" href="#hashconstructor"><div class="vael-api-toc-name"><code>HashConstructor</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Hash constructor (Node parity with <code>createHash</code>).</div></a>
+<a class="vael-api-toc-item" href="#hmacconstructor"><div class="vael-api-toc-name"><code>HmacConstructor</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">HMAC constructor (Node parity with <code>createHmac</code>).</div></a>
+<a class="vael-api-toc-item" href="#cipherivconstructor"><div class="vael-api-toc-name"><code>CipherivConstructor</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Cipher constructor (Node parity with <code>createCipheriv</code>).</div></a>
+<a class="vael-api-toc-item" href="#decipherivconstructor"><div class="vael-api-toc-name"><code>DecipherivConstructor</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">Decipher constructor (Node parity with <code>createDecipheriv</code>).</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Type Aliases (13)</div>
@@ -110,10 +146,15 @@ console.log(timingSafeEqual(mac, mac));
 <a class="vael-api-toc-item" href="#generatedkey"><div class="vael-api-toc-name"><code>GeneratedKey</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Generated key or encoded output when an encoding is requested.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Constants (2)</div>
+<div class="vael-api-toc-cat">Constants (7)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#webcrypto-1"><div class="vael-api-toc-name"><code>webcrypto</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Web Cryptography API interface (<code>subtle</code>, <code>getRandomValues</code>, <code>randomUUID</code>).</div></a>
 <a class="vael-api-toc-item" href="#constants-1"><div class="vael-api-toc-name"><code>constants</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Cryptographic constants map.</div></a>
+<a class="vael-api-toc-item" href="#hash-2"><div class="vael-api-toc-name"><code>Hash</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#hmac-1"><div class="vael-api-toc-name"><code>Hmac</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#cipheriv"><div class="vael-api-toc-name"><code>Cipheriv</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#decipheriv"><div class="vael-api-toc-name"><code>Decipheriv</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc"></div></a>
+<a class="vael-api-toc-item" href="#subtle"><div class="vael-api-toc-name"><code>subtle</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></span></div><div class="vael-api-toc-desc">WebCrypto <code>SubtleCrypto</code> interface (same object as <code>webcrypto.subtle</code>).</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Default Export (1)</div>
@@ -127,19 +168,27 @@ console.log(timingSafeEqual(mac, mac));
 ### randomBytes
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.0</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
-<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomBytes(size: <span class="vael-tok-kw">number</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;</code></pre>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomBytes(size: <span class="vael-tok-kw">number</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;
+<span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomBytes(
+  size: <span class="vael-tok-kw">number</span>,
+  callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, buf: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
 
 Generate `size` cryptographically strong pseudo-random bytes.
 
 Backed by the operating system CSPRNG and bounded to 8 MiB per call.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>size</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Number of random bytes to generate (<code>0</code> to <code>8_388_608</code>).</td></tr></tbody></table></div>
+Asynchronously generate cryptographically strong random bytes.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code> — Newly allocated <code>Buffer</code> (<code>Uint8Array</code> subclass) filled with random bytes.</div></div>
+Sizes above 64 MiB are rejected with `ERR_OUT_OF_RANGE`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>RangeError</code> — when <code>size</code> is negative, not an integer, or exceeds 8 MiB (<code>VAEL_CRYPTO_LIMIT</code>).</li><li><code>Error</code> — if the operating system CSPRNG fails.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>size</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Number of random bytes to generate (<code>0</code> to <code>8_388_608</code>).</td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, buf: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
-<div class="vael-api-sublabel">Example</div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><ul class="vael-api-throws"><li><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code> — Newly allocated <code>Buffer</code> (<code>Uint8Array</code> subclass) filled with random bytes.</li><li><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></li></ul></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>RangeError</code> — when <code>size</code> is negative, not an integer, or exceeds 64 MiB (<code>ERR_OUT_OF_RANGE</code>).</li><li><code>Error</code> — if the operating system CSPRNG fails.</li></ul></div>
+
+<div class="vael-api-sublabel">Examples</div>
 
 ```ts
 import { Buffer } from "node:buffer";
@@ -147,6 +196,14 @@ import { randomBytes } from "node:crypto";
 
 const nonce = randomBytes(12);
 console.log(Buffer.from(nonce).toString("hex"));
+```
+
+```ts
+import { randomBytes } from "node:crypto";
+
+randomBytes(16, (err, buf) => {
+  console.log(err, buf.length);
+});
 ```
 
 ### randomUUID
@@ -197,14 +254,18 @@ console.log(hex);
 ### createHmac
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.0</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
-<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createHmac(algorithm: <a class="vael-type-link" href="#hmacalgorithm">HmacAlgorithm</a>, key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a>): <a class="vael-type-link" href="#hmac">Hmac</a>;</code></pre>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createHmac(
+  algorithm: <a class="vael-type-link" href="#hmacalgorithm">HmacAlgorithm</a>,
+  key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey,
+  options?: object,
+): <a class="vael-type-link" href="#hmac">Hmac</a>;</code></pre>
 
 Create an incremental `Hmac` instance for `algorithm` and `key`.
 
 Supports `"sha1"`, `"sha256"`, `"sha384"`, and `"sha512"` (case-insensitive), with
 keys up to 1 MiB. Up to 1024 digest handles may be open simultaneously.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#hmacalgorithm">HmacAlgorithm</a></code></td><td>HMAC algorithm name; use <code>&quot;sha1&quot;</code> only for legacy interoperability.</td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a></code></td><td>Secret HMAC key (UTF-8 string or byte view, max 1 MiB).</td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#hmacalgorithm">HmacAlgorithm</a></code></td><td>HMAC algorithm name; use <code>&quot;sha1&quot;</code> only for legacy interoperability.</td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey</code></td><td>Secret HMAC key (UTF-8 string or byte view, max 1 MiB).</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">object</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#hmac">Hmac</a></code> — Incremental <code>Hmac</code> instance.</div></div>
 
@@ -239,7 +300,7 @@ Supports `"sha256"`, `"sha384"`, and `"sha512"` digests. Bounded to
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code> — Derived key bytes as a <code>Buffer</code> (<code>Uint8Array</code> subclass).</div></div>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — with <code>code = &quot;ERR_CRYPTO_INVALID_DIGEST&quot;</code> when <code>digest</code> is unsupported, or on invalid argument types.</li><li><code>RangeError</code> — when <code>iterations</code>, <code>keylen</code>, <code>password</code>, or <code>salt</code> is out of bounds.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — with <code>code = &quot;ERR_CRYPTO_INVALID_DIGEST&quot;</code> when <code>digest</code> is unsupported, or on invalid argument types.</li><li><code>RangeError</code> — when <code>iterations</code> (max 10,000,000), <code>keylen</code> (max 1 MiB), <code>password</code>, or <code>salt</code> is out of bounds.</li></ul></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -287,7 +348,7 @@ console.log(timingSafeEqual(left, right)); // true
 
 Create a symmetric `Cipher` object using `algorithm`, `key`, and `iv`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Cipher algorithm name (for example <code>&quot;aes-256-gcm&quot;</code> or <code>&quot;aes-256-cbc&quot;</code>).</td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td>Raw key bytes or UTF-8 string.</td></tr><tr><td><code>iv</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">null</span></code></td><td>Initialization vector (or <code>null</code> for ECB modes).</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#cipheroptions">CipherOptions</a></code></td><td>Optional cipher configuration (<code>authTagLength</code>).</td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Cipher algorithm name (<code>aes-{128,192,256}-{gcm,cbc,ccm,ctr,cfb,ofb,ecb}</code> or <code>&quot;chacha20-poly1305&quot;</code>).</td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td>Raw key bytes, decoded string (see <code>options.encoding</code>), secret <code>KeyObject</code>, or extractable WebCrypto <code>CryptoKey</code>.</td></tr><tr><td><code>iv</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">null</span></code></td><td>Initialization vector or nonce (GCM accepts variable lengths; <code>null</code> for ECB modes).</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#cipheroptions">CipherOptions</a></code></td><td>Optional cipher configuration (<code>authTagLength</code> per-mode tag policy: GCM {4, 8, 12..16}, CCM even 4..16, ChaCha20-Poly1305 16; <code>encoding</code> for string key/IV).</td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#cipher">Cipher</a></code> — Symmetric <code>Cipher</code> instance.</div></div>
 
@@ -313,7 +374,7 @@ console.log(ct, cipher.getAuthTag?.().byteLength);
 
 Create a symmetric `Decipher` object using `algorithm`, `key`, and `iv`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Cipher algorithm name (for example <code>&quot;aes-256-gcm&quot;</code> or <code>&quot;aes-256-cbc&quot;</code>).</td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td>Raw key bytes or UTF-8 string.</td></tr><tr><td><code>iv</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">null</span></code></td><td>Initialization vector (or <code>null</code> for ECB modes).</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#cipheroptions">CipherOptions</a></code></td><td>Optional cipher configuration (<code>authTagLength</code>).</td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Cipher algorithm name (<code>aes-{128,192,256}-{gcm,cbc,ccm,ctr,cfb,ofb,ecb}</code> or <code>&quot;chacha20-poly1305&quot;</code>).</td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td>Raw key bytes, decoded string (see <code>options.encoding</code>), secret <code>KeyObject</code>, or extractable WebCrypto <code>CryptoKey</code>.</td></tr><tr><td><code>iv</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">null</span></code></td><td>Initialization vector or nonce (GCM accepts variable lengths; <code>null</code> for ECB modes).</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#cipheroptions">CipherOptions</a></code></td><td>Optional cipher configuration (<code>authTagLength</code> per-mode tag policy: GCM {4, 8, 12..16}, CCM even 4..16, ChaCha20-Poly1305 16; <code>encoding</code> for string key/IV).</td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#decipher">Decipher</a></code> — Symmetric <code>Decipher</code> instance.</div></div>
 
@@ -526,13 +587,23 @@ console.log(raw.byteLength); // 32
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomInt(max: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">number</span>;
-<span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomInt(min: <span class="vael-tok-kw">number</span>, max: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">number</span>;</code></pre>
+<span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomInt(min: <span class="vael-tok-kw">number</span>, max: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">number</span>;
+<span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomInt(max: <span class="vael-tok-kw">number</span>, callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, value: <span class="vael-tok-kw">number</span>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">void</span>;
+<span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomInt(
+  min: <span class="vael-tok-kw">number</span>,
+  max: <span class="vael-tok-kw">number</span>,
+  callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, value: <span class="vael-tok-kw">number</span>) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
 
 Return a cryptographically random integer `n` in `0 <= n < max`.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 1 — <code>randomInt(max)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>max</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Exclusive upper bound.</td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code> — Uniformly distributed random integer.</div></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 2 — <code>randomInt(min, max)</code></div><p>Return a cryptographically random integer <code>n</code> in <code>min &lt;= n &lt; max</code>.</p><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>min</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Inclusive lower bound.</td></tr><tr><td><code>max</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Exclusive upper bound.</td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code> — Uniformly distributed random integer.</div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 3 — <code>randomInt(max, callback)</code></div><p>Asynchronously generate a uniformly distributed random integer in <code>[min, max)</code> (or <code>[0, max)</code> for the single-argument form).</p><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>max</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, value: <span class="vael-tok-kw">number</span>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 4 — <code>randomInt(min, max, callback)</code></div><p>Asynchronously generate a uniformly distributed random integer in <code>[min, max)</code>.</p><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>min</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>max</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, value: <span class="vael-tok-kw">number</span>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
 
 <div class="vael-api-sublabel">Examples</div>
 
@@ -644,7 +715,7 @@ console.log(getHashes());
 
 Create a secret `KeyObject`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></td><td>Raw key bytes, or a string when <code>encoding</code> is set.</td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Encoding used when <code>key</code> is a string.</td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></td><td>Raw key bytes, or a string (zero-length keys are allowed).</td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Encoding used when <code>key</code> is a string (default <code>&quot;utf8&quot;</code>).</td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a></code> — Secret key.</div></div>
 
@@ -917,6 +988,472 @@ const bob = generateKeyPairSync("x25519");
 const shared = diffieHellman({ privateKey: alice.privateKey, publicKey: bob.publicKey });
 ```
 
+### createECDH
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createECDH(curveName: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#ecdh">ECDH</a>;</code></pre>
+
+Create an `ECDH` instance for `curveName`
+(`"prime256v1"`, `"secp256r1"`, `"secp256r1"`, `"secp384r1"`,
+`"secp521r1"`, `"P-256"`, `"P-384"`, or `"P-521"`).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>curveName</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#ecdh">ECDH</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = createECDH("prime256v1");
+```
+
+### createDiffieHellman
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createDiffieHellman(
+  prime: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>,
+  generator?: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>,
+): <a class="vael-type-link" href="#diffiehellman-1">DiffieHellman</a>;</code></pre>
+
+Create a classic Diffie-Hellman instance from `prime` and `generator`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>prime</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>generator</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#diffiehellman-1">DiffieHellman</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = createDiffieHellman(prime, 2);
+```
+
+### createDiffieHellmanGroup
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> createDiffieHellmanGroup(name: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#diffiehellmangroup">DiffieHellmanGroup</a>;</code></pre>
+
+Create a named MODP Diffie-Hellman group (`"modp14"`..`"modp18"`).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#diffiehellmangroup">DiffieHellmanGroup</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = createDiffieHellmanGroup("modp14");
+```
+
+### getDiffieHellman
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getDiffieHellman(name: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#diffiehellmangroup">DiffieHellmanGroup</a>;</code></pre>
+
+Get a named MODP Diffie-Hellman group (`"modp14"`..`"modp18"`).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#diffiehellmangroup">DiffieHellmanGroup</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = getDiffieHellman("modp14");
+```
+
+### checkPrime
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> checkPrime(
+  value: <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span> | <a class="vael-type-link" href="#binarylike">BinaryLike</a>,
+  callback: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, isPrime: <span class="vael-tok-kw">boolean</span>) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Asynchronously test whether `value` is prime.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span> | <a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, isPrime: <span class="vael-tok-kw">boolean</span>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+checkPrime(17n, (err, isPrime) => console.log(isPrime));
+```
+
+### checkPrimeSync
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> checkPrimeSync(value: <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span> | <a class="vael-type-link" href="#binarylike">BinaryLike</a>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+Synchronously test whether `value` is prime.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span> | <a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+checkPrimeSync(17n);
+```
+
+### generatePrime
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> generatePrime(
+  size: <span class="vael-tok-kw">number</span>,
+  options?: { add?: <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>; safe?: <span class="vael-tok-kw">boolean</span> },
+  callback?: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, prime: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Asynchronously generate a prime of `size` bits.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>size</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ add?: <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>; safe?: <span class="vael-tok-kw">boolean</span> }</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, prime: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+generatePrime(64, (err, prime) => console.log(prime));
+```
+
+### generatePrimeSync
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> generatePrimeSync(
+  size: <span class="vael-tok-kw">number</span>,
+  options?: { add?: <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>; safe?: <span class="vael-tok-kw">boolean</span> },
+): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>;</code></pre>
+
+Synchronously generate a prime of `size` bits. Sizes above 8192 bits
+are rejected with `ERR_OUT_OF_RANGE`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>size</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ add?: <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>; safe?: <span class="vael-tok-kw">boolean</span> }</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+generatePrimeSync(64);
+```
+
+### generateKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> generateKey(
+  <span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>,
+  options?: { length?: <span class="vael-tok-kw">number</span> } | ((err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, key: <a class="vael-type-link" href="#keyobject">KeyObject</a>) =&gt; <span class="vael-tok-kw">void</span>),
+  callback?: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, key: <a class="vael-type-link" href="#keyobject">KeyObject</a>) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Asynchronously generate a symmetric key (`"aes"` or `"hmac"`).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ length?: <span class="vael-tok-kw">number</span> } | ((err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, key: <a class="vael-type-link" href="#keyobject">KeyObject</a>) =&gt; <span class="vael-tok-kw">void</span>)</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, key: <a class="vael-type-link" href="#keyobject">KeyObject</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+generateKey("hmac", (err, key) => console.log(key));
+```
+
+### generateKeySync
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> generateKeySync(<span class="vael-tok-kw">type</span>: <span class="vael-tok-kw">string</span>, options?: { length?: <span class="vael-tok-kw">number</span> }): <a class="vael-type-link" href="#keyobject">KeyObject</a>;</code></pre>
+
+Synchronously generate a symmetric key (`"aes"` or `"hmac"`).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ length?: <span class="vael-tok-kw">number</span> }</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+generateKeySync("hmac");
+```
+
+### privateEncrypt
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> privateEncrypt(
+  key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object,
+  buffer: <a class="vael-type-link" href="#binarylike">BinaryLike</a>,
+): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;</code></pre>
+
+Encrypt raw data with an RSA private key (PKCS#1 v1.5 block type 1).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>buffer</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+privateEncrypt(privateKey, data);
+```
+
+### publicDecrypt
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> publicDecrypt(
+  key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object,
+  buffer: <a class="vael-type-link" href="#binarylike">BinaryLike</a>,
+): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;</code></pre>
+
+Decrypt raw data with an RSA public key (inverse of `privateEncrypt`).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>buffer</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+publicDecrypt(publicKey, data);
+```
+
+### getCiphers
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getCiphers(): <span class="vael-tok-kw">string</span>[];</code></pre>
+
+List supported cipher names.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span>[]</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+getCiphers();
+```
+
+### getCurves
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getCurves(): <span class="vael-tok-kw">string</span>[];</code></pre>
+
+List supported curve names.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span>[]</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+getCurves();
+```
+
+### getCipherInfo
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getCipherInfo(name: <span class="vael-tok-kw">string</span>):
+  | {
+      mode: <span class="vael-tok-kw">string</span>;
+      name: <span class="vael-tok-kw">string</span>;
+      nid: <span class="vael-tok-kw">number</span>;
+      keyLength: <span class="vael-tok-kw">number</span>;
+      blockSize: <span class="vael-tok-kw">number</span>;
+      ivLength?: <span class="vael-tok-kw">number</span>;
+    }
+  | <span class="vael-tok-kw">undefined</span>;</code></pre>
+
+Information about a supported cipher, or `undefined` when unknown.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">| {
+        mode: <span class="vael-tok-kw">string</span>;
+        name: <span class="vael-tok-kw">string</span>;
+        nid: <span class="vael-tok-kw">number</span>;
+        keyLength: <span class="vael-tok-kw">number</span>;
+        blockSize: <span class="vael-tok-kw">number</span>;
+        ivLength?: <span class="vael-tok-kw">number</span>;
+      }
+    | <span class="vael-tok-kw">undefined</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+getCipherInfo("aes-256-gcm");
+```
+
+### getFips
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getFips(): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Whether FIPS mode is enabled (always `0` in this build).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+getFips();
+```
+
+### setFips
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> setFips(mode: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Request FIPS mode (`0` or `1`); a no-op returning `0` in this build.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+setFips(0);
+```
+
+### secureHeapUsed
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> secureHeapUsed(): {
+  total: <span class="vael-tok-kw">number</span>;
+  used: <span class="vael-tok-kw">number</span>;
+  utilization: <span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">null</span>;
+  min: <span class="vael-tok-kw">number</span>;
+};</code></pre>
+
+Secure-heap usage information (zeroed in this build).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">{
+    total: <span class="vael-tok-kw">number</span>;
+    used: <span class="vael-tok-kw">number</span>;
+    utilization: <span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">null</span>;
+    min: <span class="vael-tok-kw">number</span>;
+  }</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+secureHeapUsed();
+```
+
+### getRandomValues
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getRandomValues&lt;T <span class="vael-tok-kw">extends</span> <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>&gt;(array: T): T;</code></pre>
+
+Fill a TypedArray with cryptographically strong random bytes
+(at most 65536 bytes) and return it.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>array</code></td><td><code class="vael-type-inline">T</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">T</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+getRandomValues(new Uint8Array(16));
+```
+
+### randomUUIDv7
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> randomUUIDv7(): <span class="vael-tok-kw">string</span>;</code></pre>
+
+Generate a version-7 (Unix epoch millisecond) UUID string.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+randomUUIDv7();
+```
+
+### argon2
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> argon2(
+  algorithm: <span class="vael-tok-kw">string</span>,
+  input: <a class="vael-type-link" href="#binarylike">BinaryLike</a>,
+  salt: <a class="vael-type-link" href="#binarylike">BinaryLike</a>,
+  keylen: <span class="vael-tok-kw">number</span>,
+  options?: object,
+  callback?: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, derivedKey: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>) =&gt; <span class="vael-tok-kw">void</span>,
+): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Argon2 key derivation. Not supported in this build; throws
+`ERR_CRYPTO_UNSUPPORTED_OPERATION`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>input</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>salt</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>keylen</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">object</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>, derivedKey: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+argon2("argon2id", input, salt, 32, {}, (err, key) => {});
+```
+
+### argon2Sync
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> argon2Sync(
+  algorithm: <span class="vael-tok-kw">string</span>,
+  input: <a class="vael-type-link" href="#binarylike">BinaryLike</a>,
+  salt: <a class="vael-type-link" href="#binarylike">BinaryLike</a>,
+  keylen: <span class="vael-tok-kw">number</span>,
+  options?: object,
+): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;</code></pre>
+
+Synchronous Argon2 key derivation. Not supported in this build.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>input</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>salt</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>keylen</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">object</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+argon2Sync("argon2id", input, salt, 32, {});
+```
+
+### encapsulate
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> encapsulate(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object): { sharedSecret: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>; encapKey: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> };</code></pre>
+
+ML-KEM encapsulation. Not supported in this build.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">{ sharedSecret: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>; encapKey: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> }</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+encapsulate(publicKey);
+```
+
+### decapsulate
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> decapsulate(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object, encapKey: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;</code></pre>
+
+ML-KEM decapsulation. Not supported in this build.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encapKey</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+decapsulate(privateKey, encapKey);
+```
+
 ## Classes
 
 ### KeyObject
@@ -1046,6 +1583,968 @@ const key = createSecretKey(new Uint8Array([1, 2, 3, 4]));
 console.log(key.equals(key));
 ```
 
+### Sign
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> Sign {
+  <span class="vael-tok-kw">constructor</span>(algorithm: <span class="vael-tok-kw">string</span>);
+  update(data: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, inputEncoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;
+  sign(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey, encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  write(chunk: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">boolean</span>;
+  end(chunk?: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  read(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>;
+  pipe(dest: { write(chunk: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>): <span class="vael-tok-kw">unknown</span>; end?: () =&gt; <span class="vael-tok-kw">unknown</span> }): <span class="vael-tok-kw">unknown</span>;
+  on(event: <span class="vael-tok-kw">string</span>, callback: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  destroy(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  close(): <span class="vael-tok-kw">this</span>;
+}</code></pre>
+
+Streaming signer returned by `createSign`. Digests incrementally, so
+arbitrarily many chunks are supported.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(algorithm: <span class="vael-tok-kw">string</span>);</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+```
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### Sign.update
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>update(data: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, inputEncoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>data</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>inputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.update("data");
+```
+
+#### Sign.sign
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>sign(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey, encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.sign(key);
+```
+
+#### Sign.write
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>write(chunk: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>chunk</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.write("chunk");
+```
+
+#### Sign.end
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>end(chunk?: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>chunk</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.end();
+```
+
+#### Sign.read
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>read(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.read();
+```
+
+#### Sign.pipe
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>pipe(dest: { write(chunk: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>): <span class="vael-tok-kw">unknown</span>; end?: () =&gt; <span class="vael-tok-kw">unknown</span> }): <span class="vael-tok-kw">unknown</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>dest</code></td><td><code class="vael-type-inline">{ write(chunk: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>): <span class="vael-tok-kw">unknown</span>; end?: () =&gt; <span class="vael-tok-kw">unknown</span> }</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.pipe(dest);
+```
+
+#### Sign.on
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>on(event: <span class="vael-tok-kw">string</span>, callback: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>event</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.on("data", handler);
+```
+
+#### Sign.destroy
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>destroy(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>err</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.destroy();
+```
+
+#### Sign.close
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>close(): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const signer = new Sign("sha256");
+signer.close();
+```
+
+### Verify
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> Verify {
+  <span class="vael-tok-kw">constructor</span>(algorithm: <span class="vael-tok-kw">string</span>);
+  update(data: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, inputEncoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;
+  verify(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey, signature: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">boolean</span>;
+  write(chunk: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">boolean</span>;
+  end(chunk?: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  read(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>;
+  pipe(dest: { write(chunk: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>): <span class="vael-tok-kw">unknown</span>; end?: () =&gt; <span class="vael-tok-kw">unknown</span> }): <span class="vael-tok-kw">unknown</span>;
+  on(event: <span class="vael-tok-kw">string</span>, callback: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  destroy(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;
+  close(): <span class="vael-tok-kw">this</span>;
+}</code></pre>
+
+Streaming verifier returned by `createVerify`.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(algorithm: <span class="vael-tok-kw">string</span>);</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+```
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### Verify.update
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>update(data: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, inputEncoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>data</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>inputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.update("data");
+```
+
+#### Verify.verify
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>verify(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey, signature: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>signature</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.verify(publicKey);
+```
+
+#### Verify.write
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>write(chunk: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>chunk</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.write("chunk");
+```
+
+#### Verify.end
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>end(chunk?: <a class="vael-type-link" href="#binarylike">BinaryLike</a>, encoding?: <span class="vael-tok-kw">string</span>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>chunk</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.end();
+```
+
+#### Verify.read
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>read(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.read();
+```
+
+#### Verify.pipe
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>pipe(dest: { write(chunk: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>): <span class="vael-tok-kw">unknown</span>; end?: () =&gt; <span class="vael-tok-kw">unknown</span> }): <span class="vael-tok-kw">unknown</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>dest</code></td><td><code class="vael-type-inline">{ write(chunk: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>): <span class="vael-tok-kw">unknown</span>; end?: () =&gt; <span class="vael-tok-kw">unknown</span> }</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.pipe(dest);
+```
+
+#### Verify.on
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>on(event: <span class="vael-tok-kw">string</span>, callback: (...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>event</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code></td><td><code class="vael-type-inline">(...args: <span class="vael-tok-kw">any</span>[]) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.on("data", handler);
+```
+
+#### Verify.destroy
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>destroy(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>, callback?: (err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>err</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>callback</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">(err?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a>) =&gt; <span class="vael-tok-kw">void</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.destroy();
+```
+
+#### Verify.close
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>close(): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const verifier = new Verify("sha256");
+verifier.close();
+```
+
+### X509Certificate
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> X509Certificate {
+  <span class="vael-tok-kw">constructor</span>(cert: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>);
+  <span class="vael-tok-kw">readonly</span> subject: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> issuer: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> subjectAltName: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> serialNumber: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> validFrom: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> validTo: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> validFromDate: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">Date</a>;
+  <span class="vael-tok-kw">readonly</span> validToDate: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">Date</a>;
+  <span class="vael-tok-kw">readonly</span> notBefore: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> notAfter: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> fingerprint: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> fingerprint256: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> fingerprint512: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> signatureAlgorithm: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> signatureAlgorithmOid: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> version: <span class="vael-tok-kw">number</span>;
+  <span class="vael-tok-kw">readonly</span> ca: <span class="vael-tok-kw">boolean</span>;
+  <span class="vael-tok-kw">readonly</span> raw: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;
+  <span class="vael-tok-kw">readonly</span> tbs: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;
+  <span class="vael-tok-kw">readonly</span> signature: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;
+  <span class="vael-tok-kw">readonly</span> extensions: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array</a>&lt;{ oid: <span class="vael-tok-kw">string</span>; critical: <span class="vael-tok-kw">boolean</span>; value: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> }&gt;;
+  <span class="vael-tok-kw">readonly</span> publicKey: <a class="vael-type-link" href="#keyobject">KeyObject</a>;
+  checkIssuedBy(other: <a class="vael-type-link" href="#x509certificate">X509Certificate</a>): <span class="vael-tok-kw">boolean</span>;
+  checkIssued(other: <a class="vael-type-link" href="#x509certificate">X509Certificate</a>): <span class="vael-tok-kw">boolean</span>;
+  checkPrivateKey(privateKey: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey): <span class="vael-tok-kw">boolean</span>;
+  verify(publicKey: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey): <span class="vael-tok-kw">boolean</span>;
+  toString(): <span class="vael-tok-kw">string</span>;
+  toLegacyObject(): <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;;
+  toJSON(): <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;;
+}</code></pre>
+
+Parsed X.509 certificate (PEM or DER input).
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(cert: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>);</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>cert</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>subject</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>issuer</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>subjectAltName</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>serialNumber</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>validFrom</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>validTo</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>validFromDate</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">Date</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>validToDate</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">Date</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>notBefore</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>notAfter</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>fingerprint</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>fingerprint256</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>fingerprint512</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>signatureAlgorithm</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>signatureAlgorithmOid</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>version</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>ca</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>raw</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>tbs</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>signature</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>extensions</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array</a>&lt;{ oid: <span class="vael-tok-kw">string</span>; critical: <span class="vael-tok-kw">boolean</span>; value: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> }&gt;</code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>publicKey</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### X509Certificate.checkIssuedBy
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>checkIssuedBy(other: <a class="vael-type-link" href="#x509certificate">X509Certificate</a>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>other</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#x509certificate">X509Certificate</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+    * cert.checkIssuedBy(other);
+```
+
+#### X509Certificate.checkIssued
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>checkIssued(other: <a class="vael-type-link" href="#x509certificate">X509Certificate</a>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>other</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#x509certificate">X509Certificate</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+cert.checkIssued(other);
+```
+
+#### X509Certificate.checkPrivateKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>checkPrivateKey(privateKey: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>privateKey</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+cert.checkPrivateKey(privateKey);
+```
+
+#### X509Certificate.verify
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>verify(publicKey: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>publicKey</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object | CryptoKey</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+cert.verify(publicKey);
+```
+
+#### X509Certificate.toString
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>toString(): <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+cert.toString();
+```
+
+#### X509Certificate.toLegacyObject
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>toLegacyObject(): <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+cert.toLegacyObject();
+```
+
+#### X509Certificate.toJSON
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>toJSON(): <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const cert = new X509Certificate(pem);
+cert.toJSON();
+```
+
+### Certificate
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> Certificate <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#x509certificate">X509Certificate</a> { }</code></pre>
+
+Legacy alias of `X509Certificate`.
+
+### ECDH
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> ECDH {
+  <span class="vael-tok-kw">constructor</span>(curveName: <span class="vael-tok-kw">string</span>);
+  generateKeys(encoding?: <span class="vael-tok-kw">string</span>, compressed?: <span class="vael-tok-kw">boolean</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPublicKey(encoding?: <span class="vael-tok-kw">string</span>, compressed?: <span class="vael-tok-kw">boolean</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPrivateKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  setPublicKey(key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | object, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;
+  setPrivateKey(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object): <span class="vael-tok-kw">this</span>;
+  computeSecret(
+      otherPublicKey: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | object,
+      inputEncoding?: <span class="vael-tok-kw">string</span>,
+      outputEncoding?: <span class="vael-tok-kw">string</span>,
+    ): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Elliptic-curve Diffie-Hellman key exchange (P-256, P-384, P-521).
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(curveName: <span class="vael-tok-kw">string</span>);</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>curveName</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new ECDH("prime256v1");
+```
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### ECDH.generateKeys
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>generateKeys(encoding?: <span class="vael-tok-kw">string</span>, compressed?: <span class="vael-tok-kw">boolean</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>compressed</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new ECDH("prime256v1");
+dh.generateKeys();
+```
+
+#### ECDH.getPublicKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPublicKey(encoding?: <span class="vael-tok-kw">string</span>, compressed?: <span class="vael-tok-kw">boolean</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>compressed</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new ECDH("prime256v1");
+dh.getPublicKey();
+```
+
+#### ECDH.getPrivateKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPrivateKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new ECDH("prime256v1");
+dh.getPrivateKey();
+```
+
+#### ECDH.setPublicKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>setPublicKey(key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | object, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | object</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new ECDH("prime256v1");
+dh.setPublicKey(key);
+```
+
+#### ECDH.setPrivateKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>setPrivateKey(key: <a class="vael-type-link" href="#keyobject">KeyObject</a> | object): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyobject">KeyObject</a> | object</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new ECDH("prime256v1");
+dh.setPrivateKey(key);
+```
+
+#### ECDH.computeSecret
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>computeSecret(
+  otherPublicKey: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | object,
+  inputEncoding?: <span class="vael-tok-kw">string</span>,
+  outputEncoding?: <span class="vael-tok-kw">string</span>,
+): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>otherPublicKey</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | object</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>inputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>outputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new ECDH("prime256v1");
+dh.computeSecret(otherPublicKey);
+```
+
+### DiffieHellman
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> DiffieHellman {
+  <span class="vael-tok-kw">constructor</span>(prime: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>, generator?: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>);
+  verifyError: <span class="vael-tok-kw">number</span>;
+  generateKeys(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  computeSecret(
+      otherPublicKey: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>,
+      inputEncoding?: <span class="vael-tok-kw">string</span>,
+      outputEncoding?: <span class="vael-tok-kw">string</span>,
+    ): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPublicKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPrivateKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  setPublicKey(key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;
+  setPrivateKey(key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;
+  getPrimeKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPrime(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getGenerator(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Classic finite-field Diffie-Hellman (MODP) instance.
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(prime: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>, generator?: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>);</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>prime</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>generator</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>verifyError</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### DiffieHellman.generateKeys
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>generateKeys(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+    * dh.generateKeys();
+```
+
+#### DiffieHellman.computeSecret
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>computeSecret(
+  otherPublicKey: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>,
+  inputEncoding?: <span class="vael-tok-kw">string</span>,
+  outputEncoding?: <span class="vael-tok-kw">string</span>,
+): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>otherPublicKey</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>inputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>outputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+dh.computeSecret(otherPublicKey);
+```
+
+#### DiffieHellman.getPublicKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPublicKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+dh.getPublicKey();
+```
+
+#### DiffieHellman.getPrivateKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPrivateKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+dh.getPrivateKey();
+```
+
+#### DiffieHellman.setPublicKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>setPublicKey(key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+dh.setPublicKey(key);
+```
+
+#### DiffieHellman.setPrivateKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>setPrivateKey(key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>, encoding?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+    * dh.setPrivateKey(key);
+```
+
+#### DiffieHellman.getPrimeKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPrimeKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+dh.getPrimeKey();
+```
+
+#### DiffieHellman.getPrime
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPrime(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+dh.getPrime();
+```
+
+#### DiffieHellman.getGenerator
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getGenerator(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const dh = new DiffieHellman(prime, 2);
+dh.getGenerator();
+```
+
+### DiffieHellmanGroup
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> DiffieHellmanGroup {
+  <span class="vael-tok-kw">constructor</span>(name: <span class="vael-tok-kw">string</span>);
+  verifyError: <span class="vael-tok-kw">number</span>;
+  generateKeys(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  computeSecret(
+      otherPublicKey: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>,
+      inputEncoding?: <span class="vael-tok-kw">string</span>,
+      outputEncoding?: <span class="vael-tok-kw">string</span>,
+    ): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPrime(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getGenerator(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPublicKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+  getPrivateKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Named MODP Diffie-Hellman group (`"modp14"`..`"modp18"`).
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(name: <span class="vael-tok-kw">string</span>);</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = new DiffieHellmanGroup("modp14");
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>verifyError</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### DiffieHellmanGroup.generateKeys
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>generateKeys(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = new DiffieHellmanGroup("modp14");
+group.generateKeys();
+```
+
+#### DiffieHellmanGroup.computeSecret
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>computeSecret(
+  otherPublicKey: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span>,
+  inputEncoding?: <span class="vael-tok-kw">string</span>,
+  outputEncoding?: <span class="vael-tok-kw">string</span>,
+): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>otherPublicKey</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <span class="vael-tok-kw">bigint</span> | <span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>inputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>outputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = new DiffieHellmanGroup("modp14");
+group.computeSecret(otherPublicKey);
+```
+
+#### DiffieHellmanGroup.getPrime
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPrime(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = new DiffieHellmanGroup("modp14");
+group.getPrime();
+```
+
+#### DiffieHellmanGroup.getGenerator
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getGenerator(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = new DiffieHellmanGroup("modp14");
+group.getGenerator();
+```
+
+#### DiffieHellmanGroup.getPublicKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPublicKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = new DiffieHellmanGroup("modp14");
+    * group.getPublicKey();
+```
+
+#### DiffieHellmanGroup.getPrivateKey
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span></div>
+<pre class="vael-sig"><code>getPrivateKey(encoding?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const group = new DiffieHellmanGroup("modp14");
+group.getPrivateKey();
+```
+
 ## Interfaces
 
 ### Hash
@@ -1068,14 +2567,14 @@ Incremental cryptographic hash object returned by `createHash`.
 
 Update hash content with `data`.
 
-May be called repeatedly before `digest()` up to 16 MiB total input per
-digest object. Fails after `digest()` has been called.
+May be called repeatedly before `digest()`. Digest state is O(1)
+memory (1 TiB cumulative sanity bound). Fails after `digest()`.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>data</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td>Input bytes or string to feed into the hash state.</td></tr><tr><td><code>inputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Encoding used when <code>data</code> is a string (default <code>&quot;utf8&quot;</code>).</td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code> — <code>this</code> for method chaining.</div></div>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — if <code>digest()</code> was already called, or with <code>code = &quot;VAEL_CRYPTO_LIMIT&quot;</code> if cumulative input exceeds 16 MiB.</li><li><code>TypeError</code> — when <code>data</code> has an invalid type or <code>inputEncoding</code> is unknown (<code>ERR_UNKNOWN_ENCODING</code>).</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — if <code>digest()</code> was already called.</li><li><code>TypeError</code> — when <code>data</code> has an invalid type or <code>inputEncoding</code> is unknown (<code>ERR_UNKNOWN_ENCODING</code>).</li></ul></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -1143,14 +2642,14 @@ Incremental cryptographic HMAC object returned by `createHmac`.
 
 Update HMAC content with `data`.
 
-May be called repeatedly before `digest()` up to 16 MiB total input per
-HMAC object. Fails after `digest()` has been called.
+May be called repeatedly before `digest()`. HMAC state is O(1)
+memory (1 TiB cumulative sanity bound). Fails after `digest()`.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>data</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a></code></td><td>Input bytes or string to authenticate.</td></tr><tr><td><code>inputEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Encoding used when <code>data</code> is a string (default <code>&quot;utf8&quot;</code>).</td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code> — <code>this</code> for method chaining.</div></div>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — if <code>digest()</code> was already called, or with <code>code = &quot;VAEL_CRYPTO_LIMIT&quot;</code> if cumulative input exceeds 16 MiB.</li><li><code>TypeError</code> — when <code>data</code> has an invalid type or <code>inputEncoding</code> is unknown (<code>ERR_UNKNOWN_ENCODING</code>).</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — if <code>digest()</code> was already called.</li><li><code>TypeError</code> — when <code>data</code> has an invalid type or <code>inputEncoding</code> is unknown (<code>ERR_UNKNOWN_ENCODING</code>).</li></ul></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -1202,11 +2701,13 @@ console.log(b64);
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> CipherOptions {
   authTagLength?: <span class="vael-tok-kw">number</span>;
+  encoding?: <span class="vael-tok-kw">string</span>;
+  plaintextLength?: <span class="vael-tok-kw">number</span>;
 }</code></pre>
 
 Options accepted by `createCipheriv` and `createDecipheriv`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>authTagLength</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Authentication tag byte length for AEAD ciphers (for example <code>16</code> for GCM).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>authTagLength</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Authentication tag byte length for AEAD ciphers. AES-GCM accepts <code>{4, 8, 12, 13, 14, 15, 16}</code>, AES-CCM accepts even lengths <code>{4, 6, 8, 10, 12, 14, 16}</code>, and ChaCha20-Poly1305 accepts only <code>16</code>. Defaults to <code>16</code> (CCM requires an explicit value).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Encoding used when <code>key</code> or <code>iv</code> is a string (default <code>&quot;utf8&quot;</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.28</span></td></tr><tr><td><code>plaintextLength</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Total plaintext (or ciphertext, for decipher) length in bytes. Required in <code>setAAD</code> options for CCM mode with associated data; validated against the RFC 3610 length limit for the nonce.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ### Cipher
 
@@ -1221,7 +2722,10 @@ Options accepted by `createCipheriv` and `createDecipheriv`.
   final(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;
   final(outputEncoding: <a class="vael-type-link" href="#digestencoding">DigestEncoding</a>): <span class="vael-tok-kw">string</span>;
   setAutoPadding(autoPadding?: <span class="vael-tok-kw">boolean</span>): <span class="vael-tok-kw">this</span>;
-  setAAD?(buffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, options?: { plaintextLength?: <span class="vael-tok-kw">number</span> }): <span class="vael-tok-kw">this</span>;
+  setAAD?(
+      buffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>,
+      options?: { encoding?: <span class="vael-tok-kw">string</span>; plaintextLength?: <span class="vael-tok-kw">number</span> },
+    ): <span class="vael-tok-kw">this</span>;
   getAuthTag?(): <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>;
 }</code></pre>
 
@@ -1322,11 +2826,14 @@ console.log(cipher.update(new Uint8Array(16)).byteLength); // 16
 #### Cipher.setAAD
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
-<pre class="vael-sig"><code>setAAD?(buffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>, options?: { plaintextLength?: <span class="vael-tok-kw">number</span> }): <span class="vael-tok-kw">this</span>;</code></pre>
+<pre class="vael-sig"><code>setAAD?(
+  buffer: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>,
+  options?: { encoding?: <span class="vael-tok-kw">string</span>; plaintextLength?: <span class="vael-tok-kw">number</span> },
+): <span class="vael-tok-kw">this</span>;</code></pre>
 
 Supply additional authenticated data (AAD) for AEAD ciphers (GCM).
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>buffer</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ plaintextLength?: <span class="vael-tok-kw">number</span> }</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>buffer</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ encoding?: <span class="vael-tok-kw">string</span>; plaintextLength?: <span class="vael-tok-kw">number</span> }</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code></div></div>
 
@@ -1546,7 +3053,7 @@ dec.final();
 
 Cost parameters accepted by `scrypt()` and `scryptSync()`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>N</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>CPU/memory cost parameter (power of two, default <code>16384</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>cost</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Alias for <code>N</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>r</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Block size parameter (default <code>8</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>blockSize</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Alias for <code>r</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>p</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Parallelization parameter (default <code>1</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>parallelization</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Alias for <code>p</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>maxmem</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Upper memory limit in bytes (default <code>32 * 1024 * 1024</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>N</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>CPU/memory cost parameter (power of two, default <code>16384</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>cost</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Alias for <code>N</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>r</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Block size parameter (default <code>8</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>blockSize</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Alias for <code>r</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>p</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Parallelization parameter (default <code>1</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>parallelization</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Alias for <code>p</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>maxmem</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Upper memory limit in bytes (default <code>32 * 1024 * 1024</code>).<br><br>Maximum memory (bytes) for the derivation. Default 32 MiB; values above the 1 GiB hard cap are rejected with <code>ERR_OUT_OF_RANGE</code>. Asynchronous derivations are additionally bounded by the shared pending-work budget (<code>ERR_CRYPTO_BUSY</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ### WebCryptoKey
 
@@ -2133,6 +3640,106 @@ RSA generation accepts 2048–4096 bits; EC generation requires a named curve.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>modulusLength</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>publicExponent</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>namedCurve</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>hashAlgorithm</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>mgf1HashAlgorithm</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>saltLength</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>publicKeyEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyexportoptions">KeyExportOptions</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>privateKeyEncoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#keyexportoptions">KeyExportOptions</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr></tbody></table></div>
 
+### HashConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> HashConstructor {
+  <span class="vael-tok-kw">new</span> (algorithm: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#hash-1">Hash</a>;
+}</code></pre>
+
+Hash constructor (Node parity with `createHash`).
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (algorithm: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#hash-1">Hash</a>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const h = new Hash("sha256");
+```
+
+### HmacConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> HmacConstructor {
+  <span class="vael-tok-kw">new</span> (algorithm: <span class="vael-tok-kw">string</span>, key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey, options?: object): <a class="vael-type-link" href="#hmac">Hmac</a>;
+}</code></pre>
+
+HMAC constructor (Node parity with `createHmac`).
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (algorithm: <span class="vael-tok-kw">string</span>, key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey, options?: object): <a class="vael-type-link" href="#hmac">Hmac</a>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">object</code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const h = new Hmac("sha256", "secret");
+```
+
+### CipherivConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> CipherivConstructor {
+  <span class="vael-tok-kw">new</span> (
+      algorithm: <span class="vael-tok-kw">string</span>,
+      key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey,
+      iv: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>,
+      options?: <a class="vael-type-link" href="#cipheroptions">CipherOptions</a>,
+    ): <a class="vael-type-link" href="#cipher">Cipher</a>;
+}</code></pre>
+
+Cipher constructor (Node parity with `createCipheriv`).
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (
+  algorithm: <span class="vael-tok-kw">string</span>,
+  key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey,
+  iv: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>,
+  options?: <a class="vael-type-link" href="#cipheroptions">CipherOptions</a>,
+): <a class="vael-type-link" href="#cipher">Cipher</a>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>iv</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#cipheroptions">CipherOptions</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const c = new Cipheriv("aes-256-cbc", key, iv);
+```
+
+### DecipherivConstructor
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> DecipherivConstructor {
+  <span class="vael-tok-kw">new</span> (
+      algorithm: <span class="vael-tok-kw">string</span>,
+      key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey,
+      iv: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>,
+      options?: <a class="vael-type-link" href="#cipheroptions">CipherOptions</a>,
+    ): <a class="vael-type-link" href="#decipher">Decipher</a>;
+}</code></pre>
+
+Decipher constructor (Node parity with `createDecipheriv`).
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">new</span> (
+  algorithm: <span class="vael-tok-kw">string</span>,
+  key: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey,
+  iv: <a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span>,
+  options?: <a class="vael-type-link" href="#cipheroptions">CipherOptions</a>,
+): <a class="vael-type-link" href="#decipher">Decipher</a>;</code></pre>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>algorithm</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>key</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <a class="vael-type-link" href="#keyobject">KeyObject</a> | CryptoKey</code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>iv</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#binarylike">BinaryLike</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a> | <span class="vael-tok-kw">null</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#cipheroptions">CipherOptions</a></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+const c = new Decipheriv("aes-256-cbc", key, iv);
+```
+
 ## Type Aliases
 
 ### DigestEncoding
@@ -2254,6 +3861,33 @@ Web Cryptography API interface (`subtle`, `getRandomValues`, `randomUUID`).
 
 Cryptographic constants map.
 
+### Hash
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.0</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> Hash: <a class="vael-type-link" href="#hashconstructor">HashConstructor</a>;</code></pre>
+
+### Hmac
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.0</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> Hmac: <a class="vael-type-link" href="#hmacconstructor">HmacConstructor</a>;</code></pre>
+
+### Cipheriv
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.0</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> Cipheriv: <a class="vael-type-link" href="#cipherivconstructor">CipherivConstructor</a>;</code></pre>
+
+### Decipheriv
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.0</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> Decipheriv: <a class="vael-type-link" href="#decipherivconstructor">DecipherivConstructor</a>;</code></pre>
+
+### subtle
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">const</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.28</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">const</span> subtle: SubtleCrypto;</code></pre>
+
+WebCrypto `SubtleCrypto` interface (same object as `webcrypto.subtle`).
+
 ## Default Export
 
 ### default export
@@ -2264,6 +3898,8 @@ Cryptographic constants map.
   randomBytes: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#randombytes">randomBytes</a>;
   <span class="vael-tok-cmt">/** Generate an RFC 4122/9562 v4 UUID string. @since 0.0.0-alpha.0 */</span>
   randomUUID: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#randomuuid">randomUUID</a>;
+  <span class="vael-tok-cmt">/** Generate a version-7 UUID string. @since 0.0.0-alpha.28 */</span>
+  randomUUIDv7: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#randomuuidv7">randomUUIDv7</a>;
   <span class="vael-tok-cmt">/** Create an incremental hash object. @since 0.0.0-alpha.0 */</span>
   createHash: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#createhash">createHash</a>;
   <span class="vael-tok-cmt">/** Create an incremental HMAC object. @since 0.0.0-alpha.0 */</span>
@@ -2313,6 +3949,42 @@ Cryptographic constants map.
   diffieHellman: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#diffiehellman">diffieHellman</a>;
   publicEncrypt: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#publicencrypt">publicEncrypt</a>;
   privateDecrypt: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#privatedecrypt">privateDecrypt</a>;
+  privateEncrypt: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#privateencrypt">privateEncrypt</a>;
+  publicDecrypt: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#publicdecrypt">publicDecrypt</a>;
+  Hash: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#hash-1">Hash</a>;
+  Hmac: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#hmac">Hmac</a>;
+  Sign: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#sign-1">Sign</a>;
+  Verify: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#verify-1">Verify</a>;
+  Cipheriv: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#cipheriv">Cipheriv</a>;
+  Decipheriv: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#decipheriv">Decipheriv</a>;
+  X509Certificate: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#x509certificate">X509Certificate</a>;
+  Certificate: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#certificate">Certificate</a>;
+  ECDH: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#ecdh">ECDH</a>;
+  createECDH: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#createecdh">createECDH</a>;
+  DiffieHellman: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#diffiehellman-1">DiffieHellman</a>;
+  createDiffieHellman: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#creatediffiehellman">createDiffieHellman</a>;
+  DiffieHellmanGroup: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#diffiehellmangroup">DiffieHellmanGroup</a>;
+  createDiffieHellmanGroup: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#creatediffiehellmangroup">createDiffieHellmanGroup</a>;
+  getDiffieHellman: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getdiffiehellman">getDiffieHellman</a>;
+  checkPrime: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#checkprime">checkPrime</a>;
+  checkPrimeSync: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#checkprimesync">checkPrimeSync</a>;
+  generatePrime: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#generateprime">generatePrime</a>;
+  generatePrimeSync: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#generateprimesync">generatePrimeSync</a>;
+  generateKey: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#generatekey">generateKey</a>;
+  generateKeySync: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#generatekeysync">generateKeySync</a>;
+  getCiphers: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getciphers">getCiphers</a>;
+  getCurves: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getcurves">getCurves</a>;
+  getCipherInfo: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getcipherinfo">getCipherInfo</a>;
+  getFips: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getfips">getFips</a>;
+  setFips: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setfips">setFips</a>;
+  secureHeapUsed: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#secureheapused">secureHeapUsed</a>;
+  getRandomValues: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getrandomvalues">getRandomValues</a>;
+  randomUUIDv7: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#randomuuidv7">randomUUIDv7</a>;
+  subtle: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#subtle">subtle</a>;
+  argon2: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#argon2">argon2</a>;
+  argon2Sync: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#argon2sync">argon2Sync</a>;
+  encapsulate: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#encapsulate">encapsulate</a>;
+  decapsulate: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#decapsulate">decapsulate</a>;
 };
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">default</span> _default;</code></pre>
 

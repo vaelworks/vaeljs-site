@@ -8,9 +8,11 @@ Node-compatible WHATWG `URL`, `URLSearchParams`, and `file://` path conversion h
 Available in both `vjs` and `vjs-lite` runtimes. Enabled by default unless
 `--no-node-compat` is passed.
 
-Residual non-goal (NURL-18): the WHATWG `URLPattern` global is intentionally
-not provided by either runtime; there is no stub or partial implementation.
-Use `URL`/`URLSearchParams` and the helpers in this module instead.
+The WHATWG `URLPattern` global (formerly residual non-goal NURL-18) is
+provided by both runtimes and re-exported from this module with the same
+constructor identity as `globalThis.URLPattern`. Matching uses a bounded
+linear-time engine: user pattern groups are never compiled with the host
+regular-expression engine, and lookaround/backreference groups are rejected.
 
 <div class="vael-api-header-card">
   <div class="vael-api-header-row">
@@ -51,22 +53,32 @@ console.log(fileUrl.href, fileURLToPath(fileUrl));
 <a class="vael-api-toc-item" href="#urltohttpoptions"><div class="vael-api-toc-name"><code>urlToHttpOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></span></div><div class="vael-api-toc-desc">Convert a WHATWG <code>URL</code> instance into an options object for <code>node:http</code> / <code>node:https</code>.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Classes (3)</div>
+<div class="vael-api-toc-cat">Classes (4)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#urlsearchparams"><div class="vael-api-toc-name"><code>URLSearchParams</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Mutable URL query string parameter collection.</div></a>
 <a class="vael-api-toc-item" href="#url"><div class="vael-api-toc-name"><code>URL</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">WHATWG URL parser and serializer.</div></a>
+<a class="vael-api-toc-item" href="#urlpattern"><div class="vael-api-toc-name"><code>URLPattern</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">WHATWG <code>URLPattern</code> matcher for URL strings and component patterns.</div></a>
 <a class="vael-api-toc-item" href="#url-1"><div class="vael-api-toc-name"><code>Url</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.12</span></span></div><div class="vael-api-toc-desc">Legacy Node.js <code>Url</code> constructor.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Interfaces (2)</div>
+<div class="vael-api-toc-cat">Interfaces (6)</div>
 <div class="vael-api-toc-grid">
+<a class="vael-api-toc-item" href="#urlpatternoptions"><div class="vael-api-toc-name"><code>URLPatternOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Options accepted by <code>new URLPattern(...)</code>.</div></a>
+<a class="vael-api-toc-item" href="#urlpatterninit"><div class="vael-api-toc-name"><code>URLPatternInit</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Component patterns or base for <code>new URLPattern(...)</code>, <code>test(...)</code>, and <code>exec(...)</code>.</div></a>
+<a class="vael-api-toc-item" href="#urlpatterncomponentresult"><div class="vael-api-toc-name"><code>URLPatternComponentResult</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Per-component match result returned by <code>URLPattern.exec()</code>.</div></a>
+<a class="vael-api-toc-item" href="#urlpatternresult"><div class="vael-api-toc-name"><code>URLPatternResult</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Result returned by <code>URLPattern.exec()</code> on a successful match.</div></a>
 <a class="vael-api-toc-item" href="#urlobject"><div class="vael-api-toc-name"><code>UrlObject</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.12</span></span></div><div class="vael-api-toc-desc">Legacy <code>url.Url</code> object produced by parse.</div></a>
 <a class="vael-api-toc-item" href="#httprequestoptions"><div class="vael-api-toc-name"><code>HttpRequestOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></span></div><div class="vael-api-toc-desc">Plain options object returned by urlToHttpOptions.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
+<div class="vael-api-toc-cat">Type Aliases (1)</div>
+<div class="vael-api-toc-grid">
+<a class="vael-api-toc-item" href="#urlpatterninput"><div class="vael-api-toc-name"><code>URLPatternInput</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Input accepted by the <code>URLPattern</code> constructor, <code>test()</code>, and <code>exec()</code>.</div></a>
+</div></div>
+<div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Default Export (1)</div>
 <div class="vael-api-toc-grid">
-<a class="vael-api-toc-item" href="#default-export-1"><div class="vael-api-toc-name"><code>default export</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Default export object providing <code>{ fileURLToPath, pathToFileURL, URL, URLSearchParams, parse, format, resolve, Url }</code>.</div></a>
+<a class="vael-api-toc-item" href="#default-export-1"><div class="vael-api-toc-name"><code>default export</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Default export object providing <code>{ fileURLToPath, pathToFileURL, URL, URLSearchParams, URLPattern, parse, format, resolve, Url }</code>.</div></a>
 </div></div>
 </div>
 
@@ -830,6 +842,124 @@ import { URL } from "node:url";
 URL.revokeObjectURL(URL.createObjectURL(new Blob(["hello"])));
 ```
 
+### URLPattern
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> URLPattern {
+  <span class="vael-tok-kw">constructor</span>(input: <span class="vael-tok-kw">string</span>, baseURL: <span class="vael-tok-kw">string</span>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>);
+  <span class="vael-tok-kw">constructor</span>(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>);
+  <span class="vael-tok-kw">readonly</span> protocol: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> username: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> password: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> hostname: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> port: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> pathname: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> search: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> hash: <span class="vael-tok-kw">string</span>;
+  <span class="vael-tok-kw">readonly</span> hasRegExpGroups: <span class="vael-tok-kw">boolean</span>;
+  test(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">boolean</span>;
+  exec(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#urlpatternresult">URLPatternResult</a> | <span class="vael-tok-kw">null</span>;
+}</code></pre>
+
+WHATWG `URLPattern` matcher for URL strings and component patterns.
+
+The same constructor is installed as `globalThis.URLPattern`. Matching
+is performed by a bounded linear-time engine (no backtracking over
+user-supplied groups), so adversarial patterns cannot cause
+catastrophic regular-expression runtimes.
+
+Custom group patterns use a deliberate ReDoS-safe subset: lookarounds
+(`(?=...)`, `(?!...)`, `(?<=...)`, `(?<!...)`), backreferences
+(`\1`, `\k<...>`), and Unicode property escapes (`\p{...}`) are
+intentionally rejected with `TypeError` to guarantee linear-time
+Thompson NFA execution across V8, Lite, and Wasm.
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { URLPattern } from "node:url";
+
+const pattern = new URLPattern({ hostname: "example.com", pathname: "/books/:id" });
+console.log(pattern.test("https://example.com/books/42")); // true
+console.log(pattern.exec("https://example.com/books/42")?.pathname.groups.id); // "42"
+```
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(input: <span class="vael-tok-kw">string</span>, baseURL: <span class="vael-tok-kw">string</span>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>);
+<span class="vael-tok-kw">constructor</span>(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, options?: <a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a>);</code></pre>
+
+Construct a `URLPattern` from a pattern string and a base URL, with optional options.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 1 — <code>new URLPattern(input, baseURL, options?)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Pattern string (an init object is rejected in this overload).</td></tr><tr><td><code>baseURL</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Base URL used to resolve a relative pattern string.</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a></code></td><td>Matching options such as <code>{ ignoreCase: true }</code>.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 2 — <code>new URLPattern(input?, options?)</code></div><p>Construct a <code>URLPattern</code> from an init object or pattern string plus options.</p><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a></code></td><td>Pattern string, init object, or omitted for an all-wildcard pattern.</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatternoptions">URLPatternOptions</a></code></td><td>Matching options such as <code>{ ignoreCase: true }</code>.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when called without <code>new</code>, when a base URL is combined with an init object, or when a component pattern is invalid.<br><br>when called without <code>new</code> or when a component pattern is invalid.</li></ul></div>
+
+<div class="vael-api-sublabel">Examples</div>
+
+```ts
+import { URLPattern } from "node:url";
+
+const pattern = new URLPattern("https://example.com/books/:id");
+console.log(pattern.pathname); // "/books/:id"
+```
+
+```ts
+import { URLPattern } from "node:url";
+
+const pattern = new URLPattern({ pathname: "/books/:id" }, { ignoreCase: true });
+console.log(pattern.test({ pathname: "/BOOKS/42" })); // true
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>protocol</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized protocol pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>username</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized username pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>password</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized password pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hostname</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized hostname pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>port</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized port pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>pathname</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized pathname pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>search</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized search pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hash</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Normalized hash pattern string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hasRegExpGroups</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether any component contains a custom regular-expression group.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### URLPattern.test
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>test(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">boolean</span>;</code></pre>
+
+Test whether `input` matches this pattern.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a></code></td><td>URL string or component values; defaults to <code>{}</code>.</td></tr><tr><td><code>baseURL</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Optional base URL for a relative string input.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code> — <code>true</code> when every component matches.</div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when a base URL is combined with an object input.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { URLPattern } from "node:url";
+
+const pattern = new URLPattern({ pathname: "/books/:id" });
+console.log(pattern.test("https://example.com/books/42")); // true
+```
+
+#### URLPattern.exec
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>exec(input?: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>, baseURL?: <span class="vael-tok-kw">string</span>): <a class="vael-type-link" href="#urlpatternresult">URLPatternResult</a> | <span class="vael-tok-kw">null</span>;</code></pre>
+
+Match `input` against this pattern, returning capture groups on success.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>input</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a></code></td><td>URL string or component values; defaults to <code>{}</code>.</td></tr><tr><td><code>baseURL</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Optional base URL for a relative string input.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatternresult">URLPatternResult</a> | <span class="vael-tok-kw">null</span></code> — Match result, or <code>null</code> when the input does not match or cannot be parsed.</div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when a base URL is combined with an object input.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { URLPattern } from "node:url";
+
+const pattern = new URLPattern({ pathname: "/books/:id" });
+console.log(pattern.exec("https://example.com/books/42")?.pathname.groups.id); // "42"
+```
+
 ### Url
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.12</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -968,6 +1098,67 @@ console.log(parse("http://example.com/a/b").resolveObject("../c").href);
 
 ## Interfaces
 
+### URLPatternOptions
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> URLPatternOptions {
+  ignoreCase?: <span class="vael-tok-kw">boolean</span>;
+}</code></pre>
+
+Options accepted by `new URLPattern(...)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>ignoreCase</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Match pathname, search, and hash components case-insensitively.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+### URLPatternInit
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> URLPatternInit {
+  protocol?: <span class="vael-tok-kw">string</span>;
+  username?: <span class="vael-tok-kw">string</span>;
+  password?: <span class="vael-tok-kw">string</span>;
+  hostname?: <span class="vael-tok-kw">string</span>;
+  port?: <span class="vael-tok-kw">string</span>;
+  pathname?: <span class="vael-tok-kw">string</span>;
+  search?: <span class="vael-tok-kw">string</span>;
+  hash?: <span class="vael-tok-kw">string</span>;
+  baseURL?: <span class="vael-tok-kw">string</span>;
+}</code></pre>
+
+Component patterns or base for `new URLPattern(...)`, `test(...)`, and `exec(...)`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>protocol</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Protocol/scheme pattern, such as <code>&quot;https&quot;</code> or <code>&quot;http{s}?&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>username</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Username pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>password</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Password pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hostname</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Hostname pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>port</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Port pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>pathname</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Pathname pattern.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>search</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Search pattern, with or without a leading <code>&quot;?&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hash</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Hash pattern, with or without a leading <code>&quot;#&quot;</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>baseURL</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Base URL supplying static component values for omitted parts.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+### URLPatternComponentResult
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> URLPatternComponentResult {
+  input: <span class="vael-tok-kw">string</span>;
+  groups: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;;
+}</code></pre>
+
+Per-component match result returned by `URLPattern.exec()`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>input</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Canonical input component that matched.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>groups</code> </td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;</code></td><td>Captured groups by name or numeric index; unmatched optional groups are <code>undefined</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+### URLPatternResult
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> URLPatternResult {
+  inputs: <a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>[];
+  protocol: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  username: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  password: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  hostname: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  port: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  pathname: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  search: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+  hash: <a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a>;
+}</code></pre>
+
+Result returned by `URLPattern.exec()` on a successful match.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>inputs</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterninput">URLPatternInput</a>[]</code></td><td>Inputs passed to <code>exec()</code>: <code>[input]</code> or <code>[input, baseURL]</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>protocol</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Protocol component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>username</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Username component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>password</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Password component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hostname</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Hostname component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>port</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Port component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>pathname</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Pathname component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>search</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Search component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>hash</code> </td><td><code class="vael-type-inline"><a class="vael-type-link" href="#urlpatterncomponentresult">URLPatternComponentResult</a></code></td><td>Hash component result.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
 ### UrlObject
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.12</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -1011,6 +1202,15 @@ Plain options object returned by urlToHttpOptions.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>protocol</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>URL protocol including trailing colon.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>hostname</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>URL hostname with IPv6 brackets stripped.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>hash</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Fragment identifier including leading <code>#</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>search</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Query string including leading <code>?</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>pathname</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Path component of the URL.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>path</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Concatenated <code>pathname</code> and <code>search</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>href</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Full serialized URL string.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>port</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Numeric port when <code>url.port</code> is non-empty.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr><tr><td><code>auth</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Decoded <code>username:password</code> credentials when present.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.14</span></td></tr></tbody></table></div>
 
+## Type Aliases
+
+### URLPatternInput
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">type</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">type</span> URLPatternInput = <span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="#urlpatterninit">URLPatternInit</a>;</code></pre>
+
+Input accepted by the `URLPattern` constructor, `test()`, and `exec()`.
+
 ## Default Export
 
 ### default export
@@ -1027,6 +1227,8 @@ Plain options object returned by urlToHttpOptions.
   URL: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#url">URL</a>;
   <span class="vael-tok-cmt">/** Mutable URL query string parameter collection class. @since 0.0.0-alpha.0 */</span>
   URLSearchParams: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#urlsearchparams">URLSearchParams</a>;
+  <span class="vael-tok-cmt">/** WHATWG URL pattern matcher class. @since 0.0.0-alpha.24 */</span>
+  URLPattern: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#urlpattern">URLPattern</a>;
   <span class="vael-tok-cmt">/** Legacy URL parser. @since 0.0.0-alpha.12 */</span>
   parse: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#parse">parse</a>;
   <span class="vael-tok-cmt">/** Legacy and WHATWG URL serializer. @since 0.0.0-alpha.12 */</span>
@@ -1046,4 +1248,4 @@ Plain options object returned by urlToHttpOptions.
 };
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">default</span> _default;</code></pre>
 
-Default export object providing `{ fileURLToPath, pathToFileURL, URL, URLSearchParams, parse, format, resolve, Url }`.
+Default export object providing `{ fileURLToPath, pathToFileURL, URL, URLSearchParams, URLPattern, parse, format, resolve, Url }`.

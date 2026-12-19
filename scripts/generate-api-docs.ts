@@ -2464,7 +2464,7 @@ VaelJS exposes a canonical, explicit module surface across both the full V8 runt
 
 | Added in | Runtimes | Cargo Feature |
 | --- | --- | --- |
-| \`v0.0.0-alpha.0\`–\`v0.0.0-alpha.20\` | \`vjs\` (V8: ${v8Mods.length} total, ${v8DefaultMods.length} default) & \`vjs-lite\` (QuickJS: ${liteMods.length} declared, ${liteDefaultMods.length} default) | Per-module features; 3 messaging modules + \`vael:otel\` opt-in on V8, \`vael:otel\` & \`vael:db\`/\`vael:db/migrate\` opt-in on Lite |
+| \`v0.0.0-alpha.0\`–\`v0.0.0-alpha.24\` | \`vjs\` (V8: ${v8Mods.length} total, ${v8DefaultMods.length} default) & \`vjs-lite\` (QuickJS: ${liteMods.length} declared, ${liteDefaultMods.length} default) | Per-module features; 3 messaging modules + \`vael:otel\` opt-in on V8, \`vael:otel\` & \`vael:db\`/\`vael:db/migrate\` opt-in on Lite |
 
 Default counts: **${v8DefaultMods.length}** on V8 (${v8DefaultVael} \`vael:*\` + ${nodeMods.length} \`node:*\`), **${liteDefaultMods.length}** on native Lite (${liteDefaultVael} + ${nodeMods.length}; ${liteDefaultMods.length - 2} without \`timers\`), and **${WASM_PLAYGROUND_MODULES.size}** \`vael:*\` modules in the Wasm playground. \`vael:otel\` is opt-in on both runtimes; \`vael:db\`/\`vael:db/migrate\` are opt-in on Lite.
 

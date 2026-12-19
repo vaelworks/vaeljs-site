@@ -36,11 +36,12 @@ for await (const chunk of stream) {
 <div class="vael-api-toc">
 <div class="vael-api-toc-title">API Symbols</div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Classes (14)</div>
+<div class="vael-api-toc-cat">Classes (17)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#readablestreamdefaultcontroller"><div class="vael-api-toc-name"><code>ReadableStreamDefaultController</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Controller passed to <code>UnderlyingSource</code> methods on a <code>ReadableStream</code>.</div></a>
 <a class="vael-api-toc-item" href="#readablestreamdefaultreader"><div class="vael-api-toc-name"><code>ReadableStreamDefaultReader</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Default reader returned by <code>ReadableStream.getReader()</code>.</div></a>
 <a class="vael-api-toc-item" href="#readablestreambyobreader"><div class="vael-api-toc-name"><code>ReadableStreamBYOBReader</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></span></div><div class="vael-api-toc-desc">BYOB reader returned by <code>ReadableStream.getReader({ mode: &quot;byob&quot; })</code> on byte streams.</div></a>
+<a class="vael-api-toc-item" href="#readablestreambyobrequest"><div class="vael-api-toc-name"><code>ReadableStreamBYOBRequest</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Pending BYOB read request exposed as <code>ReadableByteStreamController.byobRequest</code>.</div></a>
 <a class="vael-api-toc-item" href="#readablebytestreamcontroller"><div class="vael-api-toc-name"><code>ReadableByteStreamController</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></span></div><div class="vael-api-toc-desc">Controller for byte streams (<code>new ReadableStream({ type: &quot;bytes&quot; })</code>).</div></a>
 <a class="vael-api-toc-item" href="#readablestream"><div class="vael-api-toc-name"><code>ReadableStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">WHATWG <code>ReadableStream</code> implementation.</div></a>
 <a class="vael-api-toc-item" href="#writablestreamdefaultcontroller"><div class="vael-api-toc-name"><code>WritableStreamDefaultController</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Controller passed to <code>UnderlyingSink</code> methods on a <code>WritableStream</code>.</div></a>
@@ -50,6 +51,8 @@ for await (const chunk of stream) {
 <a class="vael-api-toc-item" href="#transformstream"><div class="vael-api-toc-name"><code>TransformStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">WHATWG <code>TransformStream</code> pairing a <code>WritableStream</code> and <code>ReadableStream</code>.</div></a>
 <a class="vael-api-toc-item" href="#textencoderstream"><div class="vael-api-toc-name"><code>TextEncoderStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></span></div><div class="vael-api-toc-desc">Transform stream encoding strings into UTF-8 bytes.</div></a>
 <a class="vael-api-toc-item" href="#textdecoderstream"><div class="vael-api-toc-name"><code>TextDecoderStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></span></div><div class="vael-api-toc-desc">Transform stream decoding bytes into strings.</div></a>
+<a class="vael-api-toc-item" href="#compressionstream"><div class="vael-api-toc-name"><code>CompressionStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></span></div><div class="vael-api-toc-desc">WHATWG compression transform pair: write uncompressed bytes, read compressed bytes.</div></a>
+<a class="vael-api-toc-item" href="#decompressionstream"><div class="vael-api-toc-name"><code>DecompressionStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></span></div><div class="vael-api-toc-desc">WHATWG decompression transform pair: write compressed bytes, read uncompressed bytes.</div></a>
 <a class="vael-api-toc-item" href="#bytelengthqueuingstrategy"><div class="vael-api-toc-name"><code>ByteLengthQueuingStrategy</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Queuing strategy measuring chunk size via <code>chunk.byteLength</code>.</div></a>
 <a class="vael-api-toc-item" href="#countqueuingstrategy"><div class="vael-api-toc-name"><code>CountQueuingStrategy</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Queuing strategy counting each chunk as size <code>1</code>.</div></a>
 </div></div>
@@ -64,9 +67,10 @@ for await (const chunk of stream) {
 <a class="vael-api-toc-item" href="#streampipeoptions"><div class="vael-api-toc-name"><code>StreamPipeOptions</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Options accepted by <code>ReadableStream.pipeTo()</code> and <code>ReadableStream.pipeThrough()</code>.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Type Aliases (1)</div>
+<div class="vael-api-toc-cat">Type Aliases (2)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#readablestreamreadresult"><div class="vael-api-toc-name"><code>ReadableStreamReadResult</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Result yielded by <code>ReadableStreamDefaultReader.read()</code>.</div></a>
+<a class="vael-api-toc-item" href="#compressionformat"><div class="vael-api-toc-name"><code>CompressionFormat</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></span></div><div class="vael-api-toc-desc">Compression format accepted by <code>CompressionStream</code> and <code>DecompressionStream</code>.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Default Export (1)</div>
@@ -304,11 +308,92 @@ const { done } = await reader.read(view);
 console.log(done, view[0]); // false 104
 ```
 
+### ReadableStreamBYOBRequest
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> ReadableStreamBYOBRequest {
+  private <span class="vael-tok-kw">constructor</span>();
+  <span class="vael-tok-kw">readonly</span> view: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <span class="vael-tok-kw">null</span>;
+  respond(bytesWritten: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;
+  respondWithNewView(view: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>): <span class="vael-tok-kw">void</span>;
+}</code></pre>
+
+Pending BYOB read request exposed as `ReadableByteStreamController.byobRequest`.
+
+Instances are minted by the stream implementation while a BYOB read is
+outstanding; direct construction throws. The same instance is returned
+by repeated `byobRequest` reads until it is responded to.
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { ReadableStream } from "node:stream/web";
+
+const stream = new ReadableStream<Uint8Array>({
+  type: "bytes",
+  pull(controller) {
+    const request = (controller as unknown as { byobRequest?: { view: Uint8Array | null; respond(n: number): void } | null }).byobRequest;
+    if (request?.view) {
+      request.view.set([65]);
+      request.respond(1);
+    }
+  },
+});
+console.log(stream.locked); // false
+```
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code>private <span class="vael-tok-kw">constructor</span>();</code></pre>
+
+Instances are minted only by the stream implementation.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>view</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <span class="vael-tok-kw">null</span></code></td><td>Destination view of the pending request, or <code>null</code> once the request has been responded to or invalidated.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Methods</div>
+
+#### ReadableStreamBYOBRequest.respond
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>respond(bytesWritten: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Report that `bytesWritten` bytes were fulfilled into view.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>bytesWritten</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Number of bytes written into the view.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when the request was already responded to or invalidated.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+request.respond(4);
+```
+
+#### ReadableStreamBYOBRequest.respondWithNewView
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span></div>
+<pre class="vael-sig"><code>respondWithNewView(view: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Respond to the request with a new view over the filled bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>view</code></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a></code></td><td>View holding the fulfilled bytes.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — when the request was already responded to or invalidated.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+request.respondWithNewView(new Uint8Array([65]));
+```
+
 ### ReadableByteStreamController
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> ReadableByteStreamController <span class="vael-tok-kw">extends</span> <a class="vael-type-link" href="#readablestreamdefaultcontroller">ReadableStreamDefaultController</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt; {
-  <span class="vael-tok-kw">readonly</span> byobRequest: <span class="vael-tok-kw">unknown</span>;
+  <span class="vael-tok-kw">readonly</span> byobRequest: <a class="vael-type-link" href="#readablestreambyobrequest">ReadableStreamBYOBRequest</a> | <span class="vael-tok-kw">null</span>;
   respond(bytesWritten: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;
   respondWithNewView(view: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a>): <span class="vael-tok-kw">void</span>;
 }</code></pre>
@@ -328,7 +413,7 @@ const stream = new ReadableStream({
 });
 ```
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>byobRequest</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">unknown</span></code></td><td>Pending BYOB read request, or <code>null</code> when none is active.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>byobRequest</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#readablestreambyobrequest">ReadableStreamBYOBRequest</a> | <span class="vael-tok-kw">null</span></code></td><td>Pending BYOB read request, or <code>null</code> when none is active.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr></tbody></table></div>
 
 <div class="vael-api-sublabel">Methods</div>
 
@@ -1071,6 +1156,82 @@ console.log(stream.encoding);
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Encoding label used by the decoder.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
 
+### CompressionStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> CompressionStream {
+  <span class="vael-tok-kw">readonly</span> readable: <a class="vael-type-link" href="#readablestream">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;;
+  <span class="vael-tok-kw">readonly</span> writable: <a class="vael-type-link" href="#writablestream">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;;
+  <span class="vael-tok-kw">constructor</span>(format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>);
+}</code></pre>
+
+WHATWG compression transform pair: write uncompressed bytes, read compressed bytes.
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { CompressionStream } from "node:stream/web";
+
+const stream = new CompressionStream("gzip");
+console.log(stream instanceof CompressionStream);
+```
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>);</code></pre>
+
+Create a compression transform pair for `format`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>format</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#compressionformat">CompressionFormat</a></code></td><td>Compression format (<code>&quot;gzip&quot;</code>, <code>&quot;deflate&quot;</code>, or <code>&quot;deflate-raw&quot;</code>).</td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { CompressionStream } from "node:stream/web";
+
+const stream = new CompressionStream("deflate");
+console.log(typeof stream.writable.getWriter);
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#readablestream">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;</code></td><td>Compressed byte output stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#writablestream">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;</code></td><td>Uncompressed <code>BufferSource</code> input stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
+### DecompressionStream
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> DecompressionStream {
+  <span class="vael-tok-kw">readonly</span> readable: <a class="vael-type-link" href="#readablestream">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;;
+  <span class="vael-tok-kw">readonly</span> writable: <a class="vael-type-link" href="#writablestream">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;;
+  <span class="vael-tok-kw">constructor</span>(format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>);
+}</code></pre>
+
+WHATWG decompression transform pair: write compressed bytes, read uncompressed bytes.
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { DecompressionStream } from "node:stream/web";
+
+const stream = new DecompressionStream("gzip");
+console.log(stream instanceof DecompressionStream);
+```
+
+<div class="vael-api-sublabel">Constructor</div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(format: <a class="vael-type-link" href="#compressionformat">CompressionFormat</a>);</code></pre>
+
+Create a decompression transform pair for `format`.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>format</code></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#compressionformat">CompressionFormat</a></code></td><td>Compression format (<code>&quot;gzip&quot;</code>, <code>&quot;deflate&quot;</code>, or <code>&quot;deflate-raw&quot;</code>).</td></tr></tbody></table></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { DecompressionStream } from "node:stream/web";
+
+const stream = new DecompressionStream("deflate-raw");
+console.log(typeof stream.readable.getReader);
+```
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#readablestream">ReadableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>&gt;</code></td><td>Decompressed byte output stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#writablestream">WritableStream</a>&lt;<a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView" target="_blank" rel="noopener">ArrayBufferView</a> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" target="_blank" rel="noopener">ArrayBuffer</a>&gt;</code></td><td>Compressed <code>BufferSource</code> input stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.23</span></td></tr></tbody></table></div>
+
 ### ByteLengthQueuingStrategy
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
@@ -1311,6 +1472,13 @@ Options accepted by `ReadableStream.pipeTo()` and `ReadableStream.pipeThrough()`
 
 Result yielded by `ReadableStreamDefaultReader.read()`.
 
+### CompressionFormat
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">type</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.23</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">type</span> CompressionFormat = <span class="vael-tok-str">&quot;gzip&quot;</span> | <span class="vael-tok-str">&quot;deflate&quot;</span> | <span class="vael-tok-str">&quot;deflate-raw&quot;</span>;</code></pre>
+
+Compression format accepted by `CompressionStream` and `DecompressionStream`.
+
 ## Default Export
 
 ### default export
@@ -1339,12 +1507,18 @@ Result yielded by `ReadableStreamDefaultReader.read()`.
   CountQueuingStrategy: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#countqueuingstrategy">CountQueuingStrategy</a>;
   <span class="vael-tok-cmt">/** BYOB reader class for byte streams. @since 0.0.0-alpha.23 */</span>
   ReadableStreamBYOBReader: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#readablestreambyobreader">ReadableStreamBYOBReader</a>;
+  <span class="vael-tok-cmt">/** Pending BYOB read request class. @since 0.0.0-alpha.24 */</span>
+  ReadableStreamBYOBRequest: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#readablestreambyobrequest">ReadableStreamBYOBRequest</a>;
   <span class="vael-tok-cmt">/** Byte-stream controller class. @since 0.0.0-alpha.23 */</span>
   ReadableByteStreamController: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#readablebytestreamcontroller">ReadableByteStreamController</a>;
   <span class="vael-tok-cmt">/** UTF-8 encoding transform stream. @since 0.0.0-alpha.23 */</span>
   TextEncoderStream: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#textencoderstream">TextEncoderStream</a>;
   <span class="vael-tok-cmt">/** Decoding transform stream. @since 0.0.0-alpha.23 */</span>
   TextDecoderStream: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#textdecoderstream">TextDecoderStream</a>;
+  <span class="vael-tok-cmt">/** Compression transform pair. @since 0.0.0-alpha.23 */</span>
+  CompressionStream: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#compressionstream">CompressionStream</a>;
+  <span class="vael-tok-cmt">/** Decompression transform pair. @since 0.0.0-alpha.23 */</span>
+  DecompressionStream: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#decompressionstream">DecompressionStream</a>;
 };
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">default</span> _default;</code></pre>
 

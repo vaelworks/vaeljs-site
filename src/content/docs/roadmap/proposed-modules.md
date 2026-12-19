@@ -1,11 +1,17 @@
 ---
 title: "Module Contracts & Roadmap Status"
-description: Check which VaelJS modules ship by default, which require Cargo features, and which run on WebAssembly through v0.0.0-alpha.20.
+description: Check which VaelJS modules ship by default, which require Cargo features, and which run on WebAssembly through v0.0.0-alpha.24.
 ---
 
-Use the tables to check support in `vjs`, `vjs-lite`, and Wasm through **`v0.0.0-alpha.20`**. Opt-in modules require a build with the listed Cargo feature. For release history, see the [public roadmap](/roadmap/).
+Use the tables to check support in `vjs`, `vjs-lite`, and Wasm through **`v0.0.0-alpha.24`**. Opt-in modules require a build with the listed Cargo feature. For release history, see the [public roadmap](/roadmap/).
 
-## Shipped (`v0.0.0-alpha.20`) — Configuration, storage, and observability
+## Shipped (`v0.0.0-alpha.24`) — npm peers, Web globals, REPL, and exec runners
+
+- **npm:** Missing `peerDependencies` are auto-installed by default on `vjs` and `vjs-lite`; pass `--no-peer` to opt out.
+- **Web globals (both engines):** WHATWG `URLPattern`, `ReadableStreamBYOBRequest`, and the `WebSocket` client global join the default Web/WinterCG surface. See [Globals](/modules/globals/).
+- **CLI and stdlib:** First-party `vjs repl` / `vjs-lite repl`, opt-in [`vael:otel`](/modules/vael-otel/) OTLP/HTTP exporter, the breaking `vael:env` → [`vael:os/env`](/modules/vael-os-env/) rename, and [`vael:exec/script`](/modules/vael-exec-script/) with 13 runner subpaths. See the [alpha.24 release notes](/blog/release-v0-0-0-alpha-24/).
+
+## Shipped (`v0.0.0-alpha.20`, Historical) — Configuration, storage, and observability
 
 - **Both engines and Wasm:** Layer settings with [`vael:config`](/modules/vael-config/), write structured [logs](/modules/vael-log/), record [metrics](/modules/vael-metrics/), and propagate [trace context](/modules/vael-trace/).
 - **Native only:** Load configuration from [KeePass](/modules/vael-config-keepass/) and access [S3-compatible storage](/modules/vael-s3/).

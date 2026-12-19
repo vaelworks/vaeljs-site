@@ -1,15 +1,19 @@
 ---
 title: Public Roadmap
-description: VaelJS release history through v0.0.0-alpha.20 and deferred work on runtime permissions.
+description: VaelJS release history through v0.0.0-alpha.24 and deferred work on runtime permissions.
 ---
 
-This roadmap covers releases through `v0.0.0-alpha.20`. For a specific module, [check which engines support it and which build features it needs](/roadmap/proposed-modules/).
+This roadmap covers releases through `v0.0.0-alpha.24`. For a specific module, [check which engines support it and which build features it needs](/roadmap/proposed-modules/).
 
 :::note[Open Source & Support Policy]
 VaelJS is **MIT-licensed and open source**. No paid support tiers are offered right now; community sponsorships and Bitcoin funding options will be considered after a few releases.
 :::
 
-## Shipped in `v0.0.0-alpha.20`
+## Shipped in `v0.0.0-alpha.24`
+
+Both runtimes auto-install missing npm `peerDependencies` by default (`--no-peer` opts out) and gained WHATWG `URLPattern`, `ReadableStreamBYOBRequest`, and the `WebSocket` client global. The release also covers the `vael:os/env` rename, opt-in `vael:otel`, the interactive `repl` subcommand, and `vael:exec/script` runners. See the [alpha.24 release notes](/blog/release-v0-0-0-alpha-24/).
+
+## Shipped in `v0.0.0-alpha.20` (Historical)
 
 Both native runtimes gained S3-compatible storage, layered configuration with a KeePass provider, and APIs for logs, metrics, and traces. The [alpha.20 release notes](/blog/release-v0-0-0-alpha-20/) also cover Linux musl binaries and the new installer paths.
 
@@ -143,7 +147,7 @@ See the [release notes](/blog/release-v0-0-0-alpha-14/) for behaviour changes an
 
 - **M10 — `vaeljs.com` Docs Sync & Interactive Playground (`/playground/`):**
   - **Docs & Scorecard Sync (Done):** Complete 126-module API reference (with `@throws` + `VAEL_*` Exceptions blocks), upstream Node conformance and npm scorecards, and practical How-To guides.
-  - **Interactive Wasm Playground (Live at [`/playground/`](/playground/)):** In-browser TypeScript & `vael:*` sandbox powered by `vaeljs-lite-core` (`vaeljs-rquickjs-core@0.0.0-alpha.0`) compiled to `wasm32` (**32 `vael:*` modules**, **8 curated presets**, and an in-page docs viewer). The `v0.0.0-alpha.20` rebuild preserves the async-first in-memory filesystem (`cp`/`utimes`/`isDir`/`isFile`), standalone `URL`/`URLSearchParams`, and QuickJS TLA and RegExp `/v` fixes. `.vjs` / `.vts` run; `vael:keepass` does not. See the [Interactive Playground Design](/architecture/playground/).
+  - **Interactive Wasm Playground (Live at [`/playground/`](/playground/)):** In-browser TypeScript & `vael:*` sandbox powered by `vaeljs-lite-core` (`vaeljs-rquickjs-core@0.0.0-alpha.0`) compiled to `wasm32` (**36 `vael:*` modules**, **8 curated presets**, and an in-page docs viewer). The `v0.0.0-alpha.24` rebuild preserves the async-first in-memory filesystem (`cp`/`utimes`/`isDir`/`isFile`), standalone `URL`/`URLSearchParams`, and QuickJS TLA and RegExp `/v` fixes. `.vjs` / `.vts` run; `vael:keepass` does not. See the [Interactive Playground Design](/architecture/playground/).
 
 ## Deferred work
 

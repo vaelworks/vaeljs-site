@@ -29,7 +29,7 @@ console.log(hostname(), homedir(), tmpdir());
 <div class="vael-api-toc">
 <div class="vael-api-toc-title">API Symbols</div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Functions (13)</div>
+<div class="vael-api-toc-cat">Functions (20)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#platform"><div class="vael-api-toc-name"><code>platform</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Return the operating system platform identifier.</div></a>
 <a class="vael-api-toc-item" href="#arch"><div class="vael-api-toc-name"><code>arch</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></span></div><div class="vael-api-toc-desc">Return the operating system CPU architecture identifier.</div></a>
@@ -44,6 +44,13 @@ console.log(hostname(), homedir(), tmpdir());
 <a class="vael-api-toc-item" href="#release"><div class="vael-api-toc-name"><code>release</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Return the operating system release string.</div></a>
 <a class="vael-api-toc-item" href="#userinfo"><div class="vael-api-toc-name"><code>userInfo</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.12</span></span></div><div class="vael-api-toc-desc">Return the current user's uid, gid, username, home directory, and shell.</div></a>
 <a class="vael-api-toc-item" href="#networkinterfaces"><div class="vael-api-toc-name"><code>networkInterfaces</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.12</span></span></div><div class="vael-api-toc-desc">Return a map of network interface name to address records.</div></a>
+<a class="vael-api-toc-item" href="#totalmem"><div class="vael-api-toc-name"><code>totalmem</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Return total physical memory in bytes.</div></a>
+<a class="vael-api-toc-item" href="#freemem"><div class="vael-api-toc-name"><code>freemem</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Return free physical memory in bytes.</div></a>
+<a class="vael-api-toc-item" href="#uptime"><div class="vael-api-toc-name"><code>uptime</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Return system uptime in seconds.</div></a>
+<a class="vael-api-toc-item" href="#loadavg"><div class="vael-api-toc-name"><code>loadavg</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Return the 1-, 5-, and 15-minute load averages.</div></a>
+<a class="vael-api-toc-item" href="#version"><div class="vael-api-toc-name"><code>version</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Return the operating system kernel version string.</div></a>
+<a class="vael-api-toc-item" href="#getpriority"><div class="vael-api-toc-name"><code>getPriority</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Return the scheduling priority of <code>pid</code> (<code>0</code> = current process).</div></a>
+<a class="vael-api-toc-item" href="#setpriority"><div class="vael-api-toc-name"><code>setPriority</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Set the scheduling priority of a process.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Interfaces (5)</div>
@@ -111,9 +118,7 @@ console.log(arch());
 
 Return the current user's home directory path.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code> — Path string of the current user's home directory.</div></div>
-
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — with <code>code = &quot;ERR_UNAVAILABLE&quot;</code> or <code>&quot;EINVAL&quot;</code> if the home directory cannot be determined or is not valid UTF-8.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code> — Path string of the current user's home directory. An explicitly empty <code>HOME</code> returns <code>&quot;&quot;</code>; an unset <code>HOME</code> falls back to the passwd entry. Non-UTF-8 bytes are decoded lossily.</div></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -130,9 +135,7 @@ console.log(homedir());
 
 Return the operating system's default directory for temporary files.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code> — Path string of the system temporary directory.</div></div>
-
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — with <code>code = &quot;EINVAL&quot;</code> if the temporary directory path is not valid UTF-8.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code> — Path string of the system temporary directory, following <code>TMPDIR</code> → <code>TMP</code> → <code>TEMP</code> (empty values skipped) with a single trailing separator removed. Non-UTF-8 bytes are decoded lossily.</div></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -149,9 +152,7 @@ console.log(tmpdir());
 
 Return the host name of the operating system.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code> — Hostname string of the machine.</div></div>
-
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — with <code>code = &quot;ERR_UNAVAILABLE&quot;</code> or <code>&quot;EINVAL&quot;</code> if querying the hostname fails or returns invalid UTF-8.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code> — Hostname string of the machine from the kernel hostname query (never the spoofable <code>HOSTNAME</code> environment variable).</div></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -282,11 +283,11 @@ Return `Buffer` user fields.
 
 Return user fields as strings or `Buffer`s depending on `encoding`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ encoding?: <span class="vael-tok-str">&quot;utf8&quot;</span> } | { encoding: <span class="vael-tok-str">&quot;buffer&quot;</span> } | <a class="vael-type-link" href="#userinfooptions">UserInfoOptions</a></code></td><td>Encoding selector. <code>&quot;utf8&quot;</code> and omitted both return strings.<br><br>Encoding selector with <code>encoding</code> set to <code>&quot;buffer&quot;</code>.<br><br>Optional encoding selector.</td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline">{ encoding?: <span class="vael-tok-str">&quot;utf8&quot;</span> } | { encoding: <span class="vael-tok-str">&quot;buffer&quot;</span> } | <a class="vael-type-link" href="#userinfooptions">UserInfoOptions</a></code></td><td>Encoding selector. <code>&quot;utf8&quot;</code> and omitted both return strings.<br><br>Encoding selector with <code>encoding</code> set to <code>&quot;buffer&quot;</code>.<br><br>Optional encoding selector. Non-object values are treated as defaults, matching Node.js.</td></tr></tbody></table></div>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><ul class="vael-api-throws"><li><code class="vael-type-inline"><a class="vael-type-link" href="#userinfo-1">UserInfo</a>&lt;<span class="vael-tok-kw">string</span>&gt;</code> — User identity with string fields.</li><li><code class="vael-type-inline"><a class="vael-type-link" href="#userinfo-1">UserInfo</a>&lt;<a class="vael-type-link" href="/modules/node-buffer/#buffer">Buffer</a>&gt;</code> — User identity whose string fields are <code>Buffer</code>s.</li><li><code class="vael-type-inline"><a class="vael-type-link" href="#userinfo-1">UserInfo</a>&lt;<span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="/modules/node-buffer/#buffer">Buffer</a>&gt;</code> — User identity. String fields are <code>Buffer</code>s when <code>encoding</code> is <code>&quot;buffer&quot;</code>.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><ul class="vael-api-throws"><li><code class="vael-type-inline"><a class="vael-type-link" href="#userinfo-1">UserInfo</a>&lt;<span class="vael-tok-kw">string</span>&gt;</code> — User identity with string fields. Non-object <code>options</code> values are treated as defaults, matching Node.js.</li><li><code class="vael-type-inline"><a class="vael-type-link" href="#userinfo-1">UserInfo</a>&lt;<a class="vael-type-link" href="/modules/node-buffer/#buffer">Buffer</a>&gt;</code> — User identity whose string fields are <code>Buffer</code>s.</li><li><code class="vael-type-inline"><a class="vael-type-link" href="#userinfo-1">UserInfo</a>&lt;<span class="vael-tok-kw">string</span> | <a class="vael-type-link" href="/modules/node-buffer/#buffer">Buffer</a>&gt;</code> — User identity. String fields are <code>Buffer</code>s when <code>encoding</code> is <code>&quot;buffer&quot;</code>.</li></ul></div>
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — with <code>code = &quot;ERR_UNSUPPORTED&quot;</code> on <code>wasm32</code> or when the host cannot identify the user.</li><li><code>TypeError</code> — with <code>code = &quot;ERR_INVALID_ARG_TYPE&quot;</code> when <code>options</code> is not an object.<br><br>with <code>code = &quot;ERR_INVALID_ARG_VALUE&quot;</code> when <code>encoding</code> is not <code>&quot;utf8&quot;</code> or <code>&quot;buffer&quot;</code>.</li></ul></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — with <code>code = &quot;ERR_UNSUPPORTED&quot;</code> on <code>wasm32</code> or when the host cannot identify the user.</li><li><code>TypeError</code> — with <code>code = &quot;ERR_UNKNOWN_ENCODING&quot;</code> when <code>encoding</code> is unsupported.</li></ul></div>
 
 <div class="vael-api-sublabel">Examples</div>
 
@@ -328,7 +329,7 @@ Return a map of network interface name to address records.
 Available in both `vjs` and `vjs-lite` on Linux, macOS, and Windows.
 `wasm32` throws `ERR_UNSUPPORTED`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <a class="vael-type-link" href="#networkinterfaceinfo">NetworkInterfaceInfo</a>[]&gt;</code> — Interface name to address list. The map has a null prototype.</div></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <a class="vael-type-link" href="#networkinterfaceinfo">NetworkInterfaceInfo</a>[]&gt;</code> — Interface name to address list as a plain object in host enumeration order.</div></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>Error</code> — with <code>code = &quot;ERR_UNSUPPORTED&quot;</code> on <code>wasm32</code> or when enumeration fails.</li></ul></div>
 
@@ -340,6 +341,131 @@ import { networkInterfaces } from "node:os";
 const ifaces = networkInterfaces();
 const first = Object.values(ifaces)[0];
 console.log(first?.[0]?.address);
+```
+
+### totalmem
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> totalmem(): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Return total physical memory in bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { totalmem } from "node:os";
+console.log(totalmem());
+```
+
+### freemem
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> freemem(): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Return free physical memory in bytes.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { freemem } from "node:os";
+console.log(freemem());
+```
+
+### uptime
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> uptime(): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Return system uptime in seconds.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { uptime } from "node:os";
+console.log(uptime());
+```
+
+### loadavg
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> loadavg(): <span class="vael-tok-kw">number</span>[];</code></pre>
+
+Return the 1-, 5-, and 15-minute load averages.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span>[]</code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { loadavg } from "node:os";
+console.log(loadavg());
+```
+
+### version
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> version(): <span class="vael-tok-kw">string</span>;</code></pre>
+
+Return the operating system kernel version string.
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></div></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { version } from "node:os";
+console.log(version());
+```
+
+### getPriority
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getPriority(pid?: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">number</span>;</code></pre>
+
+Return the scheduling priority of `pid` (`0` = current process).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>pid</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Optional process identifier (defaults to the current process).</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code> — Priority in <code>[-20, 19]</code>.</div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — with <code>code = &quot;ERR_INVALID_ARG_TYPE&quot;</code> for non-numeric <code>pid</code>.</li><li><code>RangeError</code> — with <code>code = &quot;ERR_OUT_OF_RANGE&quot;</code> for non-integer or out-of-range <code>pid</code>.</li><li><code>Error</code> — with <code>code = &quot;ERR_SYSTEM_ERROR&quot;</code> for OS failures such as <code>ESRCH</code>.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { getPriority } from "node:os";
+console.log(getPriority());
+```
+
+### setPriority
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> setPriority(priority: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;
+<span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> setPriority(pid: <span class="vael-tok-kw">number</span>, priority: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">void</span>;</code></pre>
+
+Set the scheduling priority of a process.
+
+Accepts `setPriority(priority)` for the current process or
+`setPriority(pid, priority)`. `priority` must be an integer in
+`[-20, 19]` (see `constants.priority`).
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 1 — <code>setPriority(priority)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>priority</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Overload 2 — <code>setPriority(pid, priority)</code></div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>pid</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr><tr><td><code>priority</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td><span class="vael-muted">—</span></td></tr></tbody></table><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">void</span></code></div></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — with <code>code = &quot;ERR_INVALID_ARG_TYPE&quot;</code> for non-numeric arguments.</li><li><code>RangeError</code> — with <code>code = &quot;ERR_OUT_OF_RANGE&quot;</code> for out-of-range values.</li><li><code>Error</code> — with <code>code = &quot;ERR_SYSTEM_ERROR&quot;</code> for OS failures such as <code>ESRCH</code>/<code>EPERM</code>.</li></ul></div>
+
+<div class="vael-api-sublabel">Example</div>
+
+```ts
+import { setPriority } from "node:os";
+setPriority(0);
 ```
 
 ## Interfaces
@@ -386,7 +512,7 @@ console.log(first?.[0]?.address);
 
 CPU core descriptor returned in the array from `cpus()`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>model</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>CPU model string (currently <code>&quot;unknown&quot;</code> in <code>vaeljs</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>speed</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>CPU clock speed in MHz (currently <code>0</code> in <code>vaeljs</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>times</code> </td><td><code class="vael-type-inline">{
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>model</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>CPU model string reported by the host (<code>&quot;unknown&quot;</code> only when the platform cannot report one).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>speed</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>CPU clock speed in MHz as reported by the host (<code>0</code> when unavailable).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr><tr><td><code>times</code> </td><td><code class="vael-type-inline">{
       <span class="vael-tok-cmt">/**
        * Milliseconds spent in user mode.
        *
@@ -417,22 +543,22 @@ CPU core descriptor returned in the array from `cpus()`.
        * @since 0.0.0-alpha.0
        */</span>
       irq: <span class="vael-tok-kw">number</span>;
-    }</code></td><td>Cumulative CPU time breakdown in milliseconds (zero-initialized in <code>vaeljs</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr></tbody></table></div>
+    }</code></td><td>Cumulative CPU time breakdown in milliseconds since boot, from host enumeration (never CPU affinity).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.0</span></td></tr></tbody></table></div>
 
 ### OsConstants
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> OsConstants {
   <span class="vael-tok-kw">readonly</span> signals: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;;
-  <span class="vael-tok-kw">readonly</span> errno: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;;
-  <span class="vael-tok-kw">readonly</span> priority: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;;
-  <span class="vael-tok-kw">readonly</span> dlopen: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;;
+  errno: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;;
+  priority: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;;
+  dlopen: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;;
   <span class="vael-tok-kw">readonly</span> UV_UDP_REUSEADDR: <span class="vael-tok-kw">number</span>;
 }</code></pre>
 
 Operating system constants exposed on `os.constants`.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>signals</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;</code></td><td>POSIX/platform signal numbers (<code>SIGINT</code>, <code>SIGTERM</code>, etc.).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>errno</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;</code></td><td>POSIX/platform <code>errno</code> error codes (<code>ENOENT</code>, <code>EACCES</code>, etc.).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>priority</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;</code></td><td>Process scheduling priority constants (<code>PRIORITY_LOW</code>, <code>PRIORITY_NORMAL</code>, etc.).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>dlopen</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;</code></td><td>Dynamic linker flags (<code>RTLD_LAZY</code>, <code>RTLD_NOW</code>, etc.).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>UV_UDP_REUSEADDR</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Socket address reuse constant (<code>UV_UDP_REUSEADDR</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>signals</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlytype" target="_blank" rel="noopener">Readonly</a>&lt;<a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;&gt;</code></td><td>POSIX/platform signal numbers (<code>SIGINT</code>, <code>SIGTERM</code>, etc.).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>errno</code> </td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;</code></td><td>POSIX/platform <code>errno</code> error codes (<code>ENOENT</code>, <code>EACCES</code>, etc.); mutable like Node.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>priority</code> </td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;</code></td><td>Process scheduling priority constants (<code>PRIORITY_LOW</code>, <code>PRIORITY_NORMAL</code>, etc.); mutable like Node.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>dlopen</code> </td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">number</span>&gt;</code></td><td>Dynamic linker flags (<code>RTLD_LAZY</code>, <code>RTLD_NOW</code>, etc.); mutable like Node. Empty on Windows.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>UV_UDP_REUSEADDR</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Socket address reuse constant (<code>UV_UDP_REUSEADDR</code>).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 ### UserInfo
 
@@ -458,12 +584,12 @@ On `vjs` and `vjs-lite` native targets this is the real process user.
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.12</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> UserInfoOptions {
-  encoding?: <span class="vael-tok-str">&quot;utf8&quot;</span> | <span class="vael-tok-str">&quot;buffer&quot;</span>;
+  encoding?: <span class="vael-tok-kw">string</span>;
 }</code></pre>
 
 Encoding selector for userInfo.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-str">&quot;utf8&quot;</span> | <span class="vael-tok-str">&quot;buffer&quot;</span></code></td><td><code>&quot;utf8&quot;</code> returns strings. <code>&quot;buffer&quot;</code> returns <code>Buffer</code>s.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.12</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>encoding</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">string</span></code></td><td>Any <code>Buffer</code> encoding: <code>&quot;buffer&quot;</code> returns <code>Buffer</code>s; every other supported encoding decodes the string fields with it (Node.js semantics). Unknown encodings throw <code>ERR_UNKNOWN_ENCODING</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.12</span></td></tr></tbody></table></div>
 
 ### NetworkInterfaceInfo
 
@@ -543,6 +669,20 @@ Operating system signal, errno, priority, and dlopen constants.
   userInfo: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#userinfo">userInfo</a>;
   <span class="vael-tok-cmt">/** Return network interface addresses. @since 0.0.0-alpha.12 */</span>
   networkInterfaces: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#networkinterfaces">networkInterfaces</a>;
+  <span class="vael-tok-cmt">/** Return total physical memory in bytes. @since 0.0.0-alpha.24 */</span>
+  totalmem: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#totalmem">totalmem</a>;
+  <span class="vael-tok-cmt">/** Return free physical memory in bytes. @since 0.0.0-alpha.24 */</span>
+  freemem: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#freemem">freemem</a>;
+  <span class="vael-tok-cmt">/** Return system uptime in seconds. @since 0.0.0-alpha.24 */</span>
+  uptime: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#uptime">uptime</a>;
+  <span class="vael-tok-cmt">/** Return the 1-, 5-, and 15-minute load averages. @since 0.0.0-alpha.24 */</span>
+  loadavg: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#loadavg">loadavg</a>;
+  <span class="vael-tok-cmt">/** Return the operating system kernel version string. @since 0.0.0-alpha.24 */</span>
+  version: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#version">version</a>;
+  <span class="vael-tok-cmt">/** Return the scheduling priority of a process. @since 0.0.0-alpha.24 */</span>
+  getPriority: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#getpriority">getPriority</a>;
+  <span class="vael-tok-cmt">/** Set the scheduling priority of a process. @since 0.0.0-alpha.24 */</span>
+  setPriority: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#setpriority">setPriority</a>;
 };
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">default</span> _default;</code></pre>
 

@@ -1,9 +1,9 @@
 ---
 title: Commands & Flags
-description: Exact CLI reference for vjs and vjs-lite subcommands (run, eval, add, install, tasks, test, types, lsp, and vjs db migrate), flags including --node-globals, import attributes, environment variables, secret hygiene, exit codes, and argv[0] behavior.
+description: Exact CLI reference for vjs and vjs-lite subcommands (run, eval, add, install, tasks, test, types, repl, lsp, and vjs db migrate), flags including --node-globals, import attributes, environment variables, secret hygiene, exit codes, and argv[0] behavior.
 ---
 
-Both **`vjs`** and **`vjs-lite`** execute ECMAScript modules (`.js`, `.mjs`, `.vjs`, extensionless) and erasable TypeScript (`.ts`, `.mts`, `.vts`), evaluate inline code, add and install packages, run `vael.jsonc` / `vael.json` / `package.json` tasks, run isolated test suites, and emit `.d.ts` declarations. Since `v0.0.0-alpha.13`, both also support ES2025 `import ... with { type: "json" | "text" | "bytes" }` and opt-in Node globals via `--node-globals`. `.vjs` and `.vts` are unconditionally ESM. `.d.vts` is rejected. `vjs` also provides the **`lsp`** Language Server Protocol subcommand and **`db migrate`** SQL migration CLI. `vjs-lite` reserves `lsp` and `db` and exits `2` if you invoke them.
+Both **`vjs`** and **`vjs-lite`** execute ECMAScript modules (`.js`, `.mjs`, `.vjs`, extensionless) and erasable TypeScript (`.ts`, `.mts`, `.vts`), evaluate inline code, add and install packages, run `vael.jsonc` / `vael.json` / `package.json` tasks, run isolated test suites, emit `.d.ts` declarations, and start an interactive REPL with `repl` (also with no arguments on a terminal). Since `v0.0.0-alpha.13`, both also support ES2025 `import ... with { type: "json" | "text" | "bytes" }` and opt-in Node globals via `--node-globals`. `.vjs` and `.vts` are unconditionally ESM. `.d.vts` is rejected. `vjs` also provides the **`lsp`** Language Server Protocol subcommand and **`db migrate`** SQL migration CLI. `vjs-lite` reserves `lsp` and `db` and exits `2` if you invoke them.
 
 ## Subcommands
 
@@ -17,9 +17,9 @@ vjs-lite [KEY=VALUE...] [options] <file-or-url> [args...]
 - Arguments after `<file-or-url>` are forwarded literally to the script (`process.argv` / `vael:os/proc`) instead of being parsed as CLI flags (`v0.0.0-alpha.16`+).
 - Use `--` before a filename that starts with `-` (e.g., `vjs -- -script.ts`). A `KEY=VALUE` token after `--` is a filename, not an assignment.
 - `vjs` treats `https://`, `http://`, `gh:`, and `github:` inputs as URLs; `vjs-lite` treats `https://`, `http://`, `gh:`, `github:`, and `jsr:` inputs as URLs (gated by `--allow-remote` or `VAELJS_ALLOW_REMOTE`, with plaintext `http://` always rejected by the loader). Package-form `github:` / `gh:` (no file path) is not a URL. It is an `add` specifier. See [npm & Remote Loading](/cli/npm-and-remote/).
-- A token that is a reserved subcommand (`test`, `types`, `tasks`, `add`, `install`, `lsp`, `db`) is never a file. Run a file of that name with `vjs -- <file>` or `vjs ./<file>`.
+- A token that is a reserved subcommand (`test`, `types`, `tasks`, `add`, `install`, `repl`, `lsp`, `db`) is never a file. Run a file of that name with `vjs -- <file>` or `vjs ./<file>`.
 - An existing regular file beats a task of the same name. A path-shaped token (`/`, `\`, a leading `.`, or a `.js` / `.mjs` / `.vjs` / `.ts` / `.mts` / `.vts` suffix) never consults the task map.
-- Calling `vjs` or `vjs-lite` with no arguments prints an error and exits with code `2`.
+- Calling `vjs` or `vjs-lite` with no arguments starts the interactive REPL on a terminal, and prints an error and exits with code `2` when not connected to a terminal.
 
 #### Import attributes (`with { type }`)
 
@@ -81,6 +81,7 @@ vjs-lite add [options] <specifier>...
 | `--name <key>`       | Import-map key. `vael.jsonc` only.                                                            |
 | `--package-name <n>` | Package name when creating `vael.jsonc`. Usage error on an existing manifest.                 |
 | `--dev`, `-D`        | Write `package.json` `devDependencies`. Rejected when the write target is `vael.jsonc`.       |
+| `--no-peer`                  | Do not auto-install missing required `peerDependencies` (`v0.0.0-alpha.24`+). Auto-install is the default. |
 | `--offline`                  | Resolve only from `vael.lock` and the CAS.                                                                                                              |
 | `--deny-lifecycle-scripts`   | Reject any reachable lifecycle script declaration, including `prepare` (`v0.0.0-alpha.16`+).                                                            |
 | `--allow-scripts[=<pkgs>]`   | Select packages for lifecycle script planning (`vael.scripts.lock`); execution remains disabled and returns unsupported (`v0.0.0-alpha.16`+).             |
@@ -124,6 +125,7 @@ Help lines for both subcommands also use the running binary's name.
 |---------------------|----------------------------------------------------------------------------------------------------------------------|
 | `--config <path>`   | Read this `vael.jsonc`, `vael.json`, or `package.json`.                                                              |
 | `--frozen-lockfile`        | Fail if `vael.lock` does not already pin every dependency. Does not write the lockfile and does not use the network.                        |
+| `--no-peer`                | Do not auto-install missing required `peerDependencies` (`v0.0.0-alpha.24`+). Auto-install is the default. |
 | `--offline`                | Use only `vael.lock` and the CAS. Does not write the lockfile.                                                                              |
 | `--deny-lifecycle-scripts` | Reject any reachable lifecycle script declaration, including `prepare` (`v0.0.0-alpha.16`+).                                                |
 | `--allow-scripts=<pkgs>`   | Select matching packages for lifecycle script planning (`vael.scripts.lock`); execution remains disabled and returns unsupported.           |
@@ -154,7 +156,7 @@ Top-level shorthand (`vjs build`, `vjs test:all`) runs the task only when no reg
 | `--no-config`     | Disable discovery. A following token is a file, not a task. `vjs tasks --no-config` exits `2` (`` `--no-config` disables vael.jsonc discovery ``). |
 | `-h`, `--help`    | Print `tasks` help. Does not load a manifest.                                                                                                      |
 
-`tasks` rejects `--allow-remote`, `--no-allow-remote`, `--no-node-compat`, `--node-globals`, `--no-node-globals`, `--no-npm`, `--no-npm-cjs`, `--frozen-lockfile`, and `--offline`. A task named in `vael.jsonc` / `vael.json` always wins over a same-named `package.json` script. Scripts are read as strict JSON (comments and trailing commas are not scripts), a `package.json` over 1 MiB is rejected, and no lifecycle hook is ever executed. There is no task `env` field. Use a `KEY=VALUE` prefix. A missing manifest on list or run exits `2` (`no vael.jsonc found`). A missing task name exits `2` (`no task '<name>'`). Schema, `cwd` containment, and the dependency schedule are in [vael.jsonc & Workspaces](/cli/vael-jsonc/).
+`tasks` rejects `--allow-remote`, `--no-allow-remote`, `--no-node-compat`, `--node-globals`, `--no-node-globals`, `--no-npm`, `--no-npm-cjs`, `--no-peer`, `--frozen-lockfile`, and `--offline`. A task named in `vael.jsonc` / `vael.json` always wins over a same-named `package.json` script. Scripts are read as strict JSON (comments and trailing commas are not scripts), a `package.json` over 1 MiB is rejected, and no lifecycle hook is ever executed. There is no task `env` field. Use a `KEY=VALUE` prefix. A missing manifest on list or run exits `2` (`no vael.jsonc found`). A missing task name exits `2` (`no task '<name>'`). Schema, `cwd` containment, and the dependency schedule are in [vael.jsonc & Workspaces](/cli/vael-jsonc/).
 
 ### Run Tests (`test`)
 
@@ -179,7 +181,16 @@ vjs-lite types [--profile <lite|v8>] [--out-dir <dir>]
 - `--profile <v8|lite>`: selects which runtime surface to emit (`vjs` defaults to `v8`; `vjs-lite` defaults to `lite`).
 - `--out-dir <dir>`: writes the multi-file `types/` directory (`index.d.ts`, `globals.d.ts`, `vael/*.d.ts`, `node/*.d.ts`) instead of printing a single bundled `.d.ts` to stdout.
 - `--help` / `-h` after `types` prints `types`-specific help.
-- `types` rejects `--config`, `--no-config`, `--no-node-compat`, `--allow-remote`, `--no-allow-remote`, inline `KEY=VALUE`, and any non-default npm flag (`--no-npm`, `--no-npm-cjs`, `--frozen-lockfile`, `--offline`). The npm-flag diagnostic names `--no-npm`, `--frozen-lockfile`, and `--offline`.
+- `types` rejects `--config`, `--no-config`, `--no-node-compat`, `--allow-remote`, `--no-allow-remote`, inline `KEY=VALUE`, and any non-default npm flag (`--no-npm`, `--no-npm-cjs`, `--no-peer`, `--frozen-lockfile`, `--offline`).
+
+### Interactive REPL (`repl`)
+
+```sh
+vjs repl [options]
+vjs-lite repl [options]
+```
+
+`repl` starts the first-party interactive shell on either binary. Running `vjs` or `vjs-lite` with no arguments on a terminal also starts it. Runtime options such as `--allow-remote`, `--config`, `--no-config`, `--no-node-compat`, `--node-globals`, and the npm flags (`--no-npm`, `--no-npm-cjs`, `--no-peer`, `--frozen-lockfile`, `--offline`) may precede or follow `repl`. It accepts no positional arguments, no `-e`/`--eval`, no `--` terminator, no `--local-cjs-root`, and no inline `KEY=VALUE` assignments; unknown options exit `2`. `repl --help` must be used alone.
 
 ### Language Server (`lsp`)
 
@@ -203,7 +214,7 @@ Starts the pure-Rust JSON-RPC 2.0 Language Server Protocol server over standard 
 | `--no-node-compat`     | Disable built-in `node:*` compatibility module resolution in diagnostics/completions.                               |
 | `-h`, `--help`         | Print `lsp`-specific help.                                                                                          |
 
-`lsp` rejects `--allow-remote`, `--no-allow-remote`, and any non-default npm flag (`--no-npm`, `--no-npm-cjs`, `--frozen-lockfile`, `--offline`). The npm-flag diagnostic names `--no-npm`, `--frozen-lockfile`, and `--offline`.
+`lsp` rejects `--allow-remote`, `--no-allow-remote`, and any non-default npm flag (`--no-npm`, `--no-npm-cjs`, `--no-peer`, `--frozen-lockfile`, `--offline`).
 
 ### Database Migrations (`db migrate`)
 
@@ -269,9 +280,10 @@ vjs db migrate <subcommand> [options]
 | `--offline`                           | Both     | Refuse network fetches for npm packages; resolve strictly from the verified CAS cache.                                                                               |
 | `--no-npm`                            | Both     | Disable `npm:` specifiers and `package.json` dependency/`#imports` resolution.                                                                                       |
 | `--no-npm-cjs`                        | Both     | Keep `npm:` ESM loading and reject CommonJS package files. Does not unlock user-script `.cjs`. User entrypoints stay strict ESM either way.                          |
+| `--no-peer`                           | Both     | Do not auto-install missing required npm `peerDependencies` (`v0.0.0-alpha.24`+). Auto-install is the default for `add`, `install`, and runtime `npm:` resolution; `types`, `lsp`, `db`, and `tasks` reject the flag. |
 | `-e`, `--eval <code>`                 | Both     | Evaluate code instead of a file. See [Inline code](#inline-code--e----eval).                                                                                         |
 | `-h`, `--help`                        | Both     | Print concise help (alone, after `test`, `types`, `tasks`, `add`, `install`, after `lsp` in `vjs`, or after `--allow-remote`). The text links here.                  |
-| `-V`, `--version`                     | Both     | Print `<name> <version>` (e.g., `vjs 0.0.0-alpha.20`).                                                                                                               |
+| `-V`, `--version`                     | Both     | Print `<name> <version>` (e.g., `vjs 0.0.0-alpha.24`).                                                                                                               |
 | `--`                                  | Both     | End option parsing so a file or glob starting with `-` can be passed.                                                                                                |
 
 ## Environment Variables

@@ -7,7 +7,7 @@ VaelJS exposes a canonical, explicit module surface across both the full V8 runt
 
 | Added in | Runtimes | Cargo Feature |
 | --- | --- | --- |
-| `v0.0.0-alpha.0`–`v0.0.0-alpha.20` | `vjs` (V8: 156 total, 152 default) & `vjs-lite` (QuickJS: 148 declared, 147 default) | Per-module features; 3 messaging modules + `vael:otel` opt-in on V8, `vael:otel` & `vael:db`/`vael:db/migrate` opt-in on Lite |
+| `v0.0.0-alpha.0`–`v0.0.0-alpha.24` | `vjs` (V8: 156 total, 152 default) & `vjs-lite` (QuickJS: 148 declared, 147 default) | Per-module features; 3 messaging modules + `vael:otel` opt-in on V8, `vael:otel` & `vael:db`/`vael:db/migrate` opt-in on Lite |
 
 Default counts: **152** on V8 (98 `vael:*` + 54 `node:*`), **147** on native Lite (93 + 54; 145 without `timers`), and **36** `vael:*` modules in the Wasm playground. `vael:otel` is opt-in on both runtimes; `vael:db`/`vael:db/migrate` are opt-in on Lite.
 
@@ -200,7 +200,7 @@ All `node:*` modules require the `node-compat` Cargo feature (enabled by default
 | [`node:util`](/modules/node-util/) | Yes | Yes | Node-compatible formatting, inspection, promisification, CLI argument parsing, VT/ANSI helpers, and UTF-8 text encoding utilities. | `0.0.0-alpha.2` |
 | [`node:util/types`](/modules/node-util-types/) | Yes | Yes | Node-compatible runtime type-checking predicates (`node:util/types`). | `0.0.0-alpha.2` |
 | [`node:v8`](/modules/node-v8/) | Yes | Yes | Heap statistics and structured serialization for the current engine. | `0.0.0-alpha.13` |
-| [`node:vm`](/modules/node-vm/) | Yes | Yes | Synchronous JavaScript compilation and execution. QuickJS also supports fresh same-heap realms; V8 rejects cross-realm operations with... | `0.0.0-alpha.15` |
+| [`node:vm`](/modules/node-vm/) | Yes | Yes | Synchronous JavaScript compilation and execution. QuickJS also supports fresh same-heap realms; V8 has no guest realms (the embedder cann... | `0.0.0-alpha.15` |
 | [`node:sys`](/modules/node-sys/) | Yes | Yes | Deprecated alias for `node:util` with the same runtime exports. | `0.0.0-alpha.16` |
 | [`node:punycode`](/modules/node-punycode/) | Yes | Yes | RFC 3492 Punycode conversion without WHATWG/IDNA normalization. Per-operation input limits (exceeding any of them throws RangeError)... | `0.0.0-alpha.16` |
 | [`node:test`](/modules/node-test/) | Yes | Yes | Node-compatible test registration, hooks, subtests, and function mocking. | `0.0.0-alpha.16` |

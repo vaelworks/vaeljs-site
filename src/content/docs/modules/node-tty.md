@@ -5,7 +5,7 @@ description: "Node-compatible TTY detection and terminal stream classes (`node:t
 
 Node-compatible TTY detection and terminal stream classes (`node:tty`).
 
-Available in `vjs` (`vjs-lite` omits `ReadStream`). Enabled by default unless `--no-node-compat`
+Available in `vjs` and `vjs-lite`. Enabled by default unless `--no-node-compat`
 is passed.
 
 <div class="vael-api-header-card">
@@ -35,7 +35,7 @@ console.log("stdout is TTY:", isatty(1));
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Classes (2)</div>
 <div class="vael-api-toc-grid">
-<a class="vael-api-toc-item" href="#readstream"><div class="vael-api-toc-name"><code>ReadStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-v8">vjs only</span><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Readable stream wrapping a TTY file descriptor (<code>vjs</code> only).</div></a>
+<a class="vael-api-toc-item" href="#readstream"><div class="vael-api-toc-name"><code>ReadStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Readable stream wrapping a TTY file descriptor (<code>vjs</code> only).</div></a>
 <a class="vael-api-toc-item" href="#writestream"><div class="vael-api-toc-name"><code>WriteStream</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></span></div><div class="vael-api-toc-desc">Writable stream wrapping a TTY file descriptor.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
@@ -77,15 +77,17 @@ if (isatty(1)) {
 
 ### ReadStream
 
-<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-v8">vjs only</span></div>
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> ReadStream {
+  fd: <span class="vael-tok-kw">number</span>;
   <span class="vael-tok-kw">readonly</span> isTTY: <span class="vael-tok-kw">boolean</span>;
-  <span class="vael-tok-kw">readonly</span> isRaw: <span class="vael-tok-kw">boolean</span>;
+  isRaw: <span class="vael-tok-kw">boolean</span>;
+  rawMode: <span class="vael-tok-kw">boolean</span> | <span class="vael-tok-str">&quot;raw&quot;</span> | <span class="vael-tok-str">&quot;io&quot;</span>;
   <span class="vael-tok-kw">readonly</span> readable: <span class="vael-tok-kw">boolean</span>;
   <span class="vael-tok-kw">readonly</span> readableEnded: <span class="vael-tok-kw">boolean</span>;
   <span class="vael-tok-kw">readonly</span> destroyed: <span class="vael-tok-kw">boolean</span>;
   <span class="vael-tok-kw">constructor</span>(fd: <span class="vael-tok-kw">number</span>, options?: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;);
-  setRawMode(mode: <span class="vael-tok-kw">boolean</span>): <span class="vael-tok-kw">this</span>;
+  setRawMode(mode: <span class="vael-tok-kw">boolean</span> | <span class="vael-tok-str">&quot;raw&quot;</span> | <span class="vael-tok-str">&quot;io&quot;</span>): <span class="vael-tok-kw">this</span>;
   setEncoding(encoding: <span class="vael-tok-kw">string</span>): <span class="vael-tok-kw">this</span>;
   read(size?: <span class="vael-tok-kw">number</span>): <span class="vael-tok-kw">any</span>;
   pause(): <span class="vael-tok-kw">this</span>;
@@ -108,9 +110,12 @@ Readable stream wrapping a TTY file descriptor (`vjs` only).
 <div class="vael-api-sublabel">Constructor</div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(fd: <span class="vael-tok-kw">number</span>, options?: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;);</code></pre>
 
-Construct a TTY `ReadStream` for file descriptor `fd`.
+Construct a TTY `ReadStream` for file descriptor `fd`. May also be
+called without `new`.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>fd</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Numeric file descriptor (for example <code>0</code>).</td></tr><tr><td><code>options</code> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">unknown</span>&gt;</code></td><td>Optional stream configuration.</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — with <code>code = &quot;ERR_INVALID_FD&quot;</code> for invalid <code>fd</code> values.</li><li><code>Error</code> — with <code>code = &quot;ERR_TTY_INIT_FAILED&quot;</code> when <code>fd</code> is not a terminal.</li></ul></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -121,18 +126,20 @@ const stdin = new ReadStream(0);
 console.log(stdin.isTTY); // true
 ```
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>isTTY</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Always <code>true</code> for a TTY <code>ReadStream</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>isRaw</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the TTY is currently configured in raw mode.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the stream is currently readable.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>readableEnded</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether <code>&quot;end&quot;</code> has been emitted.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>destroyed</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether <code>destroy()</code> has been called.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>fd</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Numeric file descriptor backing this stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>isTTY</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Always <code>true</code> for a constructed <code>ReadStream</code> (non-terminal descriptors throw).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>isRaw</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the TTY is currently configured in raw mode.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>rawMode</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span> | <span class="vael-tok-str">&quot;raw&quot;</span> | <span class="vael-tok-str">&quot;io&quot;</span></code></td><td>Current raw mode: <code>false</code>, <code>true</code> (<code>&quot;raw&quot;</code> semantics), <code>&quot;raw&quot;</code>, or <code>&quot;io&quot;</code> (raw input), mirroring Node.js.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></td></tr><tr><td><code>readable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the stream is currently readable.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>readableEnded</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether <code>&quot;end&quot;</code> has been emitted.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>destroyed</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether <code>destroy()</code> has been called.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 <div class="vael-api-sublabel">Methods</div>
 
 #### ReadStream.setRawMode
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
-<pre class="vael-sig"><code>setRawMode(mode: <span class="vael-tok-kw">boolean</span>): <span class="vael-tok-kw">this</span>;</code></pre>
+<pre class="vael-sig"><code>setRawMode(mode: <span class="vael-tok-kw">boolean</span> | <span class="vael-tok-str">&quot;raw&quot;</span> | <span class="vael-tok-str">&quot;io&quot;</span>): <span class="vael-tok-kw">this</span>;</code></pre>
 
-Enable or disable raw mode on the underlying terminal device.
+Enable or disable raw mode on the underlying terminal device. The
+original terminal settings are restored when raw mode is disabled,
+the stream is destroyed, or the process exits.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td><code>true</code> to enable raw mode, <code>false</code> to restore cooked mode.</td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span> | <span class="vael-tok-str">&quot;raw&quot;</span> | <span class="vael-tok-str">&quot;io&quot;</span></code></td><td><code>true</code>/<code>&quot;raw&quot;</code> for raw mode, <code>&quot;io&quot;</code> for raw input only, <code>false</code> to restore cooked mode.</td></tr></tbody></table></div>
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">this</span></code> — <code>this</code> for chaining.</div></div>
 
@@ -447,10 +454,10 @@ for await (const chunk of input) {
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">class</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">class</span> WriteStream {
-  <span class="vael-tok-kw">readonly</span> fd: <span class="vael-tok-kw">number</span>;
+  fd: <span class="vael-tok-kw">number</span>;
   <span class="vael-tok-kw">readonly</span> isTTY: <span class="vael-tok-kw">boolean</span>;
-  <span class="vael-tok-kw">readonly</span> columns: <span class="vael-tok-kw">number</span>;
-  <span class="vael-tok-kw">readonly</span> rows: <span class="vael-tok-kw">number</span>;
+  columns: <span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>;
+  rows: <span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>;
   <span class="vael-tok-kw">readonly</span> writable: <span class="vael-tok-kw">boolean</span>;
   <span class="vael-tok-kw">readonly</span> destroyed: <span class="vael-tok-kw">boolean</span>;
   <span class="vael-tok-kw">constructor</span>(fd: <span class="vael-tok-kw">number</span>);
@@ -461,7 +468,7 @@ for await (const chunk of input) {
   getColorDepth(env?: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;): <span class="vael-tok-kw">number</span>;
   hasColors(count?: <span class="vael-tok-kw">number</span>, env?: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;): <span class="vael-tok-kw">boolean</span>;
   hasColors(env?: <a class="vael-type-link vael-type-ext" href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank" rel="noopener">Record</a>&lt;<span class="vael-tok-kw">string</span>, <span class="vael-tok-kw">string</span> | <span class="vael-tok-kw">undefined</span>&gt;): <span class="vael-tok-kw">boolean</span>;
-  getWindowSize(): [<span class="vael-tok-kw">number</span>, <span class="vael-tok-kw">number</span>];
+  getWindowSize(): [<span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>, <span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>];
   write(chunk: <span class="vael-tok-kw">string</span> | <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" target="_blank" rel="noopener">Uint8Array</a>, callback?: (error?: <a class="vael-type-link vael-type-ext" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" target="_blank" rel="noopener">Error</a> | <span class="vael-tok-kw">null</span>) =&gt; <span class="vael-tok-kw">void</span>): <span class="vael-tok-kw">boolean</span>;
   write(
       chunk: <span class="vael-tok-kw">string</span>,
@@ -485,9 +492,12 @@ Writable stream wrapping a TTY file descriptor.
 <div class="vael-api-sublabel">Constructor</div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">constructor</span>(fd: <span class="vael-tok-kw">number</span>);</code></pre>
 
-Construct a TTY `WriteStream` for file descriptor `fd`.
+Construct a TTY `WriteStream` for file descriptor `fd`. May also be
+called without `new`.
 
 <div class="vael-api-subblock"><div class="vael-api-sublabel">Parameters</div><table class="vael-api-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>fd</code></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Numeric file descriptor (for example <code>1</code> or <code>2</code>).</td></tr></tbody></table></div>
+
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Exceptions</div><ul class="vael-api-throws"><li><code>TypeError</code> — with <code>code = &quot;ERR_INVALID_FD&quot;</code> for invalid <code>fd</code> values.</li><li><code>Error</code> — with <code>code = &quot;ERR_TTY_INIT_FAILED&quot;</code> when <code>fd</code> is not a terminal.</li></ul></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -498,7 +508,7 @@ const stdout = new WriteStream(1);
 console.log(stdout.columns, stdout.rows);
 ```
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>fd</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Numeric file descriptor backing this stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>isTTY</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Always <code>true</code> for a TTY <code>WriteStream</code>.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>columns</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Current terminal column count.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>rows</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Current terminal row count.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the stream is currently writable.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>destroyed</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether <code>destroy()</code> has been called.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>fd</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span></code></td><td>Numeric file descriptor backing this stream.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.15</span></td></tr><tr><td><code>isTTY</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Always <code>true</code> for a constructed <code>WriteStream</code> (non-terminal descriptors throw).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>columns</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span></code></td><td>Current terminal column count (<code>undefined</code> when the size is unknown); refreshed by <code>getWindowSize()</code> and, for <code>process.stdout</code>/<code>stderr</code>, on resize.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>rows</code> </td><td><code class="vael-type-inline"><span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span></code></td><td>Current terminal row count (<code>undefined</code> when the size is unknown).</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>writable</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether the stream is currently writable.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr><tr><td><code>destroyed</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">boolean</span></code></td><td>Whether <code>destroy()</code> has been called.</td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.2</span></td></tr></tbody></table></div>
 
 <div class="vael-api-sublabel">Methods</div>
 
@@ -635,11 +645,11 @@ console.log(out.hasColors({ TERM: "xterm-256color" }));
 #### WriteStream.getWindowSize
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">method</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.2</span></div>
-<pre class="vael-sig"><code>getWindowSize(): [<span class="vael-tok-kw">number</span>, <span class="vael-tok-kw">number</span>];</code></pre>
+<pre class="vael-sig"><code>getWindowSize(): [<span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>, <span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>];</code></pre>
 
 Return `[columns, rows]` representing the current terminal dimensions.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">[<span class="vael-tok-kw">number</span>, <span class="vael-tok-kw">number</span>]</code> — Two-element <code>[columns, rows]</code> tuple.</div></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline">[<span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>, <span class="vael-tok-kw">number</span> | <span class="vael-tok-kw">undefined</span>]</code> — Two-element <code>[columns, rows]</code> tuple.</div></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -898,7 +908,5 @@ Line-clearing direction argument for `WriteStream.clearLine()`:
   WriteStream: <span class="vael-tok-kw">typeof</span> <a class="vael-type-link" href="#writestream">WriteStream</a>;
 };
 <span class="vael-tok-kw">export</span> <span class="vael-tok-kw">default</span> _default;</code></pre>
-
-<div class="vael-api-note"><strong>vjs-lite parity:</strong> <code>ReadStream</code> is available in <code>vjs</code> (V8) only and omitted from the default export in <code>vjs-lite</code>.</div>
 
 Default export object providing the `node:tty` API.

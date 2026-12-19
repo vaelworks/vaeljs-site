@@ -13,7 +13,11 @@ This module is an explicitly unsafe capability. Loading a shared library
 runs native initialization code and calling an arbitrary address can violate
 memory safety. VaelJS bounds open libraries (64), active callbacks (256),
 and byte transfers (64 MiB) and rejects null pointers, but it cannot prove
-that a non-null pointer refers to a live allocation.
+that a non-null pointer refers to a live allocation. Unregistered callback
+slots are pooled per signature for reuse, so lifetime registration count
+alone does not exhaust the active-callback cap. A `DynamicLibrary` that
+becomes unreachable is closed by a finalizer when collected; explicitly
+closing is still preferred for deterministic unloading.
 
 Errors carry `error.code`:
 
@@ -102,9 +106,10 @@ lib.close();
 <a class="vael-api-toc-item" href="#ffidlopenresult"><div class="vael-api-toc-name"><code>FfiDlopenResult</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.17</span></span></div><div class="vael-api-toc-desc">A <code>dlopen</code> result.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
-<div class="vael-api-toc-cat">Type Aliases (1)</div>
+<div class="vael-api-toc-cat">Type Aliases (2)</div>
 <div class="vael-api-toc-grid">
 <a class="vael-api-toc-item" href="#ffitype"><div class="vael-api-toc-name"><code>FfiType</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.17</span></span></div><div class="vael-api-toc-desc">A C ABI type name accepted by <code>FfiSignature</code>.</div></a>
+<a class="vael-api-toc-item" href="#ffitypealias"><div class="vael-api-toc-name"><code>FfiTypeAlias</code><span class="vael-api-toc-badges"><span class="vael-pill vael-pill-since">v0.0.0-alpha.24</span></span></div><div class="vael-api-toc-desc">Short aliases accepted by the runtime (<code>ptr</code> for <code>pointer</code>, <code>i32</code> for <code>int32</code>, …) in addition to the canonical [<code>FfiType</code>] names.</div></a>
 </div></div>
 <div class="vael-api-toc-group">
 <div class="vael-api-toc-cat">Constants (2)</div>
@@ -696,13 +701,13 @@ const pointer = getRawPointer(Buffer.from([1, 2, 3]));
 ### getCurrentEventLoop
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">function</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.17</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
-<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getCurrentEventLoop(): <span class="vael-tok-kw">bigint</span>;</code></pre>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">function</span> getCurrentEventLoop(): <span class="vael-tok-kw">never</span>;</code></pre>
 
 Always throws `ERR_NOT_IMPLEMENTED`.
 
 VaelJS has no `uv_loop_t*`; returning a dummy pointer would be unsafe.
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">bigint</span></code></div></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Returns</div><div class="vael-api-return"><code class="vael-type-inline"><span class="vael-tok-kw">never</span></code></div></div>
 
 <div class="vael-api-sublabel">Example</div>
 
@@ -981,8 +986,8 @@ lib.unrefCallback(pointer);
 
 <div class="vael-api-meta"><span class="vael-pill vael-pill-kind">interface</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.17</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
 <pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">interface</span> FfiSignature {
-  <span class="vael-tok-kw">readonly</span> arguments: <span class="vael-tok-kw">readonly</span> <a class="vael-type-link" href="#ffitype">FfiType</a>[];
-  <span class="vael-tok-kw">readonly</span> return?: <a class="vael-type-link" href="#ffitype">FfiType</a>;
+  <span class="vael-tok-kw">readonly</span> arguments: <span class="vael-tok-kw">readonly</span> (<a class="vael-type-link" href="#ffitype">FfiType</a> | <a class="vael-type-link" href="#ffitypealias">FfiTypeAlias</a>)[];
+  <span class="vael-tok-kw">readonly</span> return?: <a class="vael-type-link" href="#ffitype">FfiType</a> | <a class="vael-type-link" href="#ffitypealias">FfiTypeAlias</a>;
 }</code></pre>
 
 A function signature. `return` defaults to `"void"` when omitted.
@@ -996,7 +1001,7 @@ no-argument function.
 const signature = { arguments: ["int32", "int32"], return: "int32" } as const;
 ```
 
-<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>arguments</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">readonly</span> <a class="vael-type-link" href="#ffitype">FfiType</a>[]</code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.17</span></td></tr><tr><td><code>return</code> <span class="vael-pill vael-pill-opt">readonly</span> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#ffitype">FfiType</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.17</span></td></tr></tbody></table></div>
+<div class="vael-api-subblock"><div class="vael-api-sublabel">Properties</div><table class="vael-api-table"><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Since</th></tr></thead><tbody><tr><td><code>arguments</code> <span class="vael-pill vael-pill-opt">readonly</span></td><td><code class="vael-type-inline"><span class="vael-tok-kw">readonly</span> (<a class="vael-type-link" href="#ffitype">FfiType</a> | <a class="vael-type-link" href="#ffitypealias">FfiTypeAlias</a>)[]</code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.17</span></td></tr><tr><td><code>return</code> <span class="vael-pill vael-pill-opt">readonly</span> <span class="vael-pill vael-pill-opt">optional</span></td><td><code class="vael-type-inline"><a class="vael-type-link" href="#ffitype">FfiType</a> | <a class="vael-type-link" href="#ffitypealias">FfiTypeAlias</a></code></td><td><span class="vael-muted">—</span></td><td><span class="vael-pill vael-pill-since">v0.0.0-alpha.17</span></td></tr></tbody></table></div>
 
 ### FfiDefinitions
 
@@ -1080,6 +1085,26 @@ opened[Symbol.dispose]();
   | <span class="vael-tok-str">&quot;float64&quot;</span>;</code></pre>
 
 A C ABI type name accepted by `FfiSignature`.
+
+### FfiTypeAlias
+
+<div class="vael-api-meta"><span class="vael-pill vael-pill-kind">type</span><span class="vael-pill vael-pill-since">Since v0.0.0-alpha.24</span><span class="vael-pill vael-pill-both">vjs &amp; vjs-lite</span></div>
+<pre class="vael-sig"><code><span class="vael-tok-kw">export</span> <span class="vael-tok-kw">type</span> FfiTypeAlias =
+  | <span class="vael-tok-str">&quot;ptr&quot;</span>
+  | <span class="vael-tok-str">&quot;str&quot;</span>
+  | <span class="vael-tok-str">&quot;i8&quot;</span>
+  | <span class="vael-tok-str">&quot;u8&quot;</span>
+  | <span class="vael-tok-str">&quot;i16&quot;</span>
+  | <span class="vael-tok-str">&quot;u16&quot;</span>
+  | <span class="vael-tok-str">&quot;i32&quot;</span>
+  | <span class="vael-tok-str">&quot;u32&quot;</span>
+  | <span class="vael-tok-str">&quot;i64&quot;</span>
+  | <span class="vael-tok-str">&quot;u64&quot;</span>
+  | <span class="vael-tok-str">&quot;f32&quot;</span>
+  | <span class="vael-tok-str">&quot;f64&quot;</span>;</code></pre>
+
+Short aliases accepted by the runtime (`ptr` for `pointer`, `i32` for
+`int32`, …) in addition to the canonical [`FfiType`] names.
 
 ## Constants
 

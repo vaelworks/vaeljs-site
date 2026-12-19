@@ -1,9 +1,9 @@
 ---
 title: "Node.js Compatibility Matrix"
-description: VaelJS alpha.20 ships 54 node:* modules across both vjs and native vjs-lite, default Web globals, opt-in Node globals, WinterTC "vael" conditions, and measured Top-100/500/1000 npm scorecards.
+description: VaelJS alpha.24 ships 54 node:* modules across both vjs and native vjs-lite, default Web globals including URLPattern, ReadableStreamBYOBRequest, and WebSocket, opt-in Node globals, WinterTC "vael" conditions, and measured Top-5000 npm compatibility.
 ---
 
-VaelJS provides an **opt-outable automation and npm interoperability layer**, not a drop-in Node.js clone. This reference describes **`v0.0.0-alpha.20`**. Built-in `node:*` networking, QUIC, SQLite, FFI, and REPL modules are native-only; the browser Wasm playground disables `node-compat` and ships 35 `vael:*` modules.
+VaelJS provides an **opt-outable automation and npm interoperability layer**, not a drop-in Node.js clone. This reference describes **`v0.0.0-alpha.24`**. Built-in `node:*` networking, QUIC, SQLite, FFI, and REPL modules are native-only; the browser Wasm playground disables `node-compat` and ships 36 `vael:*` modules.
 
 ## Opt-In Node Globals
 
@@ -13,9 +13,10 @@ VaelJS provides an **opt-outable automation and npm interoperability layer**, no
 |-----------------------------|---------------------------------------------------------------------------------------------------------------|
 | Fetch                       | Streaming WHATWG `fetch`, `Headers`, `Request`, `Response`                                                    |
 | Crypto                      | `crypto`, `Crypto`, `SubtleCrypto`, `CryptoKey`                                                               |
-| Text & URL                  | `TextEncoder`, `TextDecoder`, `atob`, `btoa`, `URL`, `URLSearchParams`                                        |
+| Text & URL                  | `TextEncoder`, `TextDecoder`, `atob`, `btoa`, `URL`, `URLSearchParams`, `URLPattern`                           |
 | Binary & forms              | `Blob`, `File`, `FormData`                                                                                    |
-| Streams                     | WHATWG readable, writable, transform streams and associated classes                                           |
+| Streams                     | WHATWG readable, writable, transform streams and associated classes, including `ReadableStreamBYOBRequest`   |
+| WebSocket                   | WHATWG `WebSocket` client global (RFC 6455)                                                                   |
 | Events                      | `Event`, `CustomEvent`, `EventTarget`, `AbortController`, `AbortSignal`, `DOMException`                       |
 | Structured data & messaging | `structuredClone`, `MessageChannel`, `MessagePort`, `BroadcastChannel` (`Worker` stays module-only)           |
 | Scheduling & performance    | `queueMicrotask`, `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, `performance`, `Performance*` |
@@ -24,7 +25,7 @@ Lite timers require the `timers` feature. **Global `fetch` permits loopback/priv
 
 ## `wasm32` and engine internals
 
-The Wasm playground artifact (rebuilt at `v0.0.0-alpha.20` with `vaeljs-rquickjs-core@0.0.0-alpha.0`) ships **35 `vael:*` modules**, with no `node:*` modules or Web global expansion (while `vaeljs-lite-core` `wasm32` builds with `node-compat` enabled include `node:sea` and standalone native `URL` / `URLSearchParams`).
+The Wasm playground artifact (rebuilt at `v0.0.0-alpha.24` with `vaeljs-rquickjs-core@0.0.0-alpha.0`) ships **36 `vael:*` modules**, with no `node:*` modules or Web global expansion (while `vaeljs-lite-core` `wasm32` builds with `node-compat` enabled include `node:sea` and standalone native `URL` / `URLSearchParams`).
 
 `globalThis.Deno` and `globalThis.__bootstrap` remain hidden on V8; private engine ops are not public APIs.
 
@@ -48,6 +49,15 @@ The audit universe covers the 72 Node.js 22/24 built-in specifiers (including 14
 5. **Lite profile boundaries remain:** Default QuickJS uses a zero-Tokio `HostReactor`, worker pool, and timer queue—now powering zero-Tokio `node:net`, `node:tls`, `node:dns`, `node:dns/promises`, `node:http`, `node:https`, `node:http2` (`simoom-h2 0.2.0` client + server), `node:quic` (`quinn-proto`), `node:dgram`, `node:sqlite` (`vaeljs-sqlite`), `node:ffi` (`vaeljs-ffi`), `node:repl`, and `node:sea` (`54` modules; `52` without `timers`). Worker threads are real OS threads on both engines.
 6. **Opt-outable compatibility:** `node-compat` is default-on on native builds; `--no-node-compat` disables `node:*` modules, Node globals, npm CJS, and extra WinterCG globals while keeping native `TextEncoder`, `TextDecoder`, `URL` / `URLSearchParams`, and the WebCrypto subset. HTTP/2 wire transport (`node-http2`), QUIC (`node-quic`), SQLite (`node-sqlite`), and FFI (`node-ffi`) sit behind default-on features that can be omitted with `--no-default-features`.
 
+## Top-5,000 npm Compatibility (`v0.0.0-alpha.24`)
+
+Measured on the Top-5,000 npm corpus (3,834 packages) with default npm `peerDependencies` auto-install (`--no-peer` opts out):
+
+| Runtime | Raw | Excluding native addons |
+| --- | ---: | ---: |
+| `vjs` | **96.48%** (3,699 / 3,834) | **97.88%** |
+| `vjs-lite` | **95.75%** (3,671 / 3,834) | **97.14%** |
+
 ## Top-1000 npm Compatibility Scorecard (`v0.0.0-alpha.16` Baseline)
 
 Last measured release-binary sweep with `--node-globals` (`v0.0.0-alpha.16`, manual sweep, **not a push or release gate**, and not a claim of complete application compatibility beyond the tested entrypoints):
@@ -62,9 +72,9 @@ Compared with `v0.0.0-alpha.14` (`100/100` / `90/100`, `441/500` / `425/500`, `8
 
 ## Live Node.js & WPT Conformance Scorecard
 
-The upstream Node adapter (`eng/node-compat/adapt.mjs`, `tests/node_compat/`) records passing checks across both engines; it is a selected upstream corpus, not the entire Node test suite. Pinned sources and policy divergences live in [`tests/node_compat/`](https://github.com/vaelworks/vaeljs/tree/v0.0.0-alpha.20/tests/node_compat).
+The upstream Node adapter (`eng/node-compat/adapt.mjs`, `tests/node_compat/`) records passing checks across both engines; it is a selected upstream corpus, not the entire Node test suite. Pinned sources and policy divergences live in [`tests/node_compat/`](https://github.com/vaelworks/vaeljs/tree/v0.0.0-alpha.24/tests/node_compat).
 
-## Shipped `node:*` Modules in `v0.0.0-alpha.20` (54 `vjs` / 54 `vjs-lite`; 0 `wasm32` playground)
+## Shipped `node:*` Modules in `v0.0.0-alpha.24` (54 `vjs` / 54 `vjs-lite`; 0 `wasm32` playground)
 
 | Module                                                           | `vjs`           | Native `vjs-lite` | Scope / limits                                                                |
 |------------------------------------------------------------------|-----------------|-------------------|-------------------------------------------------------------------------------|
