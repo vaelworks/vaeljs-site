@@ -192,6 +192,8 @@ export default defineConfig({
             { label: "SSH Automation, Agents & SFTP", slug: "guides/ssh-automation" },
             { label: "Automation Recipes", slug: "guides/automation" },
             { label: "Go-Style WebApps", slug: "guides/webapps" },
+            { label: "Permissions", slug: "guides/permissions" },
+            { label: "CA Certificates", slug: "guides/ca-certificates" },
             { label: "Publishing JSR Packages for VaelJS", slug: "guides/jsr-publishing" },
             { label: "Embedding vaeljs-lite", slug: "guides/embedding-vaeljs-lite" },
           ],

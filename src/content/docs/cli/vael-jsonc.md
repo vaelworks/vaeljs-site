@@ -67,6 +67,7 @@ In each directory `vael.jsonc` is checked first, then `vael.json`. A nearer `vae
 | `compat` | No | Optional runtime compatibility defaults (`v0.0.0-alpha.16`): boolean `nodeCompat`, `nodeGlobals`, and `npmCjs`. Workspace members overlay individual keys; overridden by `VAELJS_NODE_GLOBALS` and CLI flags (`--no-config` skips discovery). |
 | `include` / `exclude` | No | Arrays of up to 256 relative glob strings (syntax-checked only; not applied at runtime). |
 | `db` | No | Non-secret database and migration metadata (`driver`, `host`, `port`, `database`, `user`, `passwordEnv`, `tls`, `tlsMode`, `caFile`, `migrationsDir`, `table`, `schema`, `module`, `managedObjects`, `lockTimeoutMs`, `baselineVersion`, `bindings`). Plaintext `password`, `url`, and inline URL credentials are rejected (`SecretInManifest`). |
+| `permissions` | No | Strict runtime-permission block: optional `allow` / `deny` arrays of `{ domain, verbs?, target? }` rules. See [Permissions](#permissions) below and the full [Permissions guide](/guides/permissions/). |
 
 ### JSONC Dialect Bounds
 
@@ -87,6 +88,36 @@ When running a local file, `vjs` and `vjs-lite` search upward from the entry fil
 - Only local `file:` modules consult `vael.jsonc` `imports` and `workspaces`. Remote (`https:`, `jsr:`) referrers cannot use a local manifest to access local files.
 - `vael:*` and `node:*` specifiers are never intercepted by `imports` maps.
 - In both `vjs` and `vjs-lite` (since `0.0.0-alpha.1`), ancestor `vael.jsonc` bare `imports` maps resolve `npm:`, `jsr:`, `gh:`/`github:`, and `https:` targets. Remote targets (`https:`, `gh:`/`github:`, `jsr:`) and online `npm:` fetches require `--allow-remote` or `VAELJS_ALLOW_REMOTE=1`, while `npm:` resolution respects `--offline`, `--frozen-lockfile`, and `--no-npm`.
+
+## Permissions
+
+The optional `permissions` block declares runtime permission rules for local runs of this project. It is an object with only `allow` and `deny` keys; each is an array of rule objects with a required `domain` (`fs`, `env`, `net`, `run`, `ffi`, `native`, or `sys`), optional `verbs` (non-empty array of verb names for that domain; omitted = all verbs in the domain), and optional `target` (one selector such as `tree:./data` or `key:APP_MODE`; omitted = any target). Unknown keys are rejected, and relative selectors resolve against the manifest's directory.
+
+```jsonc
+{
+  "name": "@acme/report-tool",
+  "permissions": {
+    "allow": [
+      { "domain": "env", "verbs": ["read"], "target": "glob:APP_*" },
+      { "domain": "fs", "verbs": ["read"], "target": "tree:./data" },
+      { "domain": "fs", "verbs": ["write"], "target": "tree:./out" },
+      { "domain": "net", "verbs": ["connect"], "target": "host:api.example.com:443" }
+    ],
+    "deny": [
+      { "domain": "env", "verbs": ["read"], "target": "key:APP_TOKEN" },
+      { "domain": "run" }
+    ]
+  }
+}
+```
+
+Composition rules (full details in the [Permissions guide](/guides/permissions/)):
+
+- **Denies always win**, from every layer.
+- **Omitted `allow`** means no ceiling and no grants — only `deny` applies. **Explicit `"allow": []`** caps everything at none.
+- For local CLI runs, manifest `allow` rules **grant** when the launcher supplied no positive allow rules of its own (CLI `--allow-*`, `VAELJS_ALLOW_*`, `--allow-all`); when explicit launcher allows are present, manifest allows are an intersecting ceiling that can only narrow them. Multiple manifest layers (workspace root + member) always intersect — a member can never widen the root.
+- A manifest may **deny** `native` but may not **grant** it; a `native` allow entry is a parse error.
+- `--only-explicit` and remote entry URLs skip manifest permissions entirely.
 
 ## Tasks (`v0.0.0-alpha.12`+)
 

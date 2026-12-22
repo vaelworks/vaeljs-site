@@ -274,6 +274,20 @@ vjs db migrate <subcommand> [options]
 | `--no-node-compat`                    | Both     | Disable `node:*` modules, Node globals, npm CommonJS, and extra WinterCG globals while keeping native `TextEncoder`, `TextDecoder`, `URL`/`URLSearchParams`, and the WebCrypto subset. |
 | `--node-globals`                      | Both     | Add `global`, `process`, `Buffer`, `setImmediate`, and `clearImmediate`. Default `off`; Web globals are already enabled. Cannot be combined with `--no-node-compat`. |
 | `--no-node-globals`                   | Both     | Force the five Node-specific globals off, overriding `VAELJS_NODE_GLOBALS`; Web globals remain enabled. Cannot be combined with `--node-globals`.                    |
+| `--only-explicit`                     | Both     | Use only CLI permission flags: ignore `VAELJS_*` permission env vars and `vael.jsonc` `permissions` (`VAELJS_POLICY` ignored; an explicit CLI `--policy` is kept). The console/entry-file baseline still applies underneath unless denied. See [Permissions](/guides/permissions/). |
+| `--allow-all` / `--deny-all`          | Both     | Grant / veto every permission domain. Denies always win. `--allow-all` keeps `--allow-native`, `--allow-remote`, and `--allow-scripts` as separate gates. See [Permissions](/guides/permissions/). |
+| `--allow-fs` / `--deny-fs`            | Both     | Filesystem rules: verbs `read,list,write,remove,metadata,link,watch`; selectors `path:`, `tree:`, `vpath:`, `vtree:`, `npm:`, `npm-tree:`. |
+| `--allow-env` / `--deny-env`          | Both     | Environment rules: verbs `read,list,write,remove` (`read` includes `list`); selectors `key:`, `glob:`. |
+| `--allow-net` / `--deny-net`          | Both     | Network rules: verbs `dns,connect,listen,accept,send,receive,ipc`; selectors `name:`, `host:`, `cidr:`, `ipc:`. |
+| `--allow-run` / `--deny-run`          | Both     | Process/worker rules: verbs `spawn,shell,kill,worker`; selectors `bin:`, `pid:`, `entry:`. |
+| `--allow-ffi` / `--deny-ffi`          | Both     | FFI rules: verbs `open,symbol,call,callback,memory`; selectors `lib:`, `image:self`, `image:raw`. |
+| `--allow-native=<verbs>@addon:<file>` | Both     | Scoped native-addon rule: verb `load`, selector `addon:<path>.node`. Also flips the bare `--allow-native` host switch; `vjs-lite` cannot load addons. |
+| `--deny-native`                       | Both     | Veto native addon loading (bare form = all native verbs/targets). |
+| `--allow-sys` / `--deny-sys`          | Both     | System rules: verbs `read,write,control,stdin,stdout,stderr,vm,host`; selectors `resource:<name>`, `op:<specifier>#<export>`. |
+| `--policy=<file>`                     | Both     | Trusted JS policy script run in an isolated policy VM (≤256 KiB; may be given once). See [Permissions](/guides/permissions/#--policyfile--vaeljs_policy-the-isolated-policy-vm). |
+| `--use-bundled-ca`                    | Both     | Bundled Mozilla root store (the default). See [CA Certificates](/guides/ca-certificates/). |
+| `--use-system-ca`                     | Both     | First usable OS CA bundle file (Linux/BSD). Fails at startup on macOS/Windows. See [CA Certificates](/guides/ca-certificates/). |
+| `--use-openssl-ca`                    | Both     | Pure-Rust OpenSSL locations: honors `SSL_CERT_FILE` / `SSL_CERT_DIR` without linking OpenSSL. See [CA Certificates](/guides/ca-certificates/). |
 | `--allow-remote`                      | Both     | Enable `https:`, `gh:`, `github:`, `jsr:`, and network `npm:` fetches.                                                                                               |
 | `--no-allow-remote`                   | Both     | Force remote loading off, overriding `VAELJS_ALLOW_REMOTE`.                                                                                                          |
 | `--frozen-lockfile`                   | Both     | Refuse any `npm:` or `package.json` resolution not pinned in `vael.lock`.                                                                                            |
@@ -286,9 +300,43 @@ vjs db migrate <subcommand> [options]
 | `-V`, `--version`                     | Both     | Print `<name> <version>` (e.g., `vjs 0.0.0-alpha.24`).                                                                                                               |
 | `--`                                  | Both     | End option parsing so a file or glob starting with `-` can be passed.                                                                                                |
 
+## Permissions
+
+Runtime runs are **deny-by-default**: with no permission flags, `VAELJS_*` permission variables, or `vael.jsonc` `permissions`, only console output (`sys:stdout,stderr@resource:stdio`) and reading the entry file itself are granted. Full reference — every domain, verb, and selector, precedence, `vael.jsonc` blocks, policy scripts, the `Vael.permissions` runtime API, and recipes — is in [Permissions](/guides/permissions/).
+
+Flag grammar (repeatable; invalid flags exit `2` at startup):
+
+```sh
+--allow-<domain>                                  # all verbs, all targets
+--allow-<domain>=<verb>[,<verb>|*]                # chosen verbs, all targets
+--allow-<domain>=<verb>[,<verb>]@<kind>:<payload> # chosen verbs, one selector
+--deny-<domain>[=<verb>[,<verb>]@<kind>:<payload>] # veto; denies always win
+--allow-all | --deny-all                         # every domain at once
+--only-explicit                                  # ignore VAELJS_* env + vael.jsonc permissions
+--policy=<file>                                  # isolated policy VM script (see VAELJS_POLICY)
+```
+
+Examples: `--allow-env=read@glob:APP_*`, `--deny-fs=write@path:./secret`, `--deny-sys=stdout,stderr`, `--allow-net=connect@host:api.example.com:443`, `--allow-run=spawn@bin:/usr/bin/git`.
+
+## CA Certificates (CA Root Stores)
+
+One process-wide TLS root store is resolved at startup for `fetch()`, `vael:fetch`, `node:https`/`node:tls`/`node:http2`, `vael:s3`, remote/package HTTPS, and the other TLS consumers. The **last** `--use-*-ca` flag wins; extra anchors from `VAEL_EXTRA_CA_CERTS` / `NODE_EXTRA_CA_CERTS` / `SSL_CERT_FILE` are appended on top. Full precedence, formats, limits, and platform recipes are in [CA Certificates](/guides/ca-certificates/).
+
+| Flag | Base store |
+| --- | --- |
+| `--use-bundled-ca` (default) | Bundled Mozilla roots (`webpki-roots`), every platform. |
+| `--use-system-ca` | First usable OS CA bundle file (Linux/BSD paths; never unioned). Startup error on macOS/Windows. |
+| `--use-openssl-ca` | Pure-Rust OpenSSL locations: `$SSL_CERT_FILE` else standard bundle paths, plus `$SSL_CERT_DIR` else standard cert directories. No OpenSSL library is linked. |
+
+```sh
+VAEL_EXTRA_CA_CERTS=/etc/pki/tls/certs/corp-ca.pem vjs internal-api.vts
+vjs --use-system-ca internal-api.vts        # Linux/BSD
+SSL_CERT_FILE=/etc/ssl/cert.pem vjs --use-openssl-ca internal-api.vts
+```
+
 ## Environment Variables
 
-Both `vjs` and `vjs-lite` check `VAELJS_ALLOW_REMOTE` and `VAELJS_NODE_GLOBALS`, and `vjs db migrate` checks `VAELJS_DB_*` / `DATABASE_URL`:
+Both `vjs` and `vjs-lite` check `VAELJS_ALLOW_REMOTE` and `VAELJS_NODE_GLOBALS`, `vjs db migrate` checks `VAELJS_DB_*` / `DATABASE_URL`, and runtime runs check the permission and CA variables below:
 
 | Variable                                                                                                                              | Accepted Values                                        | Behavior                                                                                                                                                                                                                                   |
 |---------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -298,6 +346,13 @@ Both `vjs` and `vjs-lite` check `VAELJS_ALLOW_REMOTE` and `VAELJS_NODE_GLOBALS`,
 | `VAELJS_DB_DRIVER`, `VAELJS_DB_HOST`, `VAELJS_DB_PORT`, `VAELJS_DB_NAME`, `VAELJS_DB_USER`, `VAELJS_DB_PASSWORD`                      | Driver / connection overrides                          | Override `vael.jsonc` `"db"` connection fields for `vjs db migrate` (`VAELJS_DB_PASSWORD` supplies the password without argv exposure).                                                                                                    |
 | `VAELJS_DB_TLS`, `VAELJS_DB_TLS_MODE`, `VAELJS_DB_CA_FILE`                                                                            | Boolean / `verifyFull \| insecure \| plaintext` / path | Override TLS settings for `vjs db migrate`.                                                                                                                                                                                                |
 | `VAELJS_DB_DIR`, `VAELJS_DB_TABLE`, `VAELJS_DB_SCHEMA`, `VAELJS_DB_MODULE`, `VAELJS_DB_LOCK_TIMEOUT_MS`, `VAELJS_DB_BASELINE_VERSION` | Path / identifiers / integers                          | Override migration directory and ledger options for `vjs db migrate`.                                                                                                                                                                      |
+| `VAELJS_ALLOW_ALL`, `VAELJS_DENY_ALL`                                                                                                 | `1`/`true` on; `0`/`false`/empty ignored                 | Mirror `--allow-all` / `--deny-all`; other values are a startup error. See [Permissions](/guides/permissions/).                                                                                                                               |
+| `VAELJS_ALLOW_<DOMAIN>`, `VAELJS_DENY_<DOMAIN>` (`FS ENV NET RUN FFI NATIVE SYS`)                                                    | `1`/`true` = bare domain rule; else `;`/newline-separated rule bodies (e.g. `read@key:FOO`) | Mirror `--allow-<domain>` / `--deny-<domain>`. Empty/`0`/`false` ignored.                                                                                                                                                                      |
+| `VAELJS_PERMISSIONS`                                                                                                                   | Whitespace-separated complete `--allow-*`/`--deny-*` flags | Combined permission layer, unioned with CLI flags (denies still win).                                                                                                                                                                          |
+| `VAELJS_POLICY`                                                                                                                        | Non-empty local policy-script path                       | Mirror of `--policy=<file>`; an explicit CLI `--policy` overrides it entirely, and `--only-explicit` ignores it.                                                                                                                               |
+| `VAELJS_EXTRA_CA_CERTS`, `NODE_EXTRA_CA_CERTS`                                                                                         | Path to a PEM bundle (single raw DER also accepted)      | Extra trust anchors appended to the active base store (in that order, then `SSL_CERT_FILE` when not the OpenSSL primary). Strict: missing/oversized/cert-free fails startup; symlinks rejected. See [CA Certificates](/guides/ca-certificates/). |
+| `SSL_CERT_FILE`                                                                                                                        | Path to a PEM bundle                                     | Primary bundle in `--use-openssl-ca` mode (strict); appended extra in bundled/system modes. Regular-file symlinks followed.                                                                                                                      |
+| `SSL_CERT_DIR`                                                                                                                         | Path to a certificate directory                          | Only in `--use-openssl-ca` mode: that directory only; unreadable explicit directory is a startup error.                                                                                                                                          |
 
 ## Exit Codes
 
