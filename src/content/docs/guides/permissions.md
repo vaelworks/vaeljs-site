@@ -183,7 +183,7 @@ vjs --allow-native=load@addon:./addons/fast.node app.vts
 ```
 
 The exact bare spelling `--allow-native` is a separate host switch (see
-[`--allow-all`](#--allow-all--deny-all) below), and the scoped
+[`--allow-all`](#--allow-all----deny-all) below), and the scoped
 `--allow-native=...` form also flips that host switch. `vjs-lite` cannot load
 native addons at all (`ERR_NATIVE_UNSUPPORTED_ENGINE`).
 

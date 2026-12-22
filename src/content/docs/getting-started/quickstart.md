@@ -5,6 +5,18 @@ description: Run your first TypeScript script, execute tests with vael:test, emi
 
 VaelJS executes ECMAScript modules (`.js`, `.mjs`, `.vjs`) and erasable TypeScript (`.ts`, `.mts`, `.vts`) directly with no build or bundling step. `.vjs` and `.vts` are unconditionally ESM. Declaration files (`.d.ts`, `.d.mts`, `.d.vts`, `.d.cts`) are rejected.
 
+:::note[Deny-by-default permissions]
+Runtime runs are **deny-by-default**: with no permission flags, `VAELJS_*` permission variables, or `vael.jsonc` `permissions`, only console output and reading the entry file itself are granted. Importing another local file, reading the filesystem or environment, or using the network needs an explicit grant. Grant only what the script needs:
+
+```sh
+vjs --allow-env=read@key:MY_VAR ./script.ts        # read one environment variable
+vjs --allow-fs=read@tree:. ./script.ts             # read files under the working tree
+vjs --allow-all ./script.ts                        # trusted local scripts only
+```
+
+The examples below need no grant (entry file plus console output). Full reference: [Permissions](/guides/permissions/).
+:::
+
 ## 1. Run Your First TypeScript Script
 
 Create `hello.ts` using standard erasable TypeScript syntax and canonical `vael:*` imports:

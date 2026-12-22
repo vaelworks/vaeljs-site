@@ -1,6 +1,6 @@
 ---
 title: Commands & Flags
-description: Exact CLI reference for vjs and vjs-lite subcommands (run, eval, add, install, tasks, test, types, repl, lsp, and vjs db migrate), flags including --node-globals, import attributes, environment variables, secret hygiene, exit codes, and argv[0] behavior.
+description: Exact CLI reference for vjs and vjs-lite subcommands (run, eval, add, install, remove, outdated, audit, dedupe, prune, link, unlink, tasks, test, types, repl, lsp, and vjs db migrate), flags including --node-globals, --env-file, import attributes, environment variables, secret hygiene, exit codes, and argv[0] behavior.
 ---
 
 Both **`vjs`** and **`vjs-lite`** execute ECMAScript modules (`.js`, `.mjs`, `.vjs`, extensionless) and erasable TypeScript (`.ts`, `.mts`, `.vts`), evaluate inline code, add and install packages, run `vael.jsonc` / `vael.json` / `package.json` tasks, run isolated test suites, emit `.d.ts` declarations, and start an interactive REPL with `repl` (also with no arguments on a terminal). Since `v0.0.0-alpha.13`, both also support ES2025 `import ... with { type: "json" | "text" | "bytes" }` and opt-in Node globals via `--node-globals`. `.vjs` and `.vts` are unconditionally ESM. `.d.vts` is rejected. `vjs` also provides the **`lsp`** Language Server Protocol subcommand and **`db migrate`** SQL migration CLI. `vjs-lite` reserves `lsp` and `db` and exits `2` if you invoke them.
@@ -17,7 +17,7 @@ vjs-lite [KEY=VALUE...] [options] <file-or-url> [args...]
 - Arguments after `<file-or-url>` are forwarded literally to the script (`process.argv` / `vael:os/proc`) instead of being parsed as CLI flags (`v0.0.0-alpha.16`+).
 - Use `--` before a filename that starts with `-` (e.g., `vjs -- -script.ts`). A `KEY=VALUE` token after `--` is a filename, not an assignment.
 - `vjs` treats `https://`, `http://`, `gh:`, and `github:` inputs as URLs; `vjs-lite` treats `https://`, `http://`, `gh:`, `github:`, and `jsr:` inputs as URLs (gated by `--allow-remote` or `VAELJS_ALLOW_REMOTE`, with plaintext `http://` always rejected by the loader). Package-form `github:` / `gh:` (no file path) is not a URL. It is an `add` specifier. See [npm & Remote Loading](/cli/npm-and-remote/).
-- A token that is a reserved subcommand (`test`, `types`, `tasks`, `add`, `install`, `repl`, `lsp`, `db`) is never a file. Run a file of that name with `vjs -- <file>` or `vjs ./<file>`.
+- A token that is a reserved subcommand (`test`, `types`, `tasks`, `add`, `a`, `install`, `i`, `remove`, `rm`, `outdated`, `audit`, `dedupe`, `prune`, `link`, `unlink`, `repl`, `lsp`, `db`) is never a file. Run a file of that name with `vjs -- <file>` or `vjs ./<file>`. There is no `update` subcommand; use `install` to cache declared dependencies, or `add`/`remove`/`dedupe` to change `vael.lock`.
 - An existing regular file beats a task of the same name. A path-shaped token (`/`, `\`, a leading `.`, or a `.js` / `.mjs` / `.vjs` / `.ts` / `.mts` / `.vts` suffix) never consults the task map.
 - Calling `vjs` or `vjs-lite` with no arguments starts the interactive REPL on a terminal, and prints an error and exits with code `2` when not connected to a terminal.
 
@@ -49,8 +49,12 @@ vjs [KEY=VALUE...] [options] --eval=<code>
 ```
 
 ```sh
-vjs MY_VAR="test" -e "import { get } from 'vael:os/env'; console.log(get('MY_VAR'));"
+vjs MY_VAR=test --allow-env=read@key:MY_VAR -e "import { get } from 'vael:os/env'; console.log(get('MY_VAR'));"
+vjs-lite MY_VAR=test --allow-env=read@key:MY_VAR -e "import { get } from 'vael:os/env'; console.log(get('MY_VAR'));"
+# prints: test
 ```
+
+The inline assignment sets the variable, but deny-by-default still requires a grant to read it back with `vael:os/env`: without `--allow-env=read@key:MY_VAR` (or `--allow-all` for trusted code) both engines fail with `Permission denied: env:read`.
 
 - The code is loaded as `[eval].vts` in the working directory, so erasable TypeScript annotations run. Relative imports and `vael.jsonc` / `package.json` discovery start there.
 - `-e` / `--eval` may appear once. A missing value, a second eval, or a non-UTF-8 value exits `2` (`` `-e`/`--eval` requires code ``, `` `-e`/`--eval` cannot be specified more than once ``, or `--eval code must be valid UTF-8`).
@@ -62,7 +66,21 @@ A leading token whose key matches `[A-Za-z_][A-Za-z0-9_]*` and that contains `=`
 
 Assignments may sit among leading options, before a file, before `-e`, or before a subcommand (`vjs --no-config MY_VAR=hello -e "1"` and `vjs MY_VAR=hello ./script.vjs` both apply). Leading `KEY=VALUE` is applied for file execution, `-e`/`--eval`, `test`, `lsp`, `db`, and task runs (`vjs tasks <name>` or shorthand). It is ignored by `add`, `install`, bare `tasks`, `--help`, and `--version`. `types` rejects the assignment and exits `2`, except `types --help`, which ignores it. `db` help pages also ignore assignments and do not change the process environment. `vjs tasks KEY=VALUE` with no task name exits `2` (`KEY=VALUE requires a task name`).
 
-### Add a package (`add`)
+#### Env files (`--env-file` / `--env-file-if-exists`)
+
+```sh
+vjs --env-file ./.env ./script.vts
+vjs --env-file=./.env.secret? ./script.vts          # trailing ? makes the file optional
+vjs --env-file-if-exists ./.env.local ./script.vts  # same, spelled out; repeatable
+```
+
+- `--env-file <path>` and `--env-file=<path>` load dotenv variables before the entry file, `-e` code, or subcommand runs. The flag is repeatable; when several files set the same key, the later file wins.
+- Precedence: inline `KEY=VALUE` > existing process environment > `--env-file` files. A variable the process already has is not overwritten by an env file.
+- A missing required `--env-file` exits `2` at startup. A trailing `?` on the `--env-file` path (e.g. `./.env.secret?`) makes that file optional; only one trailing `?` is stripped. `--env-file-if-exists <path>` is optional without the `?`, and keeps a trailing `?` as part of the literal filename.
+- `--env-file` and `--env-file-if-exists` are startup-only prefix flags: they must appear before the file, `-e` code, or subcommand. `types` and `tasks` reject them.
+- Loading a file does not grant guest access: reading a loaded variable with `vael:os/env` still needs `--allow-env=read@key:<NAME>` (or `--allow-all`). See [Permissions](/guides/permissions/).
+
+### Add a package (`add`, alias `a`)
 
 :::note[Both binaries (`v0.0.0-alpha.12`+)]
 `vjs add` and `vjs-lite add` require a build with the `npm` feature (the default release binaries).
@@ -94,14 +112,16 @@ Manifest priority, after `--config`: an existing `vael.jsonc` wins, then `vael.j
 
 `--frozen-lockfile` and `--no-config` are rejected (`` `add` updates vael.lock; --frozen-lockfile is only valid on install ``, `` `add` requires a manifest target ``). `--no-npm` is rejected. At least one specifier is required.
 
-### Install declared dependencies (`install`)
+`a` is an alias for `add` (`vjs a zod`).
+
+### Install declared dependencies (`install`, alias `i`)
 
 ```sh
 vjs install [options]
 vjs-lite install [options]
 ```
 
-`install` caches what the manifest already declares. It does not take package arguments, does not write the manifest, and does not prune `vael.lock`.
+`install` caches what the manifest already declares. It does not take package arguments, does not write the manifest, and does not prune `vael.lock`. `i` is an alias for `install` (`vjs i`).
 
 `vjs` prints:
 
@@ -136,6 +156,118 @@ Help lines for both subcommands also use the running binary's name.
 
 After a successful `add` or `install`, a later `vjs main.ts` loads the pinned `npm:`, `jsr:`, and package-form `github:` imports from the CAS with no `--allow-remote` and no network.
 
+### Remove a package (`remove`, alias `rm`)
+
+```sh
+vjs remove [options] <package>...
+vjs-lite remove [options] <package>...
+vjs rm <package>...
+```
+
+`remove` deletes packages from the manifest and rewrites `vael.lock` from what remains, so orphaned transitive dependencies and orphaned auto-installed `peerDependencies` are pruned, while peers still needed by another remaining package, or explicitly declared, are kept. Each package may be an import key or package name (`lodash`, `@scope/pkg`), an `npm:` specifier, a `jsr:` specifier, or a `github:` specifier. Nothing creates `node_modules`.
+
+| `remove` option   | Behavior                                                                                                           |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
+| `--config <path>` | Edit this `vael.jsonc`, `vael.json`, or `package.json`.                                                            |
+| `--offline`       | Use only `vael.lock` and the CAS.                                                                                  |
+| `--no-peer`       | Do not auto-install missing required `peerDependencies` of the remaining packages.                                   |
+| `-h`, `--help`    | Print `remove` help.                                                                                                 |
+
+### Check for outdated packages (`outdated`)
+
+```sh
+vjs outdated [options]
+vjs-lite outdated [options]
+```
+
+`outdated` reports only declared packages whose locked version differs from the highest version satisfying the declared range (`wanted`) or from the registry `latest` dist-tag. JSR packages are checked against JSR metadata. It writes nothing (checking, not rewriting `vael.lock`): exit `0` when every package is up to date, `1` when outdated packages exist.
+
+| `outdated` option | Behavior                                                                                                           |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
+| `--config <path>` | Read this `vael.jsonc`, `vael.json`, or `package.json`.                                                            |
+| `--json`          | Print a JSON array.                                                                                                  |
+| `--offline`       | Use only `vael.lock` and the CAS.                                                                                    |
+| `-h`, `--help`    | Print `outdated` help.                                                                                               |
+
+### Audit locked packages (`audit`)
+
+```sh
+vjs audit [options]
+vjs-lite audit [options]
+```
+
+`audit` checks locked packages for known vulnerabilities. It writes nothing. Exit `1` when any vulnerability meets or exceeds the audit level, `0` otherwise. No credentials are printed.
+
+| `audit` option           | Behavior                                                                                              |
+|--------------------------|-------------------------------------------------------------------------------------------------------|
+| `--config <path>`        | Read this `vael.jsonc`, `vael.json`, or `package.json`.                                               |
+| `--json`                 | Print JSON.                                                                                             |
+| `--audit-level=<level>`  | Fail at or above `info`, `low`, `moderate`, `high`, or `critical` (default: `low`).                    |
+| `--source=<registry\|osv>` | Advisory source. `registry` (default) POSTs locked versions to the npm registry bulk advisory endpoint; `osv` queries OSV (`VAELJS_OSV_API_URL` overrides the endpoint). |
+| `-h`, `--help`           | Print `audit` help.                                                                                     |
+
+### Dedupe locked versions (`dedupe`)
+
+```sh
+vjs dedupe [options]
+vjs-lite dedupe [options]
+```
+
+`dedupe` re-resolves declarations into a fresh `vael.lock`, collapsing compatible ranges onto a single shared version and pruning unreachable lockfile entries. Unlike `outdated` and `audit`, it rewrites `vael.lock`; the manifest is not modified.
+
+| `dedupe` option   | Behavior                                                                                                           |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
+| `--config <path>` | Read this `vael.jsonc`, `vael.json`, or `package.json`.                                                            |
+| `--offline`       | Use only `vael.lock` and the CAS.                                                                                  |
+| `--no-peer`       | Do not auto-install missing required `peerDependencies`.                                                           |
+| `--dry-run`       | Report duplicates that would be removed without writing `vael.lock`.                                               |
+| `-h`, `--help`    | Print `dedupe` help.                                                                                                 |
+
+### Prune orphaned lock entries (`prune`)
+
+```sh
+vjs prune [options]
+vjs-lite prune [options]
+```
+
+`prune` removes orphaned entries from `vael.lock` for the current manifest. Only `vael.lock` is rewritten; the manifest is never modified, and no network or cache access is needed (contrast `install`, which caches declared dependencies and does not prune).
+
+| `prune` option    | Behavior                                                                                                           |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
+| `--config <path>` | Read this `vael.jsonc`, `vael.json`, or `package.json`.                                                            |
+| `--dry-run`       | Report entries that would be pruned without writing `vael.lock`.                                                   |
+| `-h`, `--help`    | Print `prune` help.                                                                                                    |
+
+### Link a local package (`link`)
+
+```sh
+vjs link [options]              # register this directory's package
+vjs link [options] <package>... # link registered packages into this project
+vjs-lite link [options] [<package>...]
+```
+
+With no package arguments, `link` reads `package.json` in the working directory, validates its `name`, and registers `name -> this directory` in the global link registry. With package names, each is looked up in the registry, its entry point resolved (`exports`, else `module`, else `main`, else `index.js`), and a `file:` mapping for the bare name written into the project's `vael.jsonc` `imports`, so imports execute the live local files. Nothing creates `node_modules`.
+
+| `link` option     | Behavior                                                                                                           |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
+| `--config <path>` | Edit this `vael.jsonc` or `vael.json` in the consumer project.                                                     |
+| `-h`, `--help`    | Print `link` help.                                                                                                   |
+
+### Unlink a local package (`unlink`)
+
+```sh
+vjs unlink [options]              # unregister this directory's package
+vjs unlink [options] <package>... # unlink packages from this project
+vjs-lite unlink [options] [<package>...]
+```
+
+With no package arguments, `unlink` reads `package.json` in the working directory, validates its `name`, and removes it from the global link registry. With package names, each mapping is removed from the project's `vael.jsonc` `imports`; the global registration is kept. Nothing creates `node_modules`.
+
+| `unlink` option   | Behavior                                                                                                           |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
+| `--config <path>` | Edit this `vael.jsonc` or `vael.json` in the consumer project.                                                     |
+| `-h`, `--help`    | Print `unlink` help.                                                                                                   |
+
 ### Tasks (`tasks`)
 
 ```sh
@@ -163,11 +295,14 @@ Top-level shorthand (`vjs build`, `vjs test:all`) runs the task only when no reg
 ```sh
 vjs test [options] <file-or-glob>...
 vjs-lite test [options] <file-or-glob>...
+vjs test -j 1 --filter smoke "tests/**/*.test.ts"   # serial; only tests whose name contains "smoke"
 ```
 
 - Requires at least one file path or case-sensitive shell-style glob; there is **no** default file discovery.
 - Matching files are sorted and deduplicated, and **each file runs in a fresh runtime**.
 - Options (`--config`, `--no-config`, `--no-node-compat`, `--allow-remote`, `--no-allow-remote`, `--no-npm`, `--no-npm-cjs`, `--frozen-lockfile`, `--offline`) may appear **before or after** `test` in both `vjs` and `vjs-lite`.
+- `-j <N>`, `--jobs <N>`, and `--jobs=<N>` set how many test files run in parallel. The default is automatic (CPU count, capped); `--jobs 1` (or `-j 1`) runs serially in completion order per file. The value must be a positive integer (`>= 1`); zero, negative, or non-integer values exit `2`. The flag may be given only once. `VAELJS_TEST_JOBS=<N>` sets the same default when the flag is omitted (a malformed value is rejected at startup, exit `2`); an explicit `-j`/`--jobs` wins.
+- `--filter <pattern>` and `--filter=<pattern>` run only tests whose name contains `<pattern>` as a substring (quoted globs and substrings both work, e.g. `--filter "clamp bounds"`); non-matching tests are reported as skipped. The flag may be given only once and requires a non-empty substring. Like `--jobs`, it goes after `test` (before `--`).
 - Use `--` to end option parsing before a pattern starting with `-`.
 - A file that registers zero tests, leaves a pending `test("name")`, leaves an unhandled rejection, or leaves unsettled work fails with exit code `1`.
 
@@ -295,9 +430,13 @@ vjs db migrate <subcommand> [options]
 | `--no-npm`                            | Both     | Disable `npm:` specifiers and `package.json` dependency/`#imports` resolution.                                                                                       |
 | `--no-npm-cjs`                        | Both     | Keep `npm:` ESM loading and reject CommonJS package files. Does not unlock user-script `.cjs`. User entrypoints stay strict ESM either way.                          |
 | `--no-peer`                           | Both     | Do not auto-install missing required npm `peerDependencies` (`v0.0.0-alpha.24`+). Auto-install is the default for `add`, `install`, and runtime `npm:` resolution; `types`, `lsp`, `db`, and `tasks` reject the flag. |
+| `-j <N>`, `--jobs <N>`, `--jobs=<N>`    | Both     | `test` only: parallel test-file jobs (positive integer, given once). Default: automatic (CPU count, capped). `--jobs 1` runs serially. `VAELJS_TEST_JOBS` sets the default. See [Run Tests](#run-tests-test). |
+| `--filter <pattern>`, `--filter=<pattern>` | Both  | `test` only: run only tests whose name contains `<pattern>` as a substring (given once, non-empty). See [Run Tests](#run-tests-test).                                       |
+| `--env-file <path>`, `--env-file=<path>` | Both     | Startup-only, repeatable: load dotenv variables (later file wins; precedence inline `KEY=VALUE` > process env > env files). Missing file exits `2`; a trailing `?` (e.g. `./.env.secret?`) makes it optional. Rejected by `types` and `tasks`. See [Env files](#env-files---env-file----env-file-if-exists). |
+| `--env-file-if-exists <path>`, `--env-file-if-exists=<path>` | Both | Startup-only, repeatable: like `--env-file`, but a missing file is skipped (a trailing `?` stays part of the literal filename). See [Env files](#env-files---env-file----env-file-if-exists). |
 | `-e`, `--eval <code>`                 | Both     | Evaluate code instead of a file. See [Inline code](#inline-code--e----eval).                                                                                         |
-| `-h`, `--help`                        | Both     | Print concise help (alone, after `test`, `types`, `tasks`, `add`, `install`, after `lsp` in `vjs`, or after `--allow-remote`). The text links here.                  |
-| `-V`, `--version`                     | Both     | Print `<name> <version>` (e.g., `vjs 0.0.0-alpha.24`).                                                                                                               |
+| `-h`, `--help`                        | Both     | Print concise help (alone, after `test`, `types`, `tasks`, `add`, `install`, `remove`, `outdated`, `audit`, `dedupe`, `prune`, `link`, `unlink`, after `lsp` in `vjs`, or after `--allow-remote`). The text links here. |
+| `-V`, `--version`                     | Both     | Print `<name> <version>` (e.g., `vjs 0.0.0-alpha.28`).                                                                                                               |
 | `--`                                  | Both     | End option parsing so a file or glob starting with `-` can be passed.                                                                                                |
 
 ## Permissions
@@ -346,6 +485,7 @@ Both `vjs` and `vjs-lite` check `VAELJS_ALLOW_REMOTE` and `VAELJS_NODE_GLOBALS`,
 | `VAELJS_DB_DRIVER`, `VAELJS_DB_HOST`, `VAELJS_DB_PORT`, `VAELJS_DB_NAME`, `VAELJS_DB_USER`, `VAELJS_DB_PASSWORD`                      | Driver / connection overrides                          | Override `vael.jsonc` `"db"` connection fields for `vjs db migrate` (`VAELJS_DB_PASSWORD` supplies the password without argv exposure).                                                                                                    |
 | `VAELJS_DB_TLS`, `VAELJS_DB_TLS_MODE`, `VAELJS_DB_CA_FILE`                                                                            | Boolean / `verifyFull \| insecure \| plaintext` / path | Override TLS settings for `vjs db migrate`.                                                                                                                                                                                                |
 | `VAELJS_DB_DIR`, `VAELJS_DB_TABLE`, `VAELJS_DB_SCHEMA`, `VAELJS_DB_MODULE`, `VAELJS_DB_LOCK_TIMEOUT_MS`, `VAELJS_DB_BASELINE_VERSION` | Path / identifiers / integers                          | Override migration directory and ledger options for `vjs db migrate`.                                                                                                                                                                      |
+| `VAELJS_TEST_JOBS`                                                                                                      | Positive integer (`>= 1`)                              | Default parallel test-file jobs for `test` when neither `-j` nor `--jobs` is passed. A malformed value is rejected at startup (exit code `2`). See [Run Tests](#run-tests-test).                                                                |
 | `VAELJS_ALLOW_ALL`, `VAELJS_DENY_ALL`                                                                                                 | `1`/`true` on; `0`/`false`/empty ignored                 | Mirror `--allow-all` / `--deny-all`; other values are a startup error. See [Permissions](/guides/permissions/).                                                                                                                               |
 | `VAELJS_ALLOW_<DOMAIN>`, `VAELJS_DENY_<DOMAIN>` (`FS ENV NET RUN FFI NATIVE SYS`)                                                    | `1`/`true` = bare domain rule; else `;`/newline-separated rule bodies (e.g. `read@key:FOO`) | Mirror `--allow-<domain>` / `--deny-<domain>`. Empty/`0`/`false` ignored.                                                                                                                                                                      |
 | `VAELJS_PERMISSIONS`                                                                                                                   | Whitespace-separated complete `--allow-*`/`--deny-*` flags | Combined permission layer, unioned with CLI flags (denies still win).                                                                                                                                                                          |

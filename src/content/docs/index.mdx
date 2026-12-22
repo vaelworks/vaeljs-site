@@ -1,9 +1,9 @@
 ---
-title: TypeScript for automation, internal apps, and Rust tools
+title: Embeddable JavaScript runtimes for automation
 template: splash
 hero:
-  title: TypeScript for automation, internal apps, and Rust tools
-  tagline: Run the same TypeScript deployment check in a CLI, an internal dashboard, or a Rust tool. Choose VaelJS with V8 for throughput or QuickJS-NG for a smaller binary.
+  title: Embeddable JavaScript runtimes focused on automation and getting stuff done
+  tagline: VaelJS provides embeddable JavaScript and TypeScript runtimes for automation and getting stuff done. Run the same TypeScript deployment check in a CLI, an internal dashboard, or a Rust tool. Choose VaelJS with V8 for throughput or QuickJS-NG for a smaller binary.
   image:
     html: '<picture><source srcset="/images/vaeljs-mascot.webp" type="image/webp" /><img src="/images/vaeljs-mascot.png" alt="" width="437" height="520" decoding="async" /></picture>'
   actions:
@@ -13,6 +13,8 @@ hero:
       link: /playground/
       variant: secondary
 ---
+
+VaelJS is pre-`1.0.0`: breaking changes will be made until `1.0.0`. There are no `.deb` or `.rpm` packages yet; install from the prebuilt archives or build from source (see [Installation](/getting-started/installation/)).
 
 <section class="vael-home-section">
 
@@ -30,7 +32,7 @@ Both run erasable TypeScript directly and share the [`vael:*` standard library](
 
 Import `node:*` modules and [`npm:` packages](/cli/npm-and-remote/) only when you need them. Pin dependencies in `vael.lock` without creating `node_modules`.
 
-**Interactive REPL and OpenTelemetry.** `vjs repl` / `vjs-lite repl` and the opt-in `vael:otel` OTLP/HTTP exporter ship in `v0.0.0-alpha.24`, the default installer version. For `vael:otel`, enable the `vael-otel` Cargo feature in a native build.
+**Interactive REPL and OpenTelemetry.** `vjs repl` / `vjs-lite repl` and the opt-in `vael:otel` OTLP/HTTP exporter ship in the latest release (`v0.0.0-alpha.28` at time of writing; the installer default follows `latest.txt`). For `vael:otel`, enable the `vael-otel` Cargo feature in a native build.
 
 </div>
 </section>
