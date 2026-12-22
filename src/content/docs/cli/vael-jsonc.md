@@ -1,11 +1,11 @@
 ---
-title: vael.jsonc, vael.json & Workspaces
-description: Manifest schema, vael.json and package.json scripts, tasks, strict JSONC dialect, bounded discovery, workspace resolution, and vael.lock v2.
+title: vaeljs.jsonc, vaeljs.json, vael.jsonc, vael.json & Workspaces
+description: Manifest schema, vaeljs.jsonc/vaeljs.json/vael.jsonc/vael.json and package.json scripts, tasks, strict JSONC dialect, bounded discovery, workspace resolution, and vael.lock v2.
 ---
 
-VaelJS projects use **`vael.jsonc`** for package metadata, `imports` maps, and monorepo `workspaces`. Since `v0.0.0-alpha.13`, a plain-JSON **`vael.json`** is accepted with the same schema and no comments. The schema is intentionally strict: unknown keys, duplicate keys, and explicit `null` fields are rejected rather than ignored.
+VaelJS projects use a manifest — **`vaeljs.jsonc`**, **`vaeljs.json`**, **`vael.jsonc`**, or **`vael.json`** — for package metadata, `imports` maps, and monorepo `workspaces`. The `.jsonc` names (`vaeljs.jsonc`, `vael.jsonc`) allow comments and trailing commas; the `.json` names (`vaeljs.json`, `vael.json`) are parsed and edited as strict JSON with the same schema and no comments. The schema is intentionally strict: unknown keys, duplicate keys, and explicit `null` fields are rejected rather than ignored.
 
-In each directory `vael.jsonc` is checked first, then `vael.json`. A nearer `vael.json` still beats a parent `vael.jsonc`. A candidate that exists but is unreadable or malformed fails closed instead of falling back to the other filename or a parent manifest.
+In each directory the manifest filenames are checked in precedence order: `vaeljs.jsonc` > `vaeljs.json` > `vael.jsonc` > `vael.json`. A nearer `vael.json` still beats a parent `vaeljs.jsonc`. A candidate that exists but is unreadable or malformed fails closed instead of falling back to another filename or a parent manifest.
 
 ## Example `vael.jsonc`
 
@@ -71,23 +71,23 @@ In each directory `vael.jsonc` is checked first, then `vael.json`. A nearer `vae
 
 ### JSONC Dialect Bounds
 
-- Supports `//` line comments, `/* ... */` block comments (non-nesting), one trailing comma per object/array, and an optional UTF-8 BOM.
+- The `.jsonc` manifest names (`vaeljs.jsonc`, `vael.jsonc`) support `//` line comments, `/* ... */` block comments (non-nesting), one trailing comma per object/array, and an optional UTF-8 BOM. The `.json` names (`vaeljs.json`, `vael.json`) are strict JSON: no comments, no trailing commas.
 - Maximum file size: **1 MiB** (`1,048,576` bytes); maximum nesting depth: **128**.
 - Duplicate keys are rejected at every object depth.
 
 ## Manifest & Workspace Discovery
 
-When running a local file, `vjs` and `vjs-lite` search upward from the entry file's directory for `vael.jsonc`, then `vael.json` in each directory (bounded to **`MAX_DISCOVERY_DEPTH = 64`** parent directories):
+When running a local file, `vjs` and `vjs-lite` search upward from the entry file's directory for `vaeljs.jsonc`, then `vaeljs.json`, `vael.jsonc`, and `vael.json` in each directory (bounded to **`MAX_DISCOVERY_DEPTH = 64`** parent directories):
 
 1. If a manifest is found and its directory sits inside an enclosing workspace root (`workspaces` non-empty), the workspace resolver loads all members and resolves `@scope/pkg` imports across workspace packages.
-2. Pass `--config <path>` to load an explicit manifest (exits `2` if missing or invalid), or `--no-config` to skip discovery. The name must be `vael.jsonc` or `vael.json`; `add` and `install` also accept `package.json`.
+2. Pass `--config <path>` to load an explicit manifest (exits `2` if missing or invalid), or `--no-config` to skip discovery. The name must be `vaeljs.jsonc`, `vaeljs.json`, `vael.jsonc`, or `vael.json` (`.jsonc` names allow comments/trailing commas; `.json` names are strict JSON); `add` and `install` also accept `package.json`.
 3. In Rust embedding (`Runtime::new()`), automatic discovery is **off**—opt in explicitly with `ImportResolver` (`vaeljs-manifest`).
 
 ### Resolution Boundaries
 
-- Only local `file:` modules consult `vael.jsonc` `imports` and `workspaces`. Remote (`https:`, `jsr:`) referrers cannot use a local manifest to access local files.
+- Only local `file:` modules consult manifest `imports` and `workspaces`. Remote (`https:`, `jsr:`) referrers cannot use a local manifest to access local files.
 - `vael:*` and `node:*` specifiers are never intercepted by `imports` maps.
-- In both `vjs` and `vjs-lite` (since `0.0.0-alpha.1`), ancestor `vael.jsonc` bare `imports` maps resolve `npm:`, `jsr:`, `gh:`/`github:`, and `https:` targets. Remote targets (`https:`, `gh:`/`github:`, `jsr:`) and online `npm:` fetches require `--allow-remote` or `VAELJS_ALLOW_REMOTE=1`, while `npm:` resolution respects `--offline`, `--frozen-lockfile`, and `--no-npm`.
+- In both `vjs` and `vjs-lite` (since `0.0.0-alpha.1`), ancestor manifest bare `imports` maps resolve `npm:`, `jsr:`, `gh:`/`github:`, and `https:` targets. Remote targets (`https:`, `gh:`/`github:`, `jsr:`) and online `npm:` fetches require `--allow-remote` or `VAELJS_ALLOW_REMOTE=1`, while `npm:` resolution respects `--offline`, `--frozen-lockfile`, and `--no-npm`.
 
 ## Permissions
 
@@ -121,7 +121,7 @@ Composition rules (full details in the [Permissions guide](/guides/permissions/)
 
 ## Tasks (`v0.0.0-alpha.12`+)
 
-`vjs tasks` lists tasks from `vael.jsonc` / `vael.json` plus the nearest `package.json` `"scripts"` map. `vjs tasks <name>` (or the optional `vjs tasks run <name>` alias when no file or task named `run` exists) and top-level shorthand (`vjs build`) run. A regular file of that name wins over shorthand. Reserved names run only as `vjs tasks <name>`. A `vael` task wins over a same-named `package.json` script, and a script never shadows a built-in subcommand or a file. Scripts are read as strict JSON (comments and trailing commas are not scripts), a `package.json` over 1 MiB is rejected, and no lifecycle hook is executed. See [Commands & Flags](/cli/commands/#tasks-tasks).
+`vjs tasks` lists tasks from `vaeljs.jsonc` / `vaeljs.json` / `vael.jsonc` / `vael.json` plus the nearest `package.json` `"scripts"` map. `vjs tasks <name>` (or the optional `vjs tasks run <name>` alias when no file or task named `run` exists) and top-level shorthand (`vjs build`) run. A regular file of that name wins over shorthand. Reserved names run only as `vjs tasks <name>`. A `vael` task wins over a same-named `package.json` script, and a script never shadows a built-in subcommand or a file. Scripts are read as strict JSON (comments and trailing commas are not scripts), a `package.json` over 1 MiB is rejected, and no lifecycle hook is executed. See [Commands & Flags](/cli/commands/#tasks-tasks).
 
 | Rule | Limit |
 | --- | --- |
@@ -146,5 +146,5 @@ When `vjs` or `vjs-lite` resolves `npm:` specifiers or `package.json` dependenci
 - Use `--frozen-lockfile` on `install` or on a run to fail if any dependency is missing from `vael.lock` or fails verification. `add` rejects `--frozen-lockfile`.
 
 :::note[Design Specifications]
-For deeper implementation notes, see the [vael.jsonc Manifest Spec](/architecture/vael-jsonc-spec/).
+For deeper implementation notes, see the [vaeljs.jsonc Manifest Spec](/architecture/vael-jsonc-spec/).
 :::

@@ -1,5 +1,5 @@
 ---
-title: vael.jsonc Manifest Spec
+title: vaeljs.jsonc Manifest Spec
 description: Technical specification of vaeljs-manifest — bounded JSONC dialect, field rules, upward discovery, Workspace::load, and reserved keys.
 ---
 
@@ -9,22 +9,22 @@ The format is inspired by Deno's `deno.json`, not compatible with it: unknown ke
 
 ## File Discovery & Boundaries
 
-- **Conventional filenames:** `vael.jsonc` (`MANIFEST_FILE_NAME`), then `vael.json` (`MANIFEST_JSON_FILE_NAME`), in each directory. `vael.json` is plain JSON with the same schema and no comments; an existing file is edited in place and must stay valid JSON.
-- **Bounded upward discovery:** `discover_manifest` searches upward from the entry file's directory up to `MAX_DISCOVERY_DEPTH = 64` directories, tracking canonicalized visited directories and honoring an optional `stop_dir`. A nearer `vael.json` wins over a parent `vael.jsonc`. A candidate that exists but is unreadable or malformed fails closed instead of falling back to the other name or a parent.
+- **Conventional filenames:** `vaeljs.jsonc` (`VAELJS_MANIFEST_FILE_NAME`), then `vaeljs.json` (`VAELJS_MANIFEST_JSON_FILE_NAME`), then `vael.jsonc` (`MANIFEST_FILE_NAME`), then `vael.json` (`MANIFEST_JSON_FILE_NAME`) — i.e. `vaeljs.jsonc` > `vaeljs.json` > `vael.jsonc` > `vael.json` — in each directory (`MANIFEST_FILE_NAMES`, in lookup order). The `.jsonc` names allow comments and trailing commas; the `.json` names are parsed and edited as strict JSON with the same schema and no comments or trailing commas, and an existing `.json` file is edited in place and must stay valid JSON. `vjs add` creates `vael.jsonc` (`MANIFEST_FILE_NAME`) when no manifest exists.
+- **Bounded upward discovery:** `discover_manifest` searches upward from the entry file's directory up to `MAX_DISCOVERY_DEPTH = 64` directories, tracking canonicalized visited directories and honoring an optional `stop_dir`. A nearer `vael.json` wins over a parent `vaeljs.jsonc`. A candidate that exists but is unreadable or malformed fails closed instead of falling back to another name or a parent.
 - **Size-bounded reads:** `Manifest::from_path` reads at most `MAX_MANIFEST_BYTES + 1` bytes so oversized files fail without unbounded allocation.
 - **CLI vs Embedding:** Both `vjs` and `vjs-lite` run automatic discovery by default (unless `--no-config` or explicit `--config <path>` is passed; combining both exits with code `2`). Embedders using `Runtime::new()` in `vaeljs-core` or `vaeljs-lite-core` get **zero** implicit discovery unless opting in with `ImportResolver`.
-- **Remote isolation:** Only local `file:` referrers consult `vael.jsonc` `imports` and `workspaces`. Remote (`https:`, `jsr:`) referrers cannot resolve into local `file:` paths through a local manifest.
+- **Remote isolation:** Only local `file:` referrers consult manifest `imports` and `workspaces`. Remote (`https:`, `jsr:`) referrers cannot resolve into local `file:` paths through a local manifest.
 - **Runtime gates preserved:** In both `vjs` and `vjs-lite` (since `0.0.0-alpha.1`), remote targets inside `imports` (`https:`, `gh:`, `jsr:`) remain gated by `--allow-remote` / `VAELJS_ALLOW_REMOTE=1`, and `npm:` targets follow `vaeljs-npm` policy (`--offline`, `--frozen-lockfile`, `--no-npm`). `vael:*` and `node:*` schemes are never intercepted by `imports`.
 
 ## Strict JSONC Dialect
 
-`vaeljs-manifest` parses standard JSON plus:
+`vaeljs-manifest` parses the `.jsonc` manifest names (`vaeljs.jsonc`, `vael.jsonc`) as standard JSON plus:
 
 - `//` line comments and non-nesting `/* ... */` block comments outside strings.
 - At most one trailing comma per object or array (`{"a": 1,}`, `["a",]`).
 - An optional leading UTF-8 BOM (skipped as syntax, counted toward the byte limit and byte columns).
 
-Single quotes, unquoted keys, `NaN`, `Infinity`, hexadecimal numbers, multiple top-level values, and duplicate keys at any depth are rejected.
+Single quotes, unquoted keys, `NaN`, `Infinity`, hexadecimal numbers, multiple top-level values, and duplicate keys at any depth are rejected. The `.json` manifest names (`vaeljs.json`, `vael.json`) skip this dialect entirely: they are parsed — and edited — as strict JSON, so comments and trailing commas are rejected.
 
 | Bound | Constant | Limit |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Only `name` is required. Absent optional fields must be omitted; explicit `null`
 
 #### Specifier Normalization Grammars
 
-- **`npm:[@scope/]name@version[/subpath]`**: Requires an explicit `@version` token (`^1.2.3`, `1.2.3`, `latest`); complex ranges with spaces are rejected by `vael.jsonc` normalization.
+- **`npm:[@scope/]name@version[/subpath]`**: Requires an explicit `@version` token (`^1.2.3`, `1.2.3`, `latest`); complex ranges with spaces are rejected by manifest normalization.
 - **`jsr:@scope/name@version[/subpath]`**: Requires `@scope/name` (scope `2..=20` bytes, name `2..=58` bytes, lowercase ASCII/digits/`-`) and an explicit version token.
 - **`gh:owner/repo@reference/path`** (and `github:` alias, plus legacy `gh:owner/repo/path/@reference`): Normalizes to `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>`. Rejects `\`, `%`, `?`, `#`, empty/`.`/`..` segments.
 
@@ -85,11 +85,11 @@ Only `name` is required. Absent optional fields must be omitted; explicit `null`
 ### `db` (Non-Secret Database & Migration Metadata)
 
 - Optional object consumed by `vjs db migrate` (`vaeljs-manifest::DbConfig`). Unknown keys inside `db` are rejected.
-- **Secret hygiene (`Error::SecretInManifest`):** `"password"`, `"url"`, and any string field containing inline URL credentials (`://user:pass@`) are strictly rejected so secrets are never committed in `vael.jsonc`. Use `"passwordEnv"` (an environment variable name matching `[A-Za-z_][A-Za-z0-9_]*`), `VAELJS_DB_PASSWORD`, or `--password-file`.
+- **Secret hygiene (`Error::SecretInManifest`):** `"password"`, `"url"`, and any string field containing inline URL credentials (`://user:pass@`) are strictly rejected so secrets are never committed in a manifest. Use `"passwordEnv"` (an environment variable name matching `[A-Za-z_][A-Za-z0-9_]*`), `VAELJS_DB_PASSWORD`, or `--password-file`.
 - **Connection fields:** `driver` (`"sqlite" | "postgres" | "mysql" | "mariadb" | "mssql"`), `host`, `port` (`1..=65535`), `database`, `user`, `passwordEnv`, `tls` (`boolean`), `tlsMode` (`"verifyFull" | "insecure" | "plaintext"`), and `caFile` (requires `verifyFull` TLS mode; `tls` and `tlsMode` must not conflict).
 - **Migration fields:** `migrationsDir`, `table` (`[a-z_][a-z0-9_]*`, `<= 55` bytes), `schema` (`[a-z_][a-z0-9_]*`, `<= 63` bytes), `module`, `managedObjects` (up to `1,024` `table` or `schema.table` entries), `lockTimeoutMs` (`1..=i32::MAX`), `baselineVersion` (`1..=i64::MAX`), and `bindings` (up to `256` unique `key -> [a-z_][a-z0-9_]*` identifier mappings).
 
-`tasks` is a real field in `v0.0.0-alpha.12` (string shorthand or `{ command, description?, dependencies?, cwd? }`). `env` and `dotenv` on a task are unknown keys and are rejected. Since `v0.0.0-alpha.13`, the nearest `package.json` `"scripts"` map is used as a fallback for tasks, with `vael` tasks winning on a name collision. See [vael.jsonc & Workspaces](/cli/vael-jsonc/#tasks-v000-alpha12).
+`tasks` is a real field in `v0.0.0-alpha.12` (string shorthand or `{ command, description?, dependencies?, cwd? }`). `env` and `dotenv` on a task are unknown keys and are rejected. Since `v0.0.0-alpha.13`, the nearest `package.json` `"scripts"` map is used as a fallback for tasks, with `vael` tasks winning on a name collision. See [vaeljs.jsonc & Workspaces](/cli/vael-jsonc/#tasks-v000-alpha12).
 
 ### `compat` (`v0.0.0-alpha.16`)
 
