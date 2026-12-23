@@ -14,7 +14,17 @@ hero:
       variant: secondary
 ---
 
-VaelJS is pre-`1.0.0`: breaking changes will be made until `1.0.0`. There are no `.deb` or `.rpm` packages yet; install from the prebuilt archives or build from source (see [Installation](/getting-started/installation/)).
+:::caution[Early alpha — no backwards compatibility before `1.0.0`]
+`vjs` is in **early alpha** with **no backwards compatibility before `1.0.0`** (breaking changes will happen).
+:::
+
+:::note[Implementation language may change]
+We may move implementation languages in the future: Rust's lack of a garbage collector and its ecosystem were the original selling points, but Rust's slow compile times and heavy disk-space footprint are not great.
+:::
+
+:::note[No OS packages yet]
+`.deb`, `.rpm`, and other OS packages will come later once the surrounding `vael*` tooling is in place; for now, use the installers, prebuilt archives, or build from source (see [Installation](/getting-started/installation/)).
+:::
 
 <section class="vael-home-section">
 

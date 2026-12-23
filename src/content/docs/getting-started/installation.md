@@ -5,7 +5,17 @@ description: Install vjs and vjs-lite with a checksum-verified one-liner, or dow
 
 VaelJS ships two standalone CLI binaries on [GitHub Releases](https://github.com/vaelworks/vaeljs/releases): **`vjs`** (V8) and **`vjs-lite`** (QuickJS). Each archive includes the binary, `LICENSE.md`, and a profile-matched `types/` declaration directory.
 
-VaelJS is pre-`1.0.0`: breaking changes will be made until `1.0.0`. `.deb`, `.rpm`, and other OS packages will come later once the surrounding `vael*` tooling is in place; for now, use the installers below, a prebuilt archive, or build from source.
+:::caution[Early alpha — no backwards compatibility before `1.0.0`]
+`vjs` is in **early alpha** with **no backwards compatibility before `1.0.0`** (breaking changes will happen).
+:::
+
+:::note[Implementation language may change]
+We may move implementation languages in the future: Rust's lack of a garbage collector and its ecosystem were the original selling points, but Rust's slow compile times and heavy disk-space footprint are not great.
+:::
+
+:::note[No OS packages yet]
+`.deb`, `.rpm`, and other OS packages will come later once the surrounding `vael*` tooling is in place; for now, use the installers below, the prebuilt archives, or build from source.
+:::
 
 ## Quick Install
 
